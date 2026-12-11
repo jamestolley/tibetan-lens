@@ -710,5 +710,13 @@
   "commandToggleAnnotations": {
     "message": "이 사이트에서 주석 켜기/끄기",
     "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "문법",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "어미",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   }
 }

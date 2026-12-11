@@ -710,5 +710,13 @@
   "commandToggleAnnotations": {
     "message": "Włącz lub wyłącz adnotacje na tej stronie",
     "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "Gramatyka",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "Końcówka",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   }
 }

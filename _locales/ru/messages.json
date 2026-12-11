@@ -710,5 +710,13 @@
   "commandToggleAnnotations": {
     "message": "Включить или выключить пометки на этом сайте",
     "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "Грамматика",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "Окончание",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   }
 }

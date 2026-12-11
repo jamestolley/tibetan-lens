@@ -710,5 +710,13 @@
   "commandToggleAnnotations": {
     "message": "इस साइट पर एनोटेशन चालू या बंद करें",
     "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "व्याकरण",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "प्रत्यय",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   }
 }

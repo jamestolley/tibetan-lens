@@ -710,5 +710,13 @@
   "commandToggleAnnotations": {
     "message": "このサイトの注釈をオン・オフする",
     "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "文法",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "語尾",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   }
 }

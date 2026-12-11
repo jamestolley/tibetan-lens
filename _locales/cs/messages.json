@@ -710,5 +710,13 @@
   "commandToggleAnnotations": {
     "message": "Zapnout nebo vypnout poznámky na tomto webu",
     "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "Gramatika",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "Koncovka",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   }
 }

@@ -710,5 +710,13 @@
   "commandToggleAnnotations": {
     "message": "Увімкнути або вимкнути позначки на цьому сайті",
     "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "Граматика",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "Закінчення",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   }
 }

@@ -710,5 +710,13 @@
   "commandToggleAnnotations": {
     "message": "在此網站上開啟或關閉註釋",
     "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "語法",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "詞尾",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   }
 }

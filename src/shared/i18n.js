@@ -42,6 +42,8 @@
     posInferred: "likely (corpus-derived)",
     posUnknown: "Unknown",
     wordParts: "Word parts",
+    particleLabel: "Grammar",
+    particleEnding: "Ending",
     refreshPage: "Refresh page",
     insertTestText: "Insert sample text",
     options: "Options",

@@ -148,6 +148,18 @@ async function main() {
     const tooltipText = (await first.locator(TOOLTIP).innerText().catch(() => "")) || "";
     check("Clicking བཀྲ་ཤིས shows its definition", /fortune|luck|auspicious/i.test(tooltipText), tooltipText.slice(0, 80).replace(/\s+/g, " "));
 
+    // Particles get a note in plain words.
+    await first.keyboard.press("Escape");
+    await first.mouse.click(5, 5);
+    const particle = first.locator(`#first ${WORD}`).filter({ hasText: /^ལ་?$/u }).first();
+    let grammarText = "";
+    if (await particle.count()) {
+      await particle.click();
+      await first.waitForSelector(`${TOOLTIP}.is-visible .tibetan-extension-tooltip-grammar`, { timeout: 10000 }).catch(() => {});
+      grammarText = (await first.locator(`${TOOLTIP} .tibetan-extension-tooltip-grammar`).innerText().catch(() => "")) || "";
+    }
+    check("The particle ལ gets a grammar note", /to, at, in/.test(grammarText), grammarText.slice(0, 80));
+
     // Close the definition, which can sit over the page's button.
     await first.keyboard.press("Escape");
     await first.mouse.click(5, 5);

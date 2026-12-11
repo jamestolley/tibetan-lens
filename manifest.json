@@ -35,6 +35,7 @@
         "src/shared/defaults.js",
         "src/shared/storage.js",
         "src/shared/tibetan.js",
+        "src/shared/particles.js",
         "src/shared/wordList.js",
         "src/shared/jsewts.js",
         "src/shared/ewts-converter.js",

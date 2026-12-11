@@ -195,6 +195,16 @@
       fragment.appendChild(extras);
     }
 
+    const particle = extension.particles?.explain(term, pos);
+    if (particle) {
+      const grammar = document.createElement("div");
+      grammar.className = "tibetan-extension-tooltip-grammar";
+      const label = document.createElement("strong");
+      label.textContent = `${extension.i18n.getMessage(particle.affixed ? "particleEnding" : "particleLabel")} · ${particle.affixed ? "-" : ""}${particle.form} “${particle.name}”`;
+      grammar.append(label, document.createTextNode(` ${particle.note}`));
+      fragment.appendChild(grammar);
+    }
+
     const allGlosses = [];
     const allNotes = [];
     entries.forEach((entry) => {

@@ -710,5 +710,13 @@
   "commandToggleAnnotations": {
     "message": "Annotaties op deze site aan- of uitzetten",
     "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "Grammatica",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "Uitgang",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   }
 }
