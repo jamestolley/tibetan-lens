@@ -57,7 +57,14 @@ function check(name, pass, detail = "") {
 
 function serve() {
   const server = http.createServer((request, response) => {
-    const body = PAGES[new URL(request.url, "http://localhost").pathname];
+    const pathname = new URL(request.url, "http://localhost").pathname;
+    if (pathname === "/favicon.ico") {
+      // Chrome asks every page for one; answer so it isn't logged as an error.
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    const body = PAGES[pathname];
     response.writeHead(body ? 200 : 404, { "content-type": "text/html; charset=utf-8" });
     response.end(body || "not found");
   });
@@ -96,7 +103,8 @@ async function main() {
   context.on("page", (page) => {
     page.on("console", (message) => {
       if (message.type() === "error") {
-        consoleErrors.push(`${page.url()}: ${message.text()}`);
+        const where = message.location()?.url;
+        consoleErrors.push(`${page.url()}: ${message.text()}${where && where !== page.url() ? ` (${where})` : ""}`);
       }
     });
     page.on("pageerror", (error) => consoleErrors.push(`${page.url()}: ${error.message}`));
