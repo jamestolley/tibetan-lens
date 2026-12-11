@@ -1,4 +1,4 @@
-# Teahouse Tibetan — Agent Notes
+# Teahouse Languages — Agent Notes
 
 ## Development workflow
 

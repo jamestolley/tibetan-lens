@@ -295,7 +295,7 @@
       word.source?.url || ""
     ]);
     const csv = [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
-    download(["﻿", csv], "text/csv;charset=utf-8", `teahouse-tibetan-words-${localDateStamp()}.csv`);
+    download(["﻿", csv], "text/csv;charset=utf-8", `teahouse-languages-words-${localDateStamp()}.csv`);
   }
 
   // YYYY-MM-DD in the user's time zone, for file names.
@@ -319,7 +319,7 @@
     download(
       [JSON.stringify(backup, null, 2)],
       "application/json",
-      `teahouse-tibetan-backup-${localDateStamp()}.json`
+      `teahouse-languages-backup-${localDateStamp()}.json`
     );
     await chrome.storage.local.set({ [LAST_BACKUP_KEY]: Date.now() });
     renderLastBackup();

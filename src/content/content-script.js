@@ -56,7 +56,7 @@
     }
 
     state.initialized = false;
-    console.warn("[Teahouse] Extension context invalidated (extension was reloaded/updated). Reload this page to re-enable Teahouse Tibetan.");
+    console.warn("[Teahouse] Extension context invalidated (extension was reloaded/updated). Reload this page to re-enable Teahouse Languages.");
     return true;
   }
 

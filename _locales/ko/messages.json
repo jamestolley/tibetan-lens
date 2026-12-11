@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Teahouse 티베트어",
+    "message": "Teahouse Languages",
     "description": "Short extension name (toolbar, popup header)"
   },
   "extensionFullName": {
-    "message": "Teahouse 티베트어: 사전 및 학습 동반자",
+    "message": "Teahouse Languages: 티베트어 사전 및 학습 동반자",
     "description": "Full extension name shown in the Chrome Web Store and extensions page"
   },
   "extensionDescription": {
@@ -12,7 +12,7 @@
     "description": "Extension description"
   },
   "settingsTitle": {
-    "message": "Teahouse 티베트어",
+    "message": "Teahouse Languages",
     "description": "Options page title"
   },
   "settingsIntro": {
@@ -20,7 +20,7 @@
     "description": "Options page intro"
   },
   "popupTitle": {
-    "message": "Teahouse 티베트어",
+    "message": "Teahouse Languages",
     "description": "Popup title"
   },
   "popupIntro": {
@@ -188,11 +188,11 @@
     "description": "Options note that dictionary definitions are English-only for now"
   },
   "loadingAria": {
-    "message": "Teahouse 티베트어 불러오는 중",
+    "message": "Teahouse Languages 불러오는 중",
     "description": "Accessible label for the in-page loading indicator"
   },
   "testTextHeading": {
-    "message": "Teahouse 티베트어 테스트 텍스트",
+    "message": "Teahouse Languages 테스트 텍스트",
     "description": "Heading above the sample Tibetan text inserted into a page"
   },
   "pos_PROPN": {
@@ -284,7 +284,7 @@
     "description": "Popup button that opens the dictionary page"
   },
   "dictionaryPageTitle": {
-    "message": "Teahouse 티베트어 사전",
+    "message": "티베트어 사전 — Teahouse Languages",
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
@@ -344,7 +344,7 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "내 단어 — Teahouse 티베트어",
+    "message": "내 단어 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
@@ -668,7 +668,7 @@
     "description": "Button: turn the extension back on for this site"
   },
   "welcomeTitle": {
-    "message": "Teahouse Tibetan에 오신 것을 환영합니다",
+    "message": "Teahouse Languages에 오신 것을 환영합니다",
     "description": "Title of the page shown after installing"
   },
   "welcomeIntro": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Chrome 도구 모음의 퍼즐 아이콘을 클릭한 다음 Teahouse Tibetan 옆의 핀을 클릭하세요. 메뉴에서 사전, 내 단어, 빠른 설정을 열 수 있습니다.",
+    "message": "Chrome 도구 모음의 퍼즐 아이콘을 클릭한 다음 Teahouse Languages 옆의 핀을 클릭하세요. 메뉴에서 사전, 내 단어, 빠른 설정을 열 수 있습니다.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {

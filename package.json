@@ -1,5 +1,5 @@
 {
-  "name": "teahouse-tibetan",
+  "name": "teahouse-languages",
   "version": "0.50.46",
   "private": true,
   "description": "A browser extension for learners of the Tibetan language.",
@@ -18,7 +18,7 @@
     "start": "extension start --no-telemetry",
     "preview": "extension preview --no-telemetry",
     "publish:init": "publish-extension init",
-    "publish:stores": "publish-extension --chrome-zip dist/chrome/teahouse-tibetan-0.50.46.zip --edge-zip dist/edge/teahouse-tibetan-0.50.46.zip --firefox-zip dist/firefox/teahouse-tibetan-0.50.46.zip"
+    "publish:stores": "publish-extension --chrome-zip dist/chrome/teahouse-languages-0.50.46.zip --edge-zip dist/edge/teahouse-languages-0.50.46.zip --firefox-zip dist/firefox/teahouse-languages-0.50.46.zip"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Teahouse Tibetano",
+    "message": "Teahouse Languages",
     "description": "Short extension name (toolbar, popup header)"
   },
   "extensionFullName": {
-    "message": "Teahouse Tibetano: dicionário e companheiro de estudos",
+    "message": "Teahouse Languages: dicionário tibetano e companheiro de estudos",
     "description": "Full extension name shown in the Chrome Web Store and extensions page"
   },
   "extensionDescription": {
@@ -12,7 +12,7 @@
     "description": "Extension description"
   },
   "settingsTitle": {
-    "message": "Teahouse Tibetano",
+    "message": "Teahouse Languages",
     "description": "Options page title"
   },
   "settingsIntro": {
@@ -20,7 +20,7 @@
     "description": "Options page intro"
   },
   "popupTitle": {
-    "message": "Teahouse Tibetano",
+    "message": "Teahouse Languages",
     "description": "Popup title"
   },
   "popupIntro": {
@@ -188,11 +188,11 @@
     "description": "Options note that dictionary definitions are English-only for now"
   },
   "loadingAria": {
-    "message": "Carregando o Teahouse Tibetano",
+    "message": "Carregando o Teahouse Languages",
     "description": "Accessible label for the in-page loading indicator"
   },
   "testTextHeading": {
-    "message": "Texto de teste do Teahouse Tibetano",
+    "message": "Texto de teste do Teahouse Languages",
     "description": "Heading above the sample Tibetan text inserted into a page"
   },
   "pos_PROPN": {
@@ -284,7 +284,7 @@
     "description": "Popup button that opens the dictionary page"
   },
   "dictionaryPageTitle": {
-    "message": "Dicionário Teahouse Tibetano",
+    "message": "Dicionário tibetano — Teahouse Languages",
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
@@ -344,7 +344,7 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Minhas palavras — Teahouse Tibetano",
+    "message": "Minhas palavras — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
@@ -668,7 +668,7 @@
     "description": "Button: turn the extension back on for this site"
   },
   "welcomeTitle": {
-    "message": "Boas-vindas ao Teahouse Tibetan",
+    "message": "Boas-vindas ao Teahouse Languages",
     "description": "Title of the page shown after installing"
   },
   "welcomeIntro": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Clique no ícone de peça de quebra-cabeça na barra do Chrome e depois no alfinete ao lado de Teahouse Tibetan. O menu traz o dicionário, suas palavras e configurações rápidas.",
+    "message": "Clique no ícone de peça de quebra-cabeça na barra do Chrome e depois no alfinete ao lado de Teahouse Languages. O menu traz o dicionário, suas palavras e configurações rápidas.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {

@@ -109,7 +109,7 @@
   }
 
   function contextInvalidatedError() {
-    const err = new Error('Extension context invalidated — reload this page to re-enable Teahouse Tibetan.');
+    const err = new Error('Extension context invalidated — reload this page to re-enable Teahouse Languages.');
     err.contextInvalidated = true;
     return err;
   }
