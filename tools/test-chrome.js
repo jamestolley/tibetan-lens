@@ -152,10 +152,15 @@ async function main() {
     await first.keyboard.press("Escape");
     await first.mouse.click(5, 5);
 
-    // New text added by the page gets annotated too.
+    // New text added by the page gets annotated too, without redoing the rest.
+    await first.locator(`#first ${WORD}`).first().evaluate((node) => { node.dataset.keep = "1"; });
     await first.locator("#add").dispatchEvent("click");
     const addedMs = await timeUntilWords(first, `#added ${WORD}`, 10000).catch(() => -1);
     check("Text added later is annotated", addedMs >= 0, addedMs >= 0 ? `${addedMs} ms` : "never annotated");
+    check(
+      "Adding text leaves earlier annotations in place",
+      (await first.locator(`#first ${WORD}[data-keep="1"]`).count()) === 1
+    );
 
     // The lexicon is kept once, in the extension's IndexedDB.
     await first.waitForTimeout(1000);

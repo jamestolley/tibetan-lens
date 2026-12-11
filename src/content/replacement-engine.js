@@ -34,6 +34,10 @@
         return nodes;
       }
 
+      if (root.nodeType === Node.TEXT_NODE) {
+        return shouldSkipTextNode(root) ? nodes : [root];
+      }
+
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           return shouldSkipTextNode(node) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;

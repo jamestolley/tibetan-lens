@@ -4,7 +4,11 @@
   const state = {
     initialized: false,
     isRendering: false,
-    ignoreMutationsUntil: 0,
+    // Text the page added or changed since the last pass, annotated on its
+    // own; a full scan only when settings change or the popup asks.
+    pendingRoots: new Set(),
+    needsFullScan: true,
+    knowledgeLoaded: false,
     observer: null,
     refreshTimer: null,
     tooltipHideTimer: null,
@@ -369,7 +373,45 @@
       }
     });
 
-    state.ignoreMutationsUntil = Date.now() + 250;
+    dropOwnMutations();
+    return state.stats;
+  }
+
+  // Our own edits to the page show up as mutations too; throw those away
+  // straight after making them.
+  function dropOwnMutations() {
+    state.observer?.takeRecords();
+  }
+
+  // Annotates only the text under the given nodes (added or changed by the
+  // page), leaving everything already annotated as it is.
+  async function scanRoots(roots) {
+    const collect = () => {
+      const nodes = new Set();
+      roots.forEach((root) => {
+        if (root.isConnected) {
+          extension.replacementEngine.collectTextNodes(root).forEach((node) => nodes.add(node));
+        }
+      });
+      return [...nodes];
+    };
+
+    await ensureTokens(tibetanRunsOf(collect().map((node) => node.textContent)));
+
+    // The page may have moved on while we waited, so collect again.
+    collect().forEach((textNode) => {
+      const annotatedWords = renderTextNode(textNode);
+      if (annotatedWords === null) {
+        // Arrived after the lookup: take it on the next pass.
+        state.pendingRoots.add(textNode);
+        state.refreshPending = true;
+        return;
+      }
+      state.stats.processedNodes += 1;
+      state.stats.annotatedWords += annotatedWords;
+    });
+
+    dropOwnMutations();
     return state.stats;
   }
 
@@ -412,7 +454,13 @@
     return Boolean(root) && extension.tibetan.containsTibetan(root.textContent || "");
   }
 
-  async function refreshAnnotations() {
+  // A full rescan of the page.
+  function refreshAnnotations() {
+    state.needsFullScan = true;
+    return runRefresh();
+  }
+
+  async function runRefresh() {
     if (teardownIfInvalidated()) {
       return state.stats;
     }
@@ -426,16 +474,32 @@
     state.isRendering = true;
 
     try {
-      state.settings = await extension.storage.getSettings();
+      if (state.needsFullScan) {
+        state.needsFullScan = false;
+        state.pendingRoots.clear();
+        state.settings = await extension.storage.getSettings();
 
-      // Most pages have no Tibetan: nothing to ask the background there. The
-      // mutation observer calls back here if Tibetan text appears later.
-      if (!activeOnThisPage() || !pageHasTibetan()) {
-        return clearAnnotations();
+        // Most pages have no Tibetan: nothing to ask the background there. The
+        // mutation observer calls back here if Tibetan text appears later.
+        if (!activeOnThisPage() || !pageHasTibetan()) {
+          return clearAnnotations();
+        }
+
+        await loadKnowledge();
+        state.knowledgeLoaded = true;
+        return await scanDocument();
       }
 
-      await loadKnowledge();
-      return await scanDocument();
+      const roots = [...state.pendingRoots];
+      state.pendingRoots.clear();
+      if (!roots.length || !activeOnThisPage()) {
+        return state.stats;
+      }
+      if (!state.knowledgeLoaded) {
+        await loadKnowledge();
+        state.knowledgeLoaded = true;
+      }
+      return await scanRoots(roots);
     } catch (err) {
       if (err && err.contextInvalidated) {
         teardownIfInvalidated();
@@ -451,19 +515,29 @@
       state.isRendering = false;
       if (state.refreshPending) {
         state.refreshPending = false;
-        scheduleRefresh();
+        queueRefresh();
       }
     }
   }
 
-  function scheduleRefresh() {
+  // With roots, annotate just those nodes; without, rescan the whole page.
+  function scheduleRefresh(roots) {
+    if (roots) {
+      roots.forEach((root) => state.pendingRoots.add(root));
+    } else {
+      state.needsFullScan = true;
+    }
+    queueRefresh();
+  }
+
+  function queueRefresh() {
     if (state.refreshTimer) {
       window.clearTimeout(state.refreshTimer);
     }
 
     state.refreshTimer = window.setTimeout(() => {
       state.refreshTimer = null;
-      refreshAnnotations();
+      runRefresh();
     }, 180);
   }
 
@@ -748,33 +822,21 @@
       hideLinkChoice();
     }
   }
-  function shouldRefreshForMutation(mutation) {
+  // The nodes a mutation added or changed that hold Tibetan to annotate.
+  function rootsForMutation(mutation) {
     const ignoreSelector = `.${extension.constants.classes.processedNode}, #${extension.constants.classes.tooltip}, .${extension.constants.classes.linkChoice}, #${extension.constants.classes.linkChoice}`;
+    const wanted = (node) => {
+      const element = node instanceof Element ? node : node.parentElement;
+      return (node instanceof Element || node instanceof Text)
+        && !element?.closest(ignoreSelector)
+        && extension.tibetan.containsTibetan(node.textContent || "");
+    };
 
     if (mutation.type === "characterData") {
-      const parent = mutation.target.parentElement;
-      if (parent?.closest(ignoreSelector)) {
-        return false;
-      }
-
-      return extension.tibetan.containsTibetan(mutation.target.textContent || "");
+      return wanted(mutation.target) ? [mutation.target] : [];
     }
 
-    return Array.from(mutation.addedNodes).some((node) => {
-      if (node instanceof Element) {
-        if (node.closest(ignoreSelector)) {
-          return false;
-        }
-
-        return extension.tibetan.containsTibetan(node.textContent || "");
-      }
-
-      if (node instanceof Text) {
-        return extension.tibetan.containsTibetan(node.textContent || "");
-      }
-
-      return false;
-    });
+    return Array.from(mutation.addedNodes).filter(wanted);
   }
   function observeDocument() {
     if (state.observer) {
@@ -786,16 +848,13 @@
         return;
       }
 
-      if (state.isRendering || !activeOnThisPage()) {
+      if (!activeOnThisPage()) {
         return;
       }
 
-      if (Date.now() < state.ignoreMutationsUntil) {
-        return;
-      }
-
-      if (mutations.some(shouldRefreshForMutation)) {
-        scheduleRefresh();
+      const roots = mutations.flatMap(rootsForMutation);
+      if (roots.length) {
+        scheduleRefresh(roots);
       }
     });
 
