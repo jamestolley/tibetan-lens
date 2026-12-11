@@ -27,6 +27,10 @@
       }
     }
 
+    if (extension.languages && !extension.languages.ids().includes(merged.targetLanguage)) {
+      merged.targetLanguage = defaults.targetLanguage;
+    }
+
     if (merged.tokenizerMode !== defaults.tokenizerMode) {
       merged.tokenizerMode = defaults.tokenizerMode;
     }

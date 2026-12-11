@@ -26,8 +26,8 @@ const next = bump(pkg.version);
 pkg.version = next;
 if (pkg.scripts && pkg.scripts["publish:stores"]) {
   pkg.scripts["publish:stores"] = pkg.scripts["publish:stores"].replace(
-    /teahouse-tibetan-\d+\.\d+\.\d+\.zip/g,
-    `teahouse-tibetan-${next}.zip`
+    /teahouse-languages-\d+\.\d+\.\d+\.zip/g,
+    `teahouse-languages-${next}.zip`
   );
 }
 fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");

@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Teahouse 藏文",
+    "message": "Teahouse Languages",
     "description": "Short extension name (toolbar, popup header)"
   },
   "extensionFullName": {
-    "message": "Teahouse 藏文：詞典與學習夥伴",
+    "message": "Teahouse Languages：藏文詞典與學習夥伴",
     "description": "Full extension name shown in the Chrome Web Store and extensions page"
   },
   "extensionDescription": {
@@ -12,7 +12,7 @@
     "description": "Extension description"
   },
   "settingsTitle": {
-    "message": "Teahouse 藏文",
+    "message": "Teahouse Languages",
     "description": "Options page title"
   },
   "settingsIntro": {
@@ -20,7 +20,7 @@
     "description": "Options page intro"
   },
   "popupTitle": {
-    "message": "Teahouse 藏文",
+    "message": "Teahouse Languages",
     "description": "Popup title"
   },
   "popupIntro": {
@@ -188,11 +188,11 @@
     "description": "Options note that dictionary definitions are English-only for now"
   },
   "loadingAria": {
-    "message": "Teahouse 藏文正在載入",
+    "message": "Teahouse Languages正在載入",
     "description": "Accessible label for the in-page loading indicator"
   },
   "testTextHeading": {
-    "message": "Teahouse 藏文測試文字",
+    "message": "Teahouse Languages測試文字",
     "description": "Heading above the sample Tibetan text inserted into a page"
   },
   "pos_PROPN": {
@@ -284,7 +284,7 @@
     "description": "Popup button that opens the dictionary page"
   },
   "dictionaryPageTitle": {
-    "message": "Teahouse 藏文詞典",
+    "message": "藏文詞典 — Teahouse Languages",
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
@@ -344,7 +344,7 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "我的生詞 — Teahouse 藏文",
+    "message": "我的生詞 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
@@ -668,7 +668,7 @@
     "description": "Button: turn the extension back on for this site"
   },
   "welcomeTitle": {
-    "message": "歡迎使用 Teahouse Tibetan",
+    "message": "歡迎使用 Teahouse Languages",
     "description": "Title of the page shown after installing"
   },
   "welcomeIntro": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "點擊 Chrome 工具列中的拼圖圖示,然後點擊 Teahouse Tibetan 旁邊的圖釘。它的選單中有詞典、我的詞語和快速設定。",
+    "message": "點擊 Chrome 工具列中的拼圖圖示,然後點擊 Teahouse Languages 旁邊的圖釘。它的選單中有詞典、我的詞語和快速設定。",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -706,5 +706,53 @@
   "welcomePrivacy": {
     "message": "一切都在你的電腦上執行。你的詞語只儲存在此瀏覽器中,除非你選擇翻譯句子,否則不會傳送任何內容。",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "在此網站上開啟或關閉註釋",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "語法",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "詞尾",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "閱讀器",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "閱讀器",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "貼上藏文文字或開啟文字檔，即可附釋義閱讀。",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "要閱讀的文字",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "閱讀",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "開啟文字檔",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "清除",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "要讀 PDF？在 Chrome 中開啟，全選（Ctrl+A 或 Cmd+A），複製後貼到這裡。有些 PDF 用自訂字型編碼儲存藏文，複製出來是錯誤的字母，這類檔案暫時無法在這裡閱讀。",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "只顯示前一百萬個字元。",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

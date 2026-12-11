@@ -4,7 +4,11 @@
   const state = {
     initialized: false,
     isRendering: false,
-    ignoreMutationsUntil: 0,
+    // Text the page added or changed since the last pass, annotated on its
+    // own; a full scan only when settings change or the popup asks.
+    pendingRoots: new Set(),
+    needsFullScan: true,
+    knowledgeLoaded: false,
     observer: null,
     refreshTimer: null,
     tooltipHideTimer: null,
@@ -52,7 +56,7 @@
     }
 
     state.initialized = false;
-    console.warn("[Teahouse] Extension context invalidated (extension was reloaded/updated). Reload this page to re-enable Teahouse Tibetan.");
+    console.warn("[Teahouse] Extension context invalidated (extension was reloaded/updated). Reload this page to re-enable Teahouse Languages.");
     return true;
   }
 
@@ -60,7 +64,7 @@
     if (!state.settings?.highlightKnowledge) {
       return "";
     }
-    const key = extension.tibetan.normalizeLookupKey(lookupKey || "");
+    const key = language().normalizeLookupKey(lookupKey || "");
     if (state.knowledge.known.has(key)) {
       return "is-known";
     }
@@ -95,7 +99,8 @@
     });
   }
 
-  function createWordElement(token) {
+  // text is the word exactly as the page has it (with its tsek, if any).
+  function createWordElement(token, text) {
     const element = document.createElement("span");
     const posClass = state.settings?.colorByPos
       ? `tibetan-extension-word--${token.pos || "UNKNOWN"}`
@@ -114,11 +119,8 @@
     element.dataset.posList = (token.posList || []).join("|");
     element.dataset.posInferred = token.posInferred ? "1" : "";
 
-    const TSEK = "་";
-    element.textContent =
-      token.text && !/[\u0f0b-\u0f14]$/.test(token.text)
-        ? token.text + TSEK
-        : token.text;
+    // The page's own characters, so copied text matches the original.
+    element.textContent = text;
 
     if (state.settings?.minTibetanFontSize) {
       element.style.fontSize = `max(1em, ${state.settings.minTibetanFontSize}px)`;
@@ -127,14 +129,15 @@
     return element;
   }
 
-  // Shad and related marks end Tibetan sentences and clauses.
-  const SENTENCE_END_PATTERN = /([\u0f0d-\u0f12\u0f14]+)/u;
-  const SENTENCE_END_MARKS = /[\u0f0d-\u0f12\u0f14]+/gu;
+  // The language pack for this page (src/languages), from settings.
+  function language() {
+    return extension.languages.current();
+  }
 
   // Appends punctuation, wrapping each run of sentence-ending marks in a
   // focusable span that offers "Translate this sentence".
   function appendPunctuation(fragment, text) {
-    text.split(SENTENCE_END_PATTERN).forEach((part, index) => {
+    text.split(language().sentenceEnd.pattern).forEach((part, index) => {
       if (!part) {
         return;
       }
@@ -162,16 +165,9 @@
     const range = document.createRange();
     range.setStart(block, 0);
     range.setEndAfter(mark);
-    const parts = range
-      .toString()
-      .replace(/[\s\u0f0d-\u0f12\u0f14]+$/u, "")
-      .split(SENTENCE_END_MARKS);
-    return (parts[parts.length - 1] || "")
-      // Drop the spaces the extension inserts between words.
-      .replace(/(?<=[\u0f00-\u0fff])[ \u00a0]+(?=[\u0f00-\u0fff])/gu, "")
-      .trim()
-      // Tibetan drops the tsek before a shad, except after ང (ང་།).
-      .replace(/(?<!\u0f44)\u0f0b$/u, "");
+    const { trailing, marks, tidy } = language().sentenceEnd;
+    const parts = range.toString().replace(trailing, "").split(marks);
+    return tidy((parts[parts.length - 1] || "").trim());
   }
 
   // Google Translate wants a primary language code, except for Chinese,
@@ -191,34 +187,37 @@
     if (!sentence) {
       return;
     }
-    const url = `https://translate.google.com/?sl=bo&tl=${encodeURIComponent(translateTargetLanguage())}&text=${encodeURIComponent(
-      `${sentence}།`
+    const { translateCode, sentenceEnd } = language();
+    const url = `https://translate.google.com/?sl=${encodeURIComponent(translateCode)}&tl=${encodeURIComponent(translateTargetLanguage())}&text=${encodeURIComponent(
+      `${sentence}${sentenceEnd.suffix || ""}`
     )}&op=translate`;
     extension.tooltip.showSentence(mark, { sentence, url });
   }
 
-  function appendTokens(fragment, tokens) {
+  // Lays the run's tokens over its original text. The text is never changed:
+  // word spacing is a CSS margin (class is-spaced), which copying ignores.
+  function appendTokens(fragment, run, tokens) {
     let annotatedWords = 0;
+    const pieces = language().alignTokens(run, tokens);
 
-    tokens.forEach((token, index) => {
-      if (token.type === "word") {
-        fragment.appendChild(createWordElement(token));
-        annotatedWords += 1;
-
-        const nextToken = tokens[index + 1];
-        if (state.settings.insertSpaces && nextToken && nextToken.type === "word") {
-          fragment.appendChild(document.createTextNode(" "));
+    pieces.forEach((piece, index) => {
+      const token = piece.token;
+      if (token?.type === "word") {
+        const element = createWordElement(token, piece.text);
+        if (state.settings.insertSpaces && pieces[index + 1]?.token?.type === "word") {
+          element.classList.add("is-spaced");
         }
-
+        fragment.appendChild(element);
+        annotatedWords += 1;
         return;
       }
 
-      if (token.type === "punctuation") {
-        appendPunctuation(fragment, token.text);
+      if (token?.type === "punctuation") {
+        appendPunctuation(fragment, piece.text);
         return;
       }
 
-      fragment.appendChild(document.createTextNode(token.text));
+      fragment.appendChild(document.createTextNode(piece.text));
     });
 
     return annotatedWords;
@@ -255,7 +254,7 @@
   function tibetanRunsOf(texts) {
     const runs = new Set();
     texts.forEach((text) => {
-      extension.tibetan.splitByTibetanRuns(text || "").forEach((segment) => {
+      language().splitRuns(text || "").forEach((segment) => {
         if (segment.type !== "text") {
           runs.add(segment.text);
         }
@@ -298,7 +297,7 @@
   // Replaces a text node with annotated words, using tokens already fetched.
   // Returns null (and leaves the node alone) if any run has no tokens yet.
   function renderTextNode(textNode) {
-    const segments = extension.tibetan.splitByTibetanRuns(textNode.textContent || "");
+    const segments = language().splitRuns(textNode.textContent || "");
     if (segments.some((segment) => segment.type !== "text" && !state.tokenCache.has(segment.text))) {
       return null;
     }
@@ -312,7 +311,7 @@
         return;
       }
 
-      annotatedWords += appendTokens(fragment, state.tokenCache.get(segment.text));
+      annotatedWords += appendTokens(fragment, segment.text, state.tokenCache.get(segment.text));
     });
 
     extension.replacementEngine.replaceTextNode(textNode, fragment);
@@ -371,7 +370,45 @@
       }
     });
 
-    state.ignoreMutationsUntil = Date.now() + 250;
+    dropOwnMutations();
+    return state.stats;
+  }
+
+  // Our own edits to the page show up as mutations too; throw those away
+  // straight after making them.
+  function dropOwnMutations() {
+    state.observer?.takeRecords();
+  }
+
+  // Annotates only the text under the given nodes (added or changed by the
+  // page), leaving everything already annotated as it is.
+  async function scanRoots(roots) {
+    const collect = () => {
+      const nodes = new Set();
+      roots.forEach((root) => {
+        if (root.isConnected) {
+          extension.replacementEngine.collectTextNodes(root).forEach((node) => nodes.add(node));
+        }
+      });
+      return [...nodes];
+    };
+
+    await ensureTokens(tibetanRunsOf(collect().map((node) => node.textContent)));
+
+    // The page may have moved on while we waited, so collect again.
+    collect().forEach((textNode) => {
+      const annotatedWords = renderTextNode(textNode);
+      if (annotatedWords === null) {
+        // Arrived after the lookup: take it on the next pass.
+        state.pendingRoots.add(textNode);
+        state.refreshPending = true;
+        return;
+      }
+      state.stats.processedNodes += 1;
+      state.stats.annotatedWords += annotatedWords;
+    });
+
+    dropOwnMutations();
     return state.stats;
   }
 
@@ -411,10 +448,16 @@
 
   function pageHasTibetan() {
     const root = document.body || document.documentElement;
-    return Boolean(root) && extension.tibetan.containsTibetan(root.textContent || "");
+    return Boolean(root) && language().containsText(root.textContent || "");
   }
 
-  async function refreshAnnotations() {
+  // A full rescan of the page.
+  function refreshAnnotations() {
+    state.needsFullScan = true;
+    return runRefresh();
+  }
+
+  async function runRefresh() {
     if (teardownIfInvalidated()) {
       return state.stats;
     }
@@ -428,16 +471,33 @@
     state.isRendering = true;
 
     try {
-      state.settings = await extension.storage.getSettings();
+      if (state.needsFullScan) {
+        state.needsFullScan = false;
+        state.pendingRoots.clear();
+        state.settings = await extension.storage.getSettings();
+        extension.languages.use(state.settings.targetLanguage);
 
-      // Most pages have no Tibetan: nothing to ask the background there. The
-      // mutation observer calls back here if Tibetan text appears later.
-      if (!activeOnThisPage() || !pageHasTibetan()) {
-        return clearAnnotations();
+        // Most pages have no Tibetan: nothing to ask the background there. The
+        // mutation observer calls back here if Tibetan text appears later.
+        if (!activeOnThisPage() || !pageHasTibetan()) {
+          return clearAnnotations();
+        }
+
+        await loadKnowledge();
+        state.knowledgeLoaded = true;
+        return await scanDocument();
       }
 
-      await loadKnowledge();
-      return await scanDocument();
+      const roots = [...state.pendingRoots];
+      state.pendingRoots.clear();
+      if (!roots.length || !activeOnThisPage()) {
+        return state.stats;
+      }
+      if (!state.knowledgeLoaded) {
+        await loadKnowledge();
+        state.knowledgeLoaded = true;
+      }
+      return await scanRoots(roots);
     } catch (err) {
       if (err && err.contextInvalidated) {
         teardownIfInvalidated();
@@ -453,19 +513,29 @@
       state.isRendering = false;
       if (state.refreshPending) {
         state.refreshPending = false;
-        scheduleRefresh();
+        queueRefresh();
       }
     }
   }
 
-  function scheduleRefresh() {
+  // With roots, annotate just those nodes; without, rescan the whole page.
+  function scheduleRefresh(roots) {
+    if (roots) {
+      roots.forEach((root) => state.pendingRoots.add(root));
+    } else {
+      state.needsFullScan = true;
+    }
+    queueRefresh();
+  }
+
+  function queueRefresh() {
     if (state.refreshTimer) {
       window.clearTimeout(state.refreshTimer);
     }
 
     state.refreshTimer = window.setTimeout(() => {
       state.refreshTimer = null;
-      refreshAnnotations();
+      runRefresh();
     }, 180);
   }
 
@@ -750,33 +820,21 @@
       hideLinkChoice();
     }
   }
-  function shouldRefreshForMutation(mutation) {
+  // The nodes a mutation added or changed that hold Tibetan to annotate.
+  function rootsForMutation(mutation) {
     const ignoreSelector = `.${extension.constants.classes.processedNode}, #${extension.constants.classes.tooltip}, .${extension.constants.classes.linkChoice}, #${extension.constants.classes.linkChoice}`;
+    const wanted = (node) => {
+      const element = node instanceof Element ? node : node.parentElement;
+      return (node instanceof Element || node instanceof Text)
+        && !element?.closest(ignoreSelector)
+        && language().containsText(node.textContent || "");
+    };
 
     if (mutation.type === "characterData") {
-      const parent = mutation.target.parentElement;
-      if (parent?.closest(ignoreSelector)) {
-        return false;
-      }
-
-      return extension.tibetan.containsTibetan(mutation.target.textContent || "");
+      return wanted(mutation.target) ? [mutation.target] : [];
     }
 
-    return Array.from(mutation.addedNodes).some((node) => {
-      if (node instanceof Element) {
-        if (node.closest(ignoreSelector)) {
-          return false;
-        }
-
-        return extension.tibetan.containsTibetan(node.textContent || "");
-      }
-
-      if (node instanceof Text) {
-        return extension.tibetan.containsTibetan(node.textContent || "");
-      }
-
-      return false;
-    });
+    return Array.from(mutation.addedNodes).filter(wanted);
   }
   function observeDocument() {
     if (state.observer) {
@@ -788,16 +846,13 @@
         return;
       }
 
-      if (state.isRendering || !activeOnThisPage()) {
+      if (!activeOnThisPage()) {
         return;
       }
 
-      if (Date.now() < state.ignoreMutationsUntil) {
-        return;
-      }
-
-      if (mutations.some(shouldRefreshForMutation)) {
-        scheduleRefresh();
+      const roots = mutations.flatMap(rootsForMutation);
+      if (roots.length) {
+        scheduleRefresh(roots);
       }
     });
 
@@ -924,6 +979,7 @@
 
     extension.storage.onSettingsChanged((settings) => {
       state.settings = settings;
+      extension.languages.use(settings.targetLanguage);
       scheduleRefresh();
     });
 

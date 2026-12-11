@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Teahouse Tibetan",
+    "message": "Teahouse Languages",
     "description": "Short extension name (toolbar, popup header)"
   },
   "extensionFullName": {
-    "message": "Teahouse Tibetan: Dictionary & Learning Companion",
+    "message": "Teahouse Languages: Tibetan Dictionary & Learning Companion",
     "description": "Full extension name shown in the Chrome Web Store and extensions page"
   },
   "extensionDescription": {
@@ -12,7 +12,7 @@
     "description": "Extension description"
   },
   "settingsTitle": {
-    "message": "Teahouse Tibetan",
+    "message": "Teahouse Languages",
     "description": "Options page title"
   },
   "settingsIntro": {
@@ -20,7 +20,7 @@
     "description": "Options page intro"
   },
   "popupTitle": {
-    "message": "Teahouse Tibetan",
+    "message": "Teahouse Languages",
     "description": "Popup title"
   },
   "popupIntro": {
@@ -188,11 +188,11 @@
     "description": "Options note that dictionary definitions are English-only for now"
   },
   "loadingAria": {
-    "message": "Teahouse Tibetan is loading",
+    "message": "Teahouse Languages is loading",
     "description": "Accessible label for the in-page loading indicator"
   },
   "testTextHeading": {
-    "message": "Teahouse Tibetan test text",
+    "message": "Teahouse Languages test text",
     "description": "Heading above the sample Tibetan text inserted into a page"
   },
   "pos_PROPN": {
@@ -284,7 +284,7 @@
     "description": "Popup button that opens the dictionary page"
   },
   "dictionaryPageTitle": {
-    "message": "Teahouse Tibetan Dictionary",
+    "message": "Tibetan Dictionary — Teahouse Languages",
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
@@ -344,7 +344,7 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "My words — Teahouse Tibetan",
+    "message": "My words — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
@@ -668,7 +668,7 @@
     "description": "Button: turn the extension back on for this site"
   },
   "welcomeTitle": {
-    "message": "Welcome to Teahouse Tibetan",
+    "message": "Welcome to Teahouse Languages",
     "description": "Title of the page shown after installing"
   },
   "welcomeIntro": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Click the puzzle-piece icon in Chrome's toolbar, then the pin next to Teahouse Tibetan. Its menu has the dictionary, your words and quick settings.",
+    "message": "Click the puzzle-piece icon in Chrome's toolbar, then the pin next to Teahouse Languages. Its menu has the dictionary, your words and quick settings.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -706,5 +706,53 @@
   "welcomePrivacy": {
     "message": "Everything runs on your computer. Your words stay in this browser, and nothing is sent anywhere unless you choose to translate a sentence.",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "Turn annotations on or off for this site",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "Grammar",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "Ending",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "Reader",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "Reader",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "Paste Tibetan text, or open a text file, to read it with definitions.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "Text to read",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "Read",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "Open a text file",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "Clear",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "Reading a PDF? Open it in Chrome, select all (Ctrl+A or Cmd+A), copy and paste it here. Some PDFs store Tibetan in their own font codes and copy as the wrong letters; those can't be read here yet.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "Only the first million characters are shown.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

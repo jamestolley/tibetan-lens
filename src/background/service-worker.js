@@ -3,6 +3,7 @@
 // so no tab has to load the dictionaries itself.
 import "../shared/constants.js";
 import "../shared/defaults.js";
+import "../shared/storage.js";
 import "../core/botokPackManifest.js";
 import "../core/botokTokenizer.js";
 import "./lexicon-store.js";
@@ -48,4 +49,31 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       sendResponse({ ok: false, error: String(error?.message || error) });
     });
   return true;
+});
+
+// The keyboard shortcut (chrome://extensions/shortcuts) pauses or resumes
+// the current site, like the switch in the popup. Pressing it grants
+// activeTab, so the tab's address is readable without more permissions.
+chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command !== "toggle-annotations") {
+    return;
+  }
+
+  let site = "";
+  try {
+    const url = new URL(tab?.url || "");
+    site = /^https?:$/.test(url.protocol) ? url.hostname : "";
+  } catch (_error) {
+    return;
+  }
+  if (!site) {
+    return;
+  }
+
+  const { pausedSites } = await extension.storage.getSettings();
+  const next = pausedSites.includes(site)
+    ? pausedSites.filter((paused) => paused !== site)
+    : [...pausedSites, site];
+  // Content scripts listen for settings changes and update the page.
+  await extension.storage.setSettings({ pausedSites: next });
 });

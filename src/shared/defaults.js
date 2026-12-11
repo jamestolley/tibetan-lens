@@ -4,6 +4,8 @@
   extension.defaults = {
     settings: {
       extensionEnabled: true,
+      // The language pack to read (src/languages); Tibetan for now.
+      targetLanguage: "bo",
       insertSpaces: true,
       tooltipMode: "click",
       showWylie: true,

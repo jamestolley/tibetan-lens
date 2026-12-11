@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Teahouse Тибетский",
+    "message": "Teahouse Languages",
     "description": "Short extension name (toolbar, popup header)"
   },
   "extensionFullName": {
-    "message": "Teahouse Тибетский: словарь и спутник в изучении",
+    "message": "Teahouse Languages: тибетский словарь и спутник в изучении",
     "description": "Full extension name shown in the Chrome Web Store and extensions page"
   },
   "extensionDescription": {
@@ -12,7 +12,7 @@
     "description": "Extension description"
   },
   "settingsTitle": {
-    "message": "Teahouse Тибетский",
+    "message": "Teahouse Languages",
     "description": "Options page title"
   },
   "settingsIntro": {
@@ -20,7 +20,7 @@
     "description": "Options page intro"
   },
   "popupTitle": {
-    "message": "Teahouse Тибетский",
+    "message": "Teahouse Languages",
     "description": "Popup title"
   },
   "popupIntro": {
@@ -188,11 +188,11 @@
     "description": "Options note that dictionary definitions are English-only for now"
   },
   "loadingAria": {
-    "message": "Загрузка Teahouse Тибетский",
+    "message": "Загрузка Teahouse Languages",
     "description": "Accessible label for the in-page loading indicator"
   },
   "testTextHeading": {
-    "message": "Тестовый текст Teahouse Тибетский",
+    "message": "Тестовый текст Teahouse Languages",
     "description": "Heading above the sample Tibetan text inserted into a page"
   },
   "pos_PROPN": {
@@ -284,7 +284,7 @@
     "description": "Popup button that opens the dictionary page"
   },
   "dictionaryPageTitle": {
-    "message": "Словарь Teahouse Тибетский",
+    "message": "Тибетский словарь — Teahouse Languages",
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
@@ -344,7 +344,7 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Мои слова — Teahouse Тибетский",
+    "message": "Мои слова — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
@@ -668,7 +668,7 @@
     "description": "Button: turn the extension back on for this site"
   },
   "welcomeTitle": {
-    "message": "Добро пожаловать в Teahouse Tibetan",
+    "message": "Добро пожаловать в Teahouse Languages",
     "description": "Title of the page shown after installing"
   },
   "welcomeIntro": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Нажмите значок пазла на панели Chrome, затем булавку рядом с Teahouse Tibetan. В его меню есть словарь, ваши слова и быстрые настройки.",
+    "message": "Нажмите значок пазла на панели Chrome, затем булавку рядом с Teahouse Languages. В его меню есть словарь, ваши слова и быстрые настройки.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -706,5 +706,53 @@
   "welcomePrivacy": {
     "message": "Всё работает на вашем компьютере. Ваши слова остаются в этом браузере, и ничего никуда не отправляется, если вы сами не решите перевести предложение.",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "Включить или выключить пометки на этом сайте",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "Грамматика",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "Окончание",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "Читалка",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "Читалка",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "Вставьте тибетский текст или откройте текстовый файл, чтобы читать его с определениями.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "Текст для чтения",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "Читать",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "Открыть текстовый файл",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "Очистить",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "Читаете PDF? Откройте его в Chrome, выделите всё (Ctrl+A или Cmd+A), скопируйте и вставьте сюда. Некоторые PDF хранят тибетский в собственных кодах шрифта и копируются неверными буквами; такие здесь пока не прочитать.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "Показан только первый миллион символов.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

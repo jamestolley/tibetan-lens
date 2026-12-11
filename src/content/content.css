@@ -18,6 +18,11 @@
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 
+/* Space between words without adding characters to the page's text. */
+.tibetan-extension-word.is-spaced {
+  margin-inline-end: 0.35em;
+}
+
 .tibetan-extension-word.is-matched {
   background: rgba(190, 134, 30, 0.14);
 }
@@ -253,6 +258,15 @@
 .tibetan-extension-tooltip-parts {
   font-size: 0.92rem;
   white-space: pre-line;
+}
+
+.tibetan-extension-tooltip-grammar {
+  margin: 6px 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(120, 120, 120, 0.12);
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .tibetan-extension-tooltip-notes {

@@ -1,4 +1,4 @@
-# Chrome Web Store listing: Teahouse Tibetan
+# Chrome Web Store listing: Teahouse Languages
 
 Copy for each field of the Chrome Web Store developer dashboard. The name and
 short summary come from the extension itself (`_locales/*/messages.json`) and
@@ -7,7 +7,7 @@ the same text.
 
 ## Store listing tab
 
-**Name** (from the manifest): Teahouse Tibetan: Dictionary & Learning Companion
+**Name** (from the manifest): Teahouse Languages: Tibetan Dictionary & Learning Companion
 
 **Summary** (from the manifest, 132 characters max): Read Tibetan on any web page: word spacing, instant
 definitions, a dictionary, and saved words with spaced-repetition review.
@@ -19,7 +19,7 @@ definitions, a dictionary, and saved words with spaced-repetition review.
 **Description:**
 
 ```
-Teahouse Tibetan helps you read Tibetan anywhere on the web, and remember what you learn.
+Teahouse Languages helps you read Tibetan anywhere on the web, and remember what you learn.
 
 Tibetan is written without spaces between words, so finding where one word ends is half the work. Teahouse does that part for you, then helps you build your vocabulary as you read.
 
@@ -28,6 +28,9 @@ READ
 • Instant definitions: click or hover a word for its meaning, Wylie transliteration and pronunciation.
 • Color by part of speech (optional) shows the shape of a sentence at a glance.
 • Translate a sentence: click the shad (།) at the end of any sentence to open it in Google Translate.
+• Copy and paste as usual: annotated text keeps the page's exact characters.
+• Pause any site from the toolbar button, or with the shortcut Alt+Shift+T.
+• Reader: paste Tibetan from a PDF or anywhere else, or open a text file, and read it with definitions.
 
 LOOK UP
 • A full dictionary page: search by Tibetan script, Wylie or English.
@@ -53,7 +56,7 @@ The interface is available in English, Chinese (simplified and traditional), Jap
 Help, feedback and bug reports: https://tibetan.teahouselanguages.com/support.html
 Privacy policy: https://tibetan.teahouselanguages.com/privacy.html
 
-Teahouse Tibetan is part of Teahouse Languages (https://teahouselanguages.com).
+More at https://teahouselanguages.com.
 ```
 
 **Graphic assets** (still to make):
@@ -66,7 +69,7 @@ Teahouse Tibetan is part of Teahouse Languages (https://teahouselanguages.com).
 | Screenshot 3 | 1280×800 | My words: stage tabs and the list |
 | Screenshot 4 | 1280×800 | A flashcard review with the four grade buttons |
 | Screenshot 5 | 1280×800 | "Translate this sentence" pop-up on a shad |
-| Small promo tile | 440×280 | Icon, "Teahouse Tibetan", "Read Tibetan anywhere on the web" |
+| Small promo tile | 440×280 | Icon, "Teahouse Languages", "Read Tibetan anywhere on the web" |
 | Marquee (optional) | 1400×560 | Same message, wider, with a Tibetan sentence |
 
 **Official URL / Homepage:** https://tibetan.teahouselanguages.com/

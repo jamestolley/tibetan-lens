@@ -29,11 +29,12 @@ function loadPlaywright() {
 const WORD = ".tibetan-extension-word";
 const TOOLTIP = "#tibetan-extension-tooltip";
 const GREETING = "བཀྲ་ཤིས་བདེ་ལེགས།";
+const FIRST = "ང་བོད་ཡིག་སློབ་སྦྱོང་བྱེད་ཀྱི་ཡོད། སངས་རྒྱས་ཀྱི་ཆོས་ལ་སྐྱབས་སུ་མཆིའོ།";
 
 const PAGES = {
   "/tibetan.html": `<!doctype html><meta charset="utf-8"><title>Tibetan</title>
     <h1>${GREETING}</h1>
-    <p id="first">ང་བོད་ཡིག་སློབ་སྦྱོང་བྱེད་ཀྱི་ཡོད། སངས་རྒྱས་ཀྱི་ཆོས་ལ་སྐྱབས་སུ་མཆིའོ།</p>
+    <p id="first">${FIRST}</p>
     <p id="mixed">Mixed text: མི་མང་པོས་རྒྱལ་སྤྱིའི་ཚོགས་འདུར་ཞུགས། and English after.</p>
     <button id="add">Add text</button>
     <script>
@@ -56,7 +57,14 @@ function check(name, pass, detail = "") {
 
 function serve() {
   const server = http.createServer((request, response) => {
-    const body = PAGES[new URL(request.url, "http://localhost").pathname];
+    const pathname = new URL(request.url, "http://localhost").pathname;
+    if (pathname === "/favicon.ico") {
+      // Chrome asks every page for one; answer so it isn't logged as an error.
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    const body = PAGES[pathname];
     response.writeHead(body ? 200 : 404, { "content-type": "text/html; charset=utf-8" });
     response.end(body || "not found");
   });
@@ -95,7 +103,8 @@ async function main() {
   context.on("page", (page) => {
     page.on("console", (message) => {
       if (message.type() === "error") {
-        consoleErrors.push(`${page.url()}: ${message.text()}`);
+        const where = message.location()?.url;
+        consoleErrors.push(`${page.url()}: ${message.text()}${where && where !== page.url() ? ` (${where})` : ""}`);
       }
     });
     page.on("pageerror", (error) => consoleErrors.push(`${page.url()}: ${error.message}`));
@@ -121,6 +130,25 @@ async function main() {
     const wordCount = await first.locator(WORD).count();
     check("Tibetan words are annotated on the first page", wordCount >= 10, `${wordCount} words, ${firstMs} ms`);
     check("English in a mixed paragraph is left as it was", (await first.locator("#mixed").innerText()).includes("and English after."));
+    const pageText = await first.evaluate(() => ({
+      heading: document.querySelector("h1").textContent,
+      first: document.getElementById("first").textContent,
+      copied: (() => {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById("first"));
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const text = selection.toString();
+        selection.removeAllRanges();
+        return text;
+      })()
+    }));
+    check(
+      "Annotated text keeps the page's exact characters",
+      pageText.heading === GREETING && pageText.first === FIRST && pageText.copied === FIRST,
+      pageText.copied === FIRST ? "" : `copied ${JSON.stringify(pageText.copied)}`
+    );
 
     // A definition opens on click (the default tooltip mode).
     await first.locator(WORD, { hasText: "བཀྲ་ཤིས" }).first().click();
@@ -128,14 +156,31 @@ async function main() {
     const tooltipText = (await first.locator(TOOLTIP).innerText().catch(() => "")) || "";
     check("Clicking བཀྲ་ཤིས shows its definition", /fortune|luck|auspicious/i.test(tooltipText), tooltipText.slice(0, 80).replace(/\s+/g, " "));
 
+    // Particles get a note in plain words.
+    await first.keyboard.press("Escape");
+    await first.mouse.click(5, 5);
+    const particle = first.locator(`#first ${WORD}`).filter({ hasText: /^ལ་?$/u }).first();
+    let grammarText = "";
+    if (await particle.count()) {
+      await particle.click();
+      await first.waitForSelector(`${TOOLTIP}.is-visible .tibetan-extension-tooltip-grammar`, { timeout: 10000 }).catch(() => {});
+      grammarText = (await first.locator(`${TOOLTIP} .tibetan-extension-tooltip-grammar`).innerText().catch(() => "")) || "";
+    }
+    check("The particle ལ gets a grammar note", /to, at, in/.test(grammarText), grammarText.slice(0, 80));
+
     // Close the definition, which can sit over the page's button.
     await first.keyboard.press("Escape");
     await first.mouse.click(5, 5);
 
-    // New text added by the page gets annotated too.
+    // New text added by the page gets annotated too, without redoing the rest.
+    await first.locator(`#first ${WORD}`).first().evaluate((node) => { node.dataset.keep = "1"; });
     await first.locator("#add").dispatchEvent("click");
     const addedMs = await timeUntilWords(first, `#added ${WORD}`, 10000).catch(() => -1);
     check("Text added later is annotated", addedMs >= 0, addedMs >= 0 ? `${addedMs} ms` : "never annotated");
+    check(
+      "Adding text leaves earlier annotations in place",
+      (await first.locator(`#first ${WORD}[data-keep="1"]`).count()) === 1
+    );
 
     // The lexicon is kept once, in the extension's IndexedDB.
     await first.waitForTimeout(1000);
@@ -160,7 +205,7 @@ async function main() {
     check("Pages without Tibetan are left alone", (await english.locator(WORD).count()) === 0);
 
     // The extension's own pages open without errors.
-    for (const pagePath of ["src/popup/index.html", "src/options/index.html", "pages/dictionary.html", "pages/words.html", "pages/welcome.html"]) {
+    for (const pagePath of ["src/popup/index.html", "src/options/index.html", "pages/dictionary.html", "pages/words.html", "pages/welcome.html", "pages/reader.html"]) {
       const before = consoleErrors.length;
       const page = await context.newPage();
       await page.goto(`chrome-extension://${extensionId}/${pagePath}`);
@@ -168,6 +213,15 @@ async function main() {
       check(`${pagePath} opens without errors`, consoleErrors.length === before, consoleErrors.slice(before).join(" | ").slice(0, 200));
       await page.close();
     }
+
+    // The reader annotates pasted text.
+    const reader = await context.newPage();
+    await reader.goto(`chrome-extension://${extensionId}/pages/reader.html`);
+    await reader.locator("#readerText").fill(FIRST);
+    await reader.locator("#readerShow").click();
+    const readerMs = await timeUntilWords(reader, `#readerOutput ${WORD}`, 10000).catch(() => -1);
+    check("The reader annotates pasted text", readerMs >= 0, readerMs >= 0 ? `${readerMs} ms` : "never annotated");
+    await reader.close();
 
     const pageErrors = consoleErrors.filter((line) => line.startsWith(base));
     check("No errors on the test pages", pageErrors.length === 0, pageErrors.join(" | ").slice(0, 200));

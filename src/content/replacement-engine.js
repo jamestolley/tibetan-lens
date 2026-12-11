@@ -23,7 +23,7 @@
       return true;
     }
 
-    return !extension.tibetan.containsTibetan(node.textContent || "");
+    return !extension.languages.current().containsText(node.textContent || "");
   }
 
   extension.replacementEngine = {
@@ -32,6 +32,10 @@
 
       if (!root) {
         return nodes;
+      }
+
+      if (root.nodeType === Node.TEXT_NODE) {
+        return shouldSkipTextNode(root) ? nodes : [root];
       }
 
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {

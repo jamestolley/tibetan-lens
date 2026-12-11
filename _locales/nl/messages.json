@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Teahouse Tibetaans",
+    "message": "Teahouse Languages",
     "description": "Short extension name (toolbar, popup header)"
   },
   "extensionFullName": {
-    "message": "Teahouse Tibetaans: woordenboek en leermaatje",
+    "message": "Teahouse Languages: Tibetaans woordenboek en leermaatje",
     "description": "Full extension name shown in the Chrome Web Store and extensions page"
   },
   "extensionDescription": {
@@ -12,7 +12,7 @@
     "description": "Extension description"
   },
   "settingsTitle": {
-    "message": "Teahouse Tibetaans",
+    "message": "Teahouse Languages",
     "description": "Options page title"
   },
   "settingsIntro": {
@@ -20,7 +20,7 @@
     "description": "Options page intro"
   },
   "popupTitle": {
-    "message": "Teahouse Tibetaans",
+    "message": "Teahouse Languages",
     "description": "Popup title"
   },
   "popupIntro": {
@@ -188,11 +188,11 @@
     "description": "Options note that dictionary definitions are English-only for now"
   },
   "loadingAria": {
-    "message": "Teahouse Tibetaans wordt geladen",
+    "message": "Teahouse Languages wordt geladen",
     "description": "Accessible label for the in-page loading indicator"
   },
   "testTextHeading": {
-    "message": "Testtekst van Teahouse Tibetaans",
+    "message": "Testtekst van Teahouse Languages",
     "description": "Heading above the sample Tibetan text inserted into a page"
   },
   "pos_PROPN": {
@@ -284,7 +284,7 @@
     "description": "Popup button that opens the dictionary page"
   },
   "dictionaryPageTitle": {
-    "message": "Teahouse Tibetaans – woordenboek",
+    "message": "Tibetaans woordenboek — Teahouse Languages",
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
@@ -344,7 +344,7 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Mijn woorden — Teahouse Tibetaans",
+    "message": "Mijn woorden — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
@@ -668,7 +668,7 @@
     "description": "Button: turn the extension back on for this site"
   },
   "welcomeTitle": {
-    "message": "Welkom bij Teahouse Tibetan",
+    "message": "Welkom bij Teahouse Languages",
     "description": "Title of the page shown after installing"
   },
   "welcomeIntro": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Klik op het puzzelstukje in de werkbalk van Chrome en daarna op de punaise naast Teahouse Tibetan. Het menu bevat het woordenboek, je woorden en snelle instellingen.",
+    "message": "Klik op het puzzelstukje in de werkbalk van Chrome en daarna op de punaise naast Teahouse Languages. Het menu bevat het woordenboek, je woorden en snelle instellingen.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -706,5 +706,53 @@
   "welcomePrivacy": {
     "message": "Alles draait op je eigen computer. Je woorden blijven in deze browser en er wordt niets verstuurd, tenzij je ervoor kiest een zin te vertalen.",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "Annotaties op deze site aan- of uitzetten",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "Grammatica",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "Uitgang",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "Lezer",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "Lezer",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "Plak Tibetaanse tekst of open een tekstbestand om het met definities te lezen.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "Tekst om te lezen",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "Lezen",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "Tekstbestand openen",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "Wissen",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "Een pdf lezen? Open hem in Chrome, selecteer alles (Ctrl+A of Cmd+A), kopieer en plak hem hier. Sommige pdf's slaan Tibetaans op in eigen lettertypecodes en worden als verkeerde letters gekopieerd; die kunnen hier nog niet gelezen worden.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "Alleen de eerste miljoen tekens worden getoond.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

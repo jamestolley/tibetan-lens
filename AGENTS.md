@@ -1,4 +1,4 @@
-# Teahouse Tibetan — Agent Notes
+# Teahouse Languages — Agent Notes
 
 ## Development workflow
 
@@ -21,6 +21,13 @@
 - `npm run test:store`: the background lexicon store builds once and reads the same answers back from IndexedDB (an in-memory stand-in).
 - `npm run test:chrome`: loads the extension in a real Chromium with Playwright and checks annotation, tooltips, IndexedDB, a second tab, added text, pages without Tibetan, and the extension pages. Needs Playwright and its browser (`npx playwright install chromium`); `HEADED=1` shows the window.
 - `node tools/stage-unpacked.js` lays the extension out for "Load unpacked" without the bundler (`dist/unpacked`).
+
+## Language packs
+
+Tibetan-specific behaviour (finding Tibetan text, sentence ends, Wylie,
+particle notes) goes through the language pack in `src/languages/`, reached
+with `extension.languages.current()`. Don't call `extension.tibetan` directly
+from new content-script, tooltip or page code. See `docs/language-packs.md`.
 
 ## Versioning
 

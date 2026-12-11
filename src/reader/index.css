@@ -1,0 +1,81 @@
+/* Builds on ../dictionary/index.css (tokens, hero) and the content-script styles. */
+
+.reader-input,
+.reader-output {
+  margin-top: 18px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 251, 243, 0.92);
+}
+
+.reader-input label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.reader-input textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.reader-file {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  cursor: pointer;
+}
+
+.reader-status:empty {
+  display: none;
+}
+
+.reader-hint {
+  margin: 12px 0 0;
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+.reader-output:empty {
+  display: none;
+}
+
+.reader-output {
+  font-size: 1.6rem;
+  line-height: 2.1;
+}
+
+.reader-output p {
+  margin: 0 0 1em;
+}
+
+.welcome-button {
+  padding: 10px 20px;
+  border: 1px solid var(--clay);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--clay);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.welcome-button.is-primary {
+  background: var(--clay);
+  color: #fff;
+}

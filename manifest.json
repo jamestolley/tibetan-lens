@@ -35,6 +35,9 @@
         "src/shared/defaults.js",
         "src/shared/storage.js",
         "src/shared/tibetan.js",
+        "src/shared/particles.js",
+        "src/languages/registry.js",
+        "src/languages/bo.js",
         "src/shared/wordList.js",
         "src/shared/jsewts.js",
         "src/shared/ewts-converter.js",
@@ -47,5 +50,13 @@
       ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "commands": {
+    "toggle-annotations": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "__MSG_commandToggleAnnotations__"
+    }
+  }
 }

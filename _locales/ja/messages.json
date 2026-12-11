@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Teahouse チベット語",
+    "message": "Teahouse Languages",
     "description": "Short extension name (toolbar, popup header)"
   },
   "extensionFullName": {
-    "message": "Teahouse チベット語：辞書と学習パートナー",
+    "message": "Teahouse Languages：チベット語辞書と学習パートナー",
     "description": "Full extension name shown in the Chrome Web Store and extensions page"
   },
   "extensionDescription": {
@@ -12,7 +12,7 @@
     "description": "Extension description"
   },
   "settingsTitle": {
-    "message": "Teahouse チベット語",
+    "message": "Teahouse Languages",
     "description": "Options page title"
   },
   "settingsIntro": {
@@ -20,7 +20,7 @@
     "description": "Options page intro"
   },
   "popupTitle": {
-    "message": "Teahouse チベット語",
+    "message": "Teahouse Languages",
     "description": "Popup title"
   },
   "popupIntro": {
@@ -188,11 +188,11 @@
     "description": "Options note that dictionary definitions are English-only for now"
   },
   "loadingAria": {
-    "message": "Teahouse チベット語を読み込み中",
+    "message": "Teahouse Languagesを読み込み中",
     "description": "Accessible label for the in-page loading indicator"
   },
   "testTextHeading": {
-    "message": "Teahouse チベット語のテストテキスト",
+    "message": "Teahouse Languagesのテストテキスト",
     "description": "Heading above the sample Tibetan text inserted into a page"
   },
   "pos_PROPN": {
@@ -284,7 +284,7 @@
     "description": "Popup button that opens the dictionary page"
   },
   "dictionaryPageTitle": {
-    "message": "Teahouse チベット語辞書",
+    "message": "チベット語辞書 — Teahouse Languages",
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
@@ -344,7 +344,7 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "単語帳 — Teahouse チベット語",
+    "message": "単語帳 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
@@ -668,7 +668,7 @@
     "description": "Button: turn the extension back on for this site"
   },
   "welcomeTitle": {
-    "message": "Teahouse Tibetan へようこそ",
+    "message": "Teahouse Languages へようこそ",
     "description": "Title of the page shown after installing"
   },
   "welcomeIntro": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Chrome のツールバーにあるパズルのアイコンをクリックし、Teahouse Tibetan の横のピンをクリックします。メニューから辞書、保存した単語、クイック設定を開けます。",
+    "message": "Chrome のツールバーにあるパズルのアイコンをクリックし、Teahouse Languages の横のピンをクリックします。メニューから辞書、保存した単語、クイック設定を開けます。",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -706,5 +706,53 @@
   "welcomePrivacy": {
     "message": "すべてお使いのパソコン上で動作します。単語はこのブラウザーに保存され、文の翻訳を選ばない限り、何も送信されません。",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "このサイトの注釈をオン・オフする",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
+  },
+  "particleLabel": {
+    "message": "文法",
+    "description": "Definition box: label before a note on a grammatical particle"
+  },
+  "particleEnding": {
+    "message": "語尾",
+    "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "リーダー",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "リーダー",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "チベット語のテキストを貼り付けるか、テキストファイルを開くと、定義付きで読めます。",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "読むテキスト",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "読む",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "テキストファイルを開く",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "クリア",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "PDF を読むときは、Chrome で開いてすべて選択（Ctrl+A または Cmd+A）し、コピーしてここに貼り付けてください。チベット語を独自のフォントコードで保存している PDF は文字化けしてコピーされるため、まだここでは読めません。",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "最初の 100 万文字だけを表示しています。",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

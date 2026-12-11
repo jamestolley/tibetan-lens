@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-i18n="welcomeTitle">Welcome to Teahouse Tibetan</title>
+    <title data-i18n="welcomeTitle">Welcome to Teahouse Languages</title>
     <link rel="stylesheet" href="../src/dictionary/index.css" />
     <link rel="stylesheet" href="../src/content/content.css" />
     <link rel="stylesheet" href="../src/welcome/index.css" />
@@ -11,8 +11,8 @@
   <body>
     <main class="dictionary-shell">
       <header class="hero">
-        <p class="eyebrow"><span data-i18n="extensionName">Teahouse Tibetan</span> <span lang="bo" data-teahouse-skip>བོད་ཡིག་ཇ་ཁང་།</span></p>
-        <h1 data-i18n="welcomeTitle">Welcome to Teahouse Tibetan</h1>
+        <p class="eyebrow"><span data-i18n="extensionName">Teahouse Languages</span> <span lang="bo" data-teahouse-skip>བོད་ཡིག་ཇ་ཁང་།</span></p>
+        <h1 data-i18n="welcomeTitle">Welcome to Teahouse Languages</h1>
         <p class="intro" data-i18n="welcomeIntro">You're all set. Teahouse now works on every web page with Tibetan text. Try it on the sample below.</p>
       </header>
 
@@ -32,7 +32,7 @@
 
       <section class="welcome-card">
         <h2 data-i18n="welcomePinHeading">Keep Teahouse in reach</h2>
-        <p data-i18n="welcomePinText">Click the puzzle-piece icon in Chrome's toolbar, then the pin next to Teahouse Tibetan. Its menu has the dictionary, your words and quick settings.</p>
+        <p data-i18n="welcomePinText">Click the puzzle-piece icon in Chrome's toolbar, then the pin next to Teahouse Languages. Its menu has the dictionary, your words and quick settings.</p>
       </section>
 
       <section class="welcome-card">
@@ -40,6 +40,7 @@
         <div class="welcome-actions">
           <a class="welcome-button is-primary" href="dictionary.html" data-i18n="dictionaryButton">Dictionary</a>
           <a class="welcome-button" href="words.html" data-i18n="myWordsButton">My words</a>
+          <a class="welcome-button" href="reader.html" data-i18n="readerButton">Reader</a>
           <button id="welcomeOptions" class="welcome-button" type="button" data-i18n="options">Options</button>
         </div>
         <p class="welcome-note" data-i18n="welcomePrivacy">Everything runs on your computer. Your words stay in this browser, and nothing is sent anywhere unless you choose to translate a sentence.</p>
@@ -52,6 +53,9 @@
     <script src="../src/shared/defaults.js"></script>
     <script src="../src/shared/storage.js"></script>
     <script src="../src/shared/tibetan.js"></script>
+    <script src="../src/shared/particles.js"></script>
+    <script src="../src/languages/registry.js"></script>
+    <script src="../src/languages/bo.js"></script>
     <script src="../src/shared/wordList.js"></script>
     <script src="../src/shared/jsewts.js"></script>
     <script src="../src/shared/ewts-converter.js"></script>
