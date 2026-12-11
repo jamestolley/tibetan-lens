@@ -706,5 +706,9 @@
   "welcomePrivacy": {
     "message": "一切都在你的电脑上运行。你的词语只保存在此浏览器中,除非你选择翻译句子,否则不会发送任何内容。",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "在此网站上开启或关闭注释",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
   }
 }

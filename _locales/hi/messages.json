@@ -706,5 +706,9 @@
   "welcomePrivacy": {
     "message": "सब कुछ आपके कंप्यूटर पर चलता है। आपके शब्द इसी ब्राउज़र में रहते हैं, और जब तक आप किसी वाक्य का अनुवाद नहीं चुनते, कुछ भी कहीं नहीं भेजा जाता।",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "इस साइट पर एनोटेशन चालू या बंद करें",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
   }
 }

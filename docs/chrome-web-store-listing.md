@@ -28,6 +28,8 @@ READ
 • Instant definitions: click or hover a word for its meaning, Wylie transliteration and pronunciation.
 • Color by part of speech (optional) shows the shape of a sentence at a glance.
 • Translate a sentence: click the shad (།) at the end of any sentence to open it in Google Translate.
+• Copy and paste as usual: annotated text keeps the page's exact characters.
+• Pause any site from the toolbar button, or with the shortcut Alt+Shift+T.
 
 LOOK UP
 • A full dictionary page: search by Tibetan script, Wylie or English.

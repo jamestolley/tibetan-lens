@@ -706,5 +706,9 @@
   "welcomePrivacy": {
     "message": "すべてお使いのパソコン上で動作します。単語はこのブラウザーに保存され、文の翻訳を選ばない限り、何も送信されません。",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "このサイトの注釈をオン・オフする",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
   }
 }

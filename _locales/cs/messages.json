@@ -706,5 +706,9 @@
   "welcomePrivacy": {
     "message": "Vše běží ve vašem počítači. Vaše slova zůstávají v tomto prohlížeči a nic se nikam neodesílá, pokud se nerozhodnete přeložit větu.",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "Zapnout nebo vypnout poznámky na tomto webu",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
   }
 }

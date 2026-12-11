@@ -706,5 +706,9 @@
   "welcomePrivacy": {
     "message": "모든 작업은 내 컴퓨터에서 이루어집니다. 단어는 이 브라우저에만 저장되며, 문장 번역을 선택하지 않는 한 아무것도 전송되지 않습니다.",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "이 사이트에서 주석 켜기/끄기",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
   }
 }

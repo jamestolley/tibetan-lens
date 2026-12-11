@@ -706,5 +706,9 @@
   "welcomePrivacy": {
     "message": "Alles draait op je eigen computer. Je woorden blijven in deze browser en er wordt niets verstuurd, tenzij je ervoor kiest een zin te vertalen.",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "Annotaties op deze site aan- of uitzetten",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
   }
 }

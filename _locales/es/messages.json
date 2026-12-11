@@ -706,5 +706,9 @@
   "welcomePrivacy": {
     "message": "Todo funciona en tu ordenador. Tus palabras se quedan en este navegador y no se envía nada a ningún sitio salvo que decidas traducir una oración.",
     "description": "Welcome page: privacy reassurance"
+  },
+  "commandToggleAnnotations": {
+    "message": "Activar o desactivar las anotaciones en este sitio",
+    "description": "Keyboard shortcut description in chrome://extensions/shortcuts."
   }
 }
