@@ -64,7 +64,7 @@
     if (!state.settings?.highlightKnowledge) {
       return "";
     }
-    const key = extension.tibetan.normalizeLookupKey(lookupKey || "");
+    const key = language().normalizeLookupKey(lookupKey || "");
     if (state.knowledge.known.has(key)) {
       return "is-known";
     }
@@ -129,14 +129,15 @@
     return element;
   }
 
-  // Shad and related marks end Tibetan sentences and clauses.
-  const SENTENCE_END_PATTERN = /([\u0f0d-\u0f12\u0f14]+)/u;
-  const SENTENCE_END_MARKS = /[\u0f0d-\u0f12\u0f14]+/gu;
+  // The language pack for this page (src/languages), from settings.
+  function language() {
+    return extension.languages.current();
+  }
 
   // Appends punctuation, wrapping each run of sentence-ending marks in a
   // focusable span that offers "Translate this sentence".
   function appendPunctuation(fragment, text) {
-    text.split(SENTENCE_END_PATTERN).forEach((part, index) => {
+    text.split(language().sentenceEnd.pattern).forEach((part, index) => {
       if (!part) {
         return;
       }
@@ -164,14 +165,9 @@
     const range = document.createRange();
     range.setStart(block, 0);
     range.setEndAfter(mark);
-    const parts = range
-      .toString()
-      .replace(/[\s\u0f0d-\u0f12\u0f14]+$/u, "")
-      .split(SENTENCE_END_MARKS);
-    return (parts[parts.length - 1] || "")
-      .trim()
-      // Tibetan drops the tsek before a shad, except after ང (ང་།).
-      .replace(/(?<!\u0f44)\u0f0b$/u, "");
+    const { trailing, marks, tidy } = language().sentenceEnd;
+    const parts = range.toString().replace(trailing, "").split(marks);
+    return tidy((parts[parts.length - 1] || "").trim());
   }
 
   // Google Translate wants a primary language code, except for Chinese,
@@ -191,8 +187,9 @@
     if (!sentence) {
       return;
     }
-    const url = `https://translate.google.com/?sl=bo&tl=${encodeURIComponent(translateTargetLanguage())}&text=${encodeURIComponent(
-      `${sentence}།`
+    const { translateCode, sentenceEnd } = language();
+    const url = `https://translate.google.com/?sl=${encodeURIComponent(translateCode)}&tl=${encodeURIComponent(translateTargetLanguage())}&text=${encodeURIComponent(
+      `${sentence}${sentenceEnd.suffix || ""}`
     )}&op=translate`;
     extension.tooltip.showSentence(mark, { sentence, url });
   }
@@ -201,7 +198,7 @@
   // word spacing is a CSS margin (class is-spaced), which copying ignores.
   function appendTokens(fragment, run, tokens) {
     let annotatedWords = 0;
-    const pieces = extension.tibetan.alignTokens(run, tokens);
+    const pieces = language().alignTokens(run, tokens);
 
     pieces.forEach((piece, index) => {
       const token = piece.token;
@@ -257,7 +254,7 @@
   function tibetanRunsOf(texts) {
     const runs = new Set();
     texts.forEach((text) => {
-      extension.tibetan.splitByTibetanRuns(text || "").forEach((segment) => {
+      language().splitRuns(text || "").forEach((segment) => {
         if (segment.type !== "text") {
           runs.add(segment.text);
         }
@@ -300,7 +297,7 @@
   // Replaces a text node with annotated words, using tokens already fetched.
   // Returns null (and leaves the node alone) if any run has no tokens yet.
   function renderTextNode(textNode) {
-    const segments = extension.tibetan.splitByTibetanRuns(textNode.textContent || "");
+    const segments = language().splitRuns(textNode.textContent || "");
     if (segments.some((segment) => segment.type !== "text" && !state.tokenCache.has(segment.text))) {
       return null;
     }
@@ -451,7 +448,7 @@
 
   function pageHasTibetan() {
     const root = document.body || document.documentElement;
-    return Boolean(root) && extension.tibetan.containsTibetan(root.textContent || "");
+    return Boolean(root) && language().containsText(root.textContent || "");
   }
 
   // A full rescan of the page.
@@ -478,6 +475,7 @@
         state.needsFullScan = false;
         state.pendingRoots.clear();
         state.settings = await extension.storage.getSettings();
+        extension.languages.use(state.settings.targetLanguage);
 
         // Most pages have no Tibetan: nothing to ask the background there. The
         // mutation observer calls back here if Tibetan text appears later.
@@ -829,7 +827,7 @@
       const element = node instanceof Element ? node : node.parentElement;
       return (node instanceof Element || node instanceof Text)
         && !element?.closest(ignoreSelector)
-        && extension.tibetan.containsTibetan(node.textContent || "");
+        && language().containsText(node.textContent || "");
     };
 
     if (mutation.type === "characterData") {
@@ -981,6 +979,7 @@
 
     extension.storage.onSettingsChanged((settings) => {
       state.settings = settings;
+      extension.languages.use(settings.targetLanguage);
       scheduleRefresh();
     });
 

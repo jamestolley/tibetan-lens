@@ -122,7 +122,7 @@
     if (!query) {
       return true;
     }
-    return [word.headword, word.gloss, extension.tibetan.toWylie(word.headword)]
+    return [word.headword, word.gloss, extension.languages.current().transliterate(word.headword)]
       .filter(Boolean)
       .some((text) => text.toLowerCase().includes(query));
   }
@@ -167,17 +167,17 @@
     const head = createElement("div", "result-head");
 
     const headword = createElement("a", "result-headword", word.headword);
-    headword.lang = "bo";
+    headword.lang = extension.languages.current().htmlLang;
     headword.href = dictionaryUrl(word.headword);
     headword.title = extension.i18n.getMessage("dictionaryLookUpWord");
     head.appendChild(headword);
 
     const extras = createElement("div", "result-extras");
-    const wylie = extension.tibetan.toWylie(word.headword);
+    const wylie = extension.languages.current().transliterate(word.headword);
     if (wylie) {
       extras.appendChild(createElement("span", "result-wylie", wylie));
     }
-    const phonetic = extension.tibetan.toPhonetic(word.headword);
+    const phonetic = extension.languages.current().pronounce(word.headword);
     if (phonetic) {
       extras.appendChild(createElement("span", "result-phonetic", phonetic));
     }
@@ -288,8 +288,8 @@
     const header = ["Tibetan", "Wylie", "Phonetic", "Definition", "Saved", "Source"];
     const rows = sortWords(state.words).map((word) => [
       word.headword,
-      extension.tibetan.toWylie(word.headword),
-      extension.tibetan.toPhonetic(word.headword),
+      extension.languages.current().transliterate(word.headword),
+      extension.languages.current().pronounce(word.headword),
       word.gloss,
       new Date(word.savedAt).toISOString().slice(0, 10),
       word.source?.url || ""
@@ -413,7 +413,7 @@
 
     const word = session.current;
     session.revealed = true;
-    ui.reviewRomanization.textContent = [extension.tibetan.toWylie(word.headword), extension.tibetan.toPhonetic(word.headword)]
+    ui.reviewRomanization.textContent = [extension.languages.current().transliterate(word.headword), extension.languages.current().pronounce(word.headword)]
       .filter(Boolean)
       .join(" · ");
     ui.reviewGloss.textContent = word.gloss || "";

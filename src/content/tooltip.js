@@ -171,8 +171,9 @@
       }
     }
 
-    if (settings?.showWylie) {
-      const wylie = extension.tibetan.toWylie(term);
+    const language = extension.languages.current();
+    if (settings?.showWylie && language.transliterate) {
+      const wylie = language.transliterate(term);
       if (wylie) {
         const wylieEl = document.createElement("span");
         wylieEl.className = "tibetan-extension-tooltip-wylie";
@@ -181,8 +182,8 @@
       }
     }
 
-    if (settings?.showPhonetic) {
-      const phonetic = extension.tibetan.toPhonetic(term);
+    if (settings?.showPhonetic && language.pronounce) {
+      const phonetic = language.pronounce(term);
       if (phonetic) {
         const phoneticEl = document.createElement("span");
         phoneticEl.className = "tibetan-extension-tooltip-phonetic";
@@ -195,7 +196,7 @@
       fragment.appendChild(extras);
     }
 
-    const particle = extension.particles?.explain(term, pos);
+    const particle = language.grammarNote?.(term, pos);
     if (particle) {
       const grammar = document.createElement("div");
       grammar.className = "tibetan-extension-tooltip-grammar";
@@ -286,7 +287,7 @@
 
     const preview = document.createElement("div");
     preview.className = "tibetan-extension-tooltip-sentence";
-    preview.lang = "bo";
+    preview.lang = extension.languages.current().htmlLang;
     preview.textContent =
       sentence.length > SENTENCE_PREVIEW_LENGTH ? `${sentence.slice(0, SENTENCE_PREVIEW_LENGTH)}…` : `${sentence}།`;
     fragment.appendChild(preview);

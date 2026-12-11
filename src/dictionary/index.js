@@ -106,7 +106,7 @@
     const head = createElement("div", "result-head");
     const headword = createElement("button", "result-headword", result.headword);
     headword.type = "button";
-    headword.lang = "bo";
+    headword.lang = extension.languages.current().htmlLang;
     headword.title = extension.i18n.getMessage("dictionaryLookUpWord");
     headword.addEventListener("click", () => runSearch(result.headword, { push: true }));
     head.appendChild(headword);
@@ -115,11 +115,11 @@
     (result.posList || []).forEach((pos) => {
       extras.appendChild(createElement("span", "result-pos", friendlyPos(pos)));
     });
-    const wylie = extension.tibetan.toWylie(result.headword);
+    const wylie = extension.languages.current().transliterate(result.headword);
     if (wylie) {
       extras.appendChild(createElement("span", "result-wylie", wylie));
     }
-    const phonetic = extension.tibetan.toPhonetic(result.headword);
+    const phonetic = extension.languages.current().pronounce(result.headword);
     if (phonetic) {
       extras.appendChild(createElement("span", "result-phonetic", phonetic));
     }
@@ -161,7 +161,7 @@
     const title = createElement("h2", "", extension.i18n.getMessage(titleKey));
     if (subtitle) {
       const sub = createElement("span", "result-section-sub", subtitle);
-      sub.lang = "bo";
+      sub.lang = extension.languages.current().htmlLang;
       title.appendChild(sub);
     }
     section.appendChild(title);
@@ -200,7 +200,7 @@
       const item = createElement("li");
       const syllable = createElement("button", "result-headword is-small", `${part}་`);
       syllable.type = "button";
-      syllable.lang = "bo";
+      syllable.lang = extension.languages.current().htmlLang;
       syllable.addEventListener("click", () => runSearch(part, { push: true }));
       item.appendChild(syllable);
       item.appendChild(document.createTextNode(` — ${gloss}`));
@@ -253,7 +253,7 @@
       // Latin input may be Wylie or English, so try both. Wylie results only
       // appear when the converted text is a real headword, because the
       // converter turns any Latin string into (often meaningless) Tibetan.
-      const tibetan = extension.tibetan.fromWylie(query);
+      const tibetan = extension.languages.current().fromTransliteration(query);
       const wylieResults = tibetan ? lookup.searchTibetan(tibetan, state.settings, RESULT_LIMIT) : [];
       const englishResults = lookup.searchEnglish(query, state.settings, RESULT_LIMIT);
       const wylieSection = wylieResults.length
@@ -262,7 +262,7 @@
       const englishSection = englishResults.length
         ? renderSection("dictionaryResultsEnglish", "", englishResults, query.toLowerCase())
         : null;
-      const wylieExact = wylieResults[0]?.headword === extension.tibetan.normalizeLookupKey(tibetan);
+      const wylieExact = wylieResults[0]?.headword === extension.languages.current().normalizeLookupKey(tibetan);
 
       if (wylieExact) {
         sections.push(wylieSection, englishSection);

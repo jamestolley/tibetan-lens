@@ -23,7 +23,7 @@
       return true;
     }
 
-    return !extension.tibetan.containsTibetan(node.textContent || "");
+    return !extension.languages.current().containsText(node.textContent || "");
   }
 
   extension.replacementEngine = {
