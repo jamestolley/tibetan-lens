@@ -95,7 +95,8 @@
     });
   }
 
-  function createWordElement(token) {
+  // text is the word exactly as the page has it (with its tsek, if any).
+  function createWordElement(token, text) {
     const element = document.createElement("span");
     const posClass = state.settings?.colorByPos
       ? `tibetan-extension-word--${token.pos || "UNKNOWN"}`
@@ -114,11 +115,8 @@
     element.dataset.posList = (token.posList || []).join("|");
     element.dataset.posInferred = token.posInferred ? "1" : "";
 
-    const TSEK = "་";
-    element.textContent =
-      token.text && !/[\u0f0b-\u0f14]$/.test(token.text)
-        ? token.text + TSEK
-        : token.text;
+    // The page's own characters, so copied text matches the original.
+    element.textContent = text;
 
     if (state.settings?.minTibetanFontSize) {
       element.style.fontSize = `max(1em, ${state.settings.minTibetanFontSize}px)`;
@@ -167,8 +165,6 @@
       .replace(/[\s\u0f0d-\u0f12\u0f14]+$/u, "")
       .split(SENTENCE_END_MARKS);
     return (parts[parts.length - 1] || "")
-      // Drop the spaces the extension inserts between words.
-      .replace(/(?<=[\u0f00-\u0fff])[ \u00a0]+(?=[\u0f00-\u0fff])/gu, "")
       .trim()
       // Tibetan drops the tsek before a shad, except after ང (ང་།).
       .replace(/(?<!\u0f44)\u0f0b$/u, "");
@@ -197,28 +193,30 @@
     extension.tooltip.showSentence(mark, { sentence, url });
   }
 
-  function appendTokens(fragment, tokens) {
+  // Lays the run's tokens over its original text. The text is never changed:
+  // word spacing is a CSS margin (class is-spaced), which copying ignores.
+  function appendTokens(fragment, run, tokens) {
     let annotatedWords = 0;
+    const pieces = extension.tibetan.alignTokens(run, tokens);
 
-    tokens.forEach((token, index) => {
-      if (token.type === "word") {
-        fragment.appendChild(createWordElement(token));
-        annotatedWords += 1;
-
-        const nextToken = tokens[index + 1];
-        if (state.settings.insertSpaces && nextToken && nextToken.type === "word") {
-          fragment.appendChild(document.createTextNode(" "));
+    pieces.forEach((piece, index) => {
+      const token = piece.token;
+      if (token?.type === "word") {
+        const element = createWordElement(token, piece.text);
+        if (state.settings.insertSpaces && pieces[index + 1]?.token?.type === "word") {
+          element.classList.add("is-spaced");
         }
-
+        fragment.appendChild(element);
+        annotatedWords += 1;
         return;
       }
 
-      if (token.type === "punctuation") {
-        appendPunctuation(fragment, token.text);
+      if (token?.type === "punctuation") {
+        appendPunctuation(fragment, piece.text);
         return;
       }
 
-      fragment.appendChild(document.createTextNode(token.text));
+      fragment.appendChild(document.createTextNode(piece.text));
     });
 
     return annotatedWords;
@@ -312,7 +310,7 @@
         return;
       }
 
-      annotatedWords += appendTokens(fragment, state.tokenCache.get(segment.text));
+      annotatedWords += appendTokens(fragment, segment.text, state.tokenCache.get(segment.text));
     });
 
     extension.replacementEngine.replaceTextNode(textNode, fragment);

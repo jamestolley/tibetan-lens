@@ -69,7 +69,55 @@
     return "";
   }
 
+  // Marks that sit between words in the original text: tsek, the
+  // non-breaking tsek and whitespace.
+  const BETWEEN_WORDS = /[\u0f0b\u0f0c\s]/u;
+
+  // Lays tokens back over the text they came from, so the page keeps its
+  // exact characters: each word takes its own syllables plus the tsek that
+  // follows it in the original (none before a shad), and anything the
+  // tokenizer dropped stays as plain text. Returns pieces of
+  // { token, text } (token is null for plain text); joined, their text is
+  // always the original run.
+  function alignTokens(run, tokens) {
+    const pieces = [];
+    let cursor = 0;
+
+    for (const token of tokens) {
+      const text = token?.text || "";
+      if (!text) {
+        continue;
+      }
+      let start = cursor;
+      while (start < run.length && !run.startsWith(text, start) && BETWEEN_WORDS.test(run[start])) {
+        start += 1;
+      }
+      if (!run.startsWith(text, start)) {
+        // The token isn't where we expected it: keep the rest as plain text.
+        break;
+      }
+      if (start > cursor) {
+        pieces.push({ token: null, text: run.slice(cursor, start) });
+      }
+      let end = start + text.length;
+      if (token.type === "word") {
+        while (end < run.length && /[\u0f0b\u0f0c]/u.test(run[end])) {
+          end += 1;
+        }
+      }
+      pieces.push({ token, text: run.slice(start, end) });
+      cursor = end;
+    }
+
+    if (cursor < run.length) {
+      pieces.push({ token: null, text: run.slice(cursor) });
+    }
+    return pieces;
+  }
+
   extension.tibetan = {
+    alignTokens,
+
     toWylie,
     fromWylie,
     toPhonetic,

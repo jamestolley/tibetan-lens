@@ -18,6 +18,11 @@
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 
+/* Space between words without adding characters to the page's text. */
+.tibetan-extension-word.is-spaced {
+  margin-inline-end: 0.35em;
+}
+
 .tibetan-extension-word.is-matched {
   background: rgba(190, 134, 30, 0.14);
 }

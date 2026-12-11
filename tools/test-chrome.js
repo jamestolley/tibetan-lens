@@ -29,11 +29,12 @@ function loadPlaywright() {
 const WORD = ".tibetan-extension-word";
 const TOOLTIP = "#tibetan-extension-tooltip";
 const GREETING = "བཀྲ་ཤིས་བདེ་ལེགས།";
+const FIRST = "ང་བོད་ཡིག་སློབ་སྦྱོང་བྱེད་ཀྱི་ཡོད། སངས་རྒྱས་ཀྱི་ཆོས་ལ་སྐྱབས་སུ་མཆིའོ།";
 
 const PAGES = {
   "/tibetan.html": `<!doctype html><meta charset="utf-8"><title>Tibetan</title>
     <h1>${GREETING}</h1>
-    <p id="first">ང་བོད་ཡིག་སློབ་སྦྱོང་བྱེད་ཀྱི་ཡོད། སངས་རྒྱས་ཀྱི་ཆོས་ལ་སྐྱབས་སུ་མཆིའོ།</p>
+    <p id="first">${FIRST}</p>
     <p id="mixed">Mixed text: མི་མང་པོས་རྒྱལ་སྤྱིའི་ཚོགས་འདུར་ཞུགས། and English after.</p>
     <button id="add">Add text</button>
     <script>
@@ -121,6 +122,25 @@ async function main() {
     const wordCount = await first.locator(WORD).count();
     check("Tibetan words are annotated on the first page", wordCount >= 10, `${wordCount} words, ${firstMs} ms`);
     check("English in a mixed paragraph is left as it was", (await first.locator("#mixed").innerText()).includes("and English after."));
+    const pageText = await first.evaluate(() => ({
+      heading: document.querySelector("h1").textContent,
+      first: document.getElementById("first").textContent,
+      copied: (() => {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById("first"));
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const text = selection.toString();
+        selection.removeAllRanges();
+        return text;
+      })()
+    }));
+    check(
+      "Annotated text keeps the page's exact characters",
+      pageText.heading === GREETING && pageText.first === FIRST && pageText.copied === FIRST,
+      pageText.copied === FIRST ? "" : `copied ${JSON.stringify(pageText.copied)}`
+    );
 
     // A definition opens on click (the default tooltip mode).
     await first.locator(WORD, { hasText: "བཀྲ་ཤིས" }).first().click();
