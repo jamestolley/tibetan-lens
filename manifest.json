@@ -21,31 +21,9 @@
   },
   "options_page": "src/options/index.html",
   "background": {
-    "service_worker": "src/background/service-worker.js"
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
   },
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "public/data/resources/SylComponents.json",
-        "public/data/dialect_packs/botok_general/dictionary/words/tsikchen.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/uncompound_lexicon.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/ancient.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/exceptions.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/dagdra.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/hopkins.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/84000.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/curated_glosses.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/pos_overrides.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/gloss_pos_inferred.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/soas_pos.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words/actib_pos.tsv",
-        "public/data/dialect_packs/botok_general/dictionary/words_non_inflected/particles.tsv"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
-    }
-  ],
   "content_scripts": [
     {
       "matches": [
@@ -60,8 +38,6 @@
         "src/shared/wordList.js",
         "src/shared/jsewts.js",
         "src/shared/ewts-converter.js",
-        "src/core/botokPackManifest.js",
-        "src/core/botokTokenizer.js",
         "src/content/replacement-engine.js",
         "src/content/tooltip.js",
         "src/content/content-script.js"

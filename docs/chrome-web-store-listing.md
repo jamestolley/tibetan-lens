@@ -86,7 +86,7 @@ Help people read and learn Tibetan on web pages: it splits Tibetan text into wor
 | --- | --- |
 | `storage` | Saves the user's settings (sync storage) and the words they choose to save, with their review history (local storage). |
 | `activeTab` | Lets the popup refresh the annotations on, or insert sample text into, the page the user is viewing, and read that page's hostname for "Pause on this site". |
-| Host permission (content script on all URLs) | Tibetan text can appear on any website. The content script checks each page for Tibetan characters and, only if it finds some, splits that text into words and shows definitions on the page. Page content is processed locally and never stored or transmitted. |
+| Host permission (content script on all URLs) | Tibetan text can appear on any website. The content script checks each page for Tibetan characters and, only if it finds some, sends that text to the extension's own background service worker, which splits it into words using the packaged dictionaries (kept in the browser's IndexedDB) and returns definitions to show on the page. Page content is processed locally and never stored or transmitted. |
 
 **Remote code:** No, I am not using remote code. All JavaScript and dictionary data are packaged in the extension.
 
