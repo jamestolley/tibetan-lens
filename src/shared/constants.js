@@ -14,7 +14,10 @@
     },
     messages: {
       refreshAnnotations: "refresh-annotations",
-      insertTestText: "insert-test-text"
+      insertTestText: "insert-test-text",
+      // Page scripts ask the background to segment text and look words up.
+      lexiconSegment: "lexicon-segment",
+      lexiconLookup: "lexicon-lookup"
     }
   };
 })();

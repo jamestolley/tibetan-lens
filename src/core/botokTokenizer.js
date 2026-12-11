@@ -833,6 +833,11 @@
     return bestMatch;
   }
 
+  // Lexicon senses are trimmed, so they carry the full sense's key count.
+  function senseKeyCount(sense) {
+    return typeof sense.keyCount === "number" && typeof sense.id === "number" ? sense.keyCount : Object.keys(sense).length;
+  }
+
   function chooseDefaultSense(senses) {
     const affixed = [];
     const nonAffixed = [];
@@ -857,7 +862,7 @@
       return null;
     }
 
-    return [...group].sort((left, right) => Object.keys(right).length - Object.keys(left).length)[0];
+    return [...group].sort((left, right) => senseKeyCount(right) - senseKeyCount(left))[0];
   }
 
   const POS_SOURCE_RANK = {
@@ -900,11 +905,12 @@
     };
   }
 
+  // match is { endIndex, senses } from a matcher, or null for an unknown
+  // syllable.
   function createWordToken(syllables, match) {
     const surfaceText = joinSurfaceSyllables(syllables);
     const formKey = normalizeForm(surfaceText);
-    const trieData = match?.node?.data ? structuredClone(match.node.data) : { _: {} };
-    const senses = Array.isArray(trieData.senses) ? trieData.senses : [];
+    const senses = match && Array.isArray(match.senses) ? match.senses : [];
     const defaultSense = chooseDefaultSense(senses);
     const posInfo = collectPosInfo(senses);
 
@@ -962,7 +968,20 @@
     };
   }
 
-  function tokenizeSyllableGroup(syllables, trie) {
+  // The in-memory matcher: walks the trie from a start syllable and returns
+  // the longest dictionary word there with a copy of its senses.
+  function trieMatcher(trie) {
+    return (syllables, startIndex) => {
+      const match = findLongestMatch(syllables, startIndex, trie);
+      if (!match) {
+        return null;
+      }
+      const trieData = match.node.data ? structuredClone(match.node.data) : { _: {} };
+      return { endIndex: match.endIndex, senses: Array.isArray(trieData.senses) ? trieData.senses : [] };
+    };
+  }
+
+  function tokenizeSyllableGroup(syllables, matcher) {
     const tokens = [];
     let index = 0;
 
@@ -980,7 +999,7 @@
         continue;
       }
 
-      const match = findLongestMatch(syllables, index, trie);
+      const match = matcher(syllables, index);
 
       if (match) {
         tokens.push(createWordToken(syllables.slice(index, match.endIndex + 1), match));
@@ -995,7 +1014,7 @@
     return tokens;
   }
 
-  function tokenizeRun(run, trie) {
+  function tokenizeRun(run, matcher) {
     const units = buildRunUnits(run, 0);
     const tokens = [];
     let syllables = [];
@@ -1005,7 +1024,7 @@
         return;
       }
 
-      tokens.push(...tokenizeSyllableGroup(syllables, trie));
+      tokens.push(...tokenizeSyllableGroup(syllables, matcher));
       syllables = [];
     }
 
@@ -1105,8 +1124,9 @@
       return entry.dictionaryLabel;
     }
 
-    if (entry.dictionaryId && runtime.pack?.catalog?.[entry.dictionaryId]?.label) {
-      return runtime.pack.catalog[entry.dictionaryId].label;
+    const catalog = runtime.pack?.catalog || extension.botokPackManifest?.dictionaryCatalog;
+    if (entry.dictionaryId && catalog?.[entry.dictionaryId]?.label) {
+      return catalog[entry.dictionaryId].label;
     }
 
     return "Botok Demo Pack";
@@ -1292,6 +1312,12 @@
       return [];
     }
 
+    return lookupInEntries(term, settings, getSearchIndex().byKey.get(normalizeForm(term)) || []);
+  }
+
+  // Dictionary entries for one headword, from the in-memory search index or
+  // from the shared lexicon's entry records.
+  function lookupInEntries(term, settings, headwordEntries) {
     const digitText = (term || "").replace(/[\u0f0b\s]/gu, "");
     if (isTibetanDigitRun(digitText)) {
       const arabic = tibetanDigitsToArabic(digitText);
@@ -1310,7 +1336,7 @@
     const headword = normalizeForm(term);
     const unique = new Map();
 
-    (getSearchIndex().byKey.get(headword) || []).forEach((entry) => {
+    (headwordEntries || []).forEach((entry) => {
       if (entry.dictionaryId && !enabledDictionaryIds.has(entry.dictionaryId)) {
         return;
       }
@@ -1353,6 +1379,299 @@
     return [...unique.values()];
   }
 
+  // ---- Shared lexicon ------------------------------------------------------
+  //
+  // Web pages don't load the dictionaries themselves. The background builds
+  // this lexicon once from the same pack, keeps it in IndexedDB, and answers
+  // each tab with only the records its text needs (see
+  // src/background/lexicon-store.js).
+  //
+  // There is one record per trie path (syllables joined with a tsek), grouped
+  // in shards by first syllable. It keeps
+  // the events that shaped that node while the whole pack loaded, each tagged
+  // with the dictionary that caused it, so any set of enabled dictionaries
+  // gives the same words and senses the in-memory trie would:
+  //   e: [[seq, "a" (became a word) or "d" (removed), dictionaryId or null], ...]
+  //   s: [[seq, sense id], ...]
+  // A path that only leads to longer words has empty lists. Senses are shared
+  // between paths and stored once by id. They keep only what tokens are built
+  // from (lemma, part of speech and where it came from) and the full sense's
+  // key count, which the default-sense choice sorts by; the id stands in for
+  // the full sense when duplicates are dropped. Glosses are read from the
+  // entry records instead.
+  const LEXICON_SCHEMA = 1;
+
+  function lexiconKey(syllables) {
+    return syllables.join(TSEK);
+  }
+
+  class LexiconRecorder extends BrowserTrie {
+    // BrowserTrie populates from its constructor, before subclass fields
+    // exist, so state is created on first use.
+    recorderState() {
+      if (!this.lexicon) {
+        this.lexicon = { records: new Map(), seq: 0, dictionaryId: null, senseIds: new Map(), senses: new Map() };
+      }
+      return this.lexicon;
+    }
+
+    addEntry(entry, category) {
+      this.recorderState().dictionaryId = entry.dictionaryId || null;
+      super.addEntry(entry, category);
+    }
+
+    add(word) {
+      const state = this.recorderState();
+      let key = "";
+      word.forEach((syllable, index) => {
+        key = index ? `${key}${TSEK}${syllable}` : syllable;
+        if (!state.records.has(key)) {
+          state.records.set(key, { e: [], s: [] });
+        }
+      });
+      state.records.get(key).e.push([state.seq++, "a", state.dictionaryId]);
+    }
+
+    deactivate(word) {
+      const state = this.recorderState();
+      const record = state.records.get(lexiconKey(word));
+      if (!record) {
+        return false;
+      }
+      record.e.push([state.seq++, "d", state.dictionaryId]);
+      return true;
+    }
+
+    addData(word, data) {
+      if (!word || !word.length) {
+        return false;
+      }
+      const state = this.recorderState();
+      const record = state.records.get(lexiconKey(word));
+      if (!record) {
+        return false;
+      }
+      const fingerprint = JSON.stringify(data);
+      let id = state.senseIds.get(fingerprint);
+      if (id === undefined) {
+        id = state.senseIds.size;
+        state.senseIds.set(fingerprint, id);
+        state.senses.set(id, compactSense(data, id));
+      }
+      record.s.push([state.seq++, id]);
+      return true;
+    }
+  }
+
+  const COMPACT_SENSE_KEYS = ["lemma", "pos", "affixed", "dictionaryId", "posOnly", "posSource"];
+
+  function compactSense(data, id) {
+    const sense = { id, keyCount: Object.keys(data).length };
+    COMPACT_SENSE_KEYS.forEach((key) => {
+      if (Object.prototype.hasOwnProperty.call(data, key)) {
+        sense[key] = data[key];
+      }
+    });
+    return sense;
+  }
+
+  function isEnabledId(dictionaryId, enabledDictionaryIds) {
+    return !dictionaryId || enabledDictionaryIds.has(dictionaryId);
+  }
+
+  // Whether the path is a word for these dictionaries, after all events (or
+  // only those before beforeSeq).
+  function recordIsWord(record, enabledDictionaryIds, beforeSeq = Infinity) {
+    let isWord = false;
+    for (const [seq, kind, dictionaryId] of record.e || []) {
+      if (seq >= beforeSeq) {
+        break;
+      }
+      if (isEnabledId(dictionaryId, enabledDictionaryIds)) {
+        isWord = kind === "a";
+      }
+    }
+    return isWord;
+  }
+
+  // The senses the in-memory trie would hold: a sense was kept only if its
+  // dictionary is on and the path was already a word when it was added.
+  function recordSenses(record, enabledDictionaryIds, sensesById) {
+    const senses = [];
+    const seen = new Set();
+    for (const [seq, id] of record.s || []) {
+      const sense = sensesById.get(id);
+      if (
+        sense &&
+        !seen.has(sense.id) &&
+        isEnabledId(sense.dictionaryId, enabledDictionaryIds) &&
+        recordIsWord(record, enabledDictionaryIds, seq)
+      ) {
+        seen.add(sense.id);
+        senses.push(sense);
+      }
+    }
+    return senses;
+  }
+
+  // Builds every record from the loaded pack: words (trie paths) and entries
+  // (tooltip definitions by headword and lemma, without POS-only rows).
+  function buildLexicon(pack = runtime.pack) {
+    if (!pack) {
+      throw new Error("Botok pack is not loaded.");
+    }
+
+    const recorder = new LexiconRecorder(
+      pack.boSyl,
+      { dictionary: pack.dictionary, adjustments: pack.adjustments },
+      pack.profile
+    );
+    const { records: words, senses } = recorder.recorderState();
+    const entries = new Map();
+
+    function push(key, entry) {
+      if (!entries.has(key)) {
+        entries.set(key, []);
+      }
+      const list = entries.get(key);
+      if (list[list.length - 1] !== entry) {
+        list.push(entry);
+      }
+    }
+
+    [pack.dictionary, pack.adjustments].forEach((componentEntries) => {
+      Object.entries(componentEntries || {}).forEach(([category, list]) => {
+        if (category === "remove") {
+          return;
+        }
+        (list || []).forEach((entry) => {
+          if (entry.posOnly) {
+            return;
+          }
+          const compact = Object.fromEntries(
+            Object.entries({
+              formKey: entry.formKey,
+              lemma: entry.lemma,
+              pos: entry.pos,
+              sense: entry.sense,
+              dictionaryId: entry.dictionaryId,
+              dictionaryLabel: entry.dictionaryLabel
+            }).filter(([, value]) => value !== null && value !== undefined && value !== "")
+          );
+          push(entry.formKey, compact);
+          const lemmaKey = normalizeForm(entry.lemma || "");
+          if (lemmaKey) {
+            push(lemmaKey, compact);
+          }
+        });
+      });
+    });
+
+    return { wordShards: shardRecords(words), senses, entryShards: shardRecords(entries) };
+  }
+
+  function shardKey(key) {
+    return key.split(TSEK)[0];
+  }
+
+  // Groups records by their first syllable, so a page needs one read per
+  // distinct syllable it contains.
+  function shardRecords(records) {
+    const shards = new Map();
+    records.forEach((record, key) => {
+      const shard = shardKey(key);
+      if (!shards.has(shard)) {
+        shards.set(shard, new Map());
+      }
+      shards.get(shard).set(key, record);
+    });
+    return shards;
+  }
+
+  // Tokens for each run, the same as extension.tokenizer.segment, reading
+  // records through the store: getWordShards(firstSyllables) and
+  // getSenses(ids), each returning Promise<Map>.
+  async function segmentRunsWithLexicon(runs, settings, store) {
+    const enabledDictionaryIds = new Set(getEnabledDictionaryIds(settings));
+    const firstSyllables = new Set();
+    runs.forEach((run) => {
+      buildRunUnits(run, 0).forEach((unit) => {
+        if (unit.type === "syllable") {
+          firstSyllables.add(unit.cleanText);
+        }
+      });
+    });
+    const shards = firstSyllables.size ? await store.getWordShards([...firstSyllables]) : new Map();
+
+    function longestWord(syllables, startIndex) {
+      const shard = shards.get(syllables[startIndex].cleanText);
+      if (!shard) {
+        return null;
+      }
+      let key = null;
+      let best = null;
+      for (let endIndex = startIndex; endIndex < syllables.length; endIndex += 1) {
+        key = key === null ? syllables[endIndex].cleanText : `${key}${TSEK}${syllables[endIndex].cleanText}`;
+        const record = shard.get(key);
+        if (!record) {
+          break;
+        }
+        if (recordIsWord(record, enabledDictionaryIds)) {
+          best = { endIndex, record };
+        }
+      }
+      return best;
+    }
+
+    // First pass: which words the runs use, to read only their senses.
+    const senseIds = new Set();
+    runs.forEach((run) =>
+      tokenizeRun(run, (syllables, startIndex) => {
+        const best = longestWord(syllables, startIndex);
+        (best?.record.s || []).forEach(([, id]) => senseIds.add(id));
+        return best ? { endIndex: best.endIndex, senses: [] } : null;
+      })
+    );
+    const sensesById = senseIds.size ? await store.getSenses([...senseIds]) : new Map();
+
+    return runs.map((run) =>
+      tokenizeRun(run, (syllables, startIndex) => {
+        const best = longestWord(syllables, startIndex);
+        return best
+          ? { endIndex: best.endIndex, senses: recordSenses(best.record, enabledDictionaryIds, sensesById) }
+          : null;
+      })
+    );
+  }
+
+  // Dictionary entries for a term, read through store.getEntryShards.
+  async function lookupWithLexicon(terms, settings, store) {
+    const keys = terms.map((term) => normalizeForm(term));
+    const shardKeys = [...new Set(keys.filter(Boolean).map(shardKey))];
+    const shards = shardKeys.length ? await store.getEntryShards(shardKeys) : new Map();
+    return terms.map((term, index) =>
+      lookupInEntries(term, settings, shards.get(shardKey(keys[index]))?.get(keys[index]) || [])
+    );
+  }
+
+  // Lets the background free the parsed pack once the lexicon is stored.
+  function releasePack() {
+    runtime.pack = null;
+    runtime.loadPromise = null;
+    runtime.searchIndex = null;
+    runtime.trieCache.clear();
+  }
+
+  extension.lexicon = {
+    schema: LEXICON_SCHEMA,
+    buildLexicon,
+    segmentRuns: segmentRunsWithLexicon,
+    lookup: lookupWithLexicon,
+    normalizeForm,
+    ensurePack: ensureReady,
+    releasePack
+  };
+
   extension.botokLookup = {
     ensureReady,
     lookup(term, settings) {
@@ -1369,7 +1688,7 @@
         throw new Error("Botok tokenizer used before it was ready.");
       }
 
-      return tokenizeRun(run, getTrieForSettings(settings));
+      return tokenizeRun(run, trieMatcher(getTrieForSettings(settings)));
     }
   };
 })();

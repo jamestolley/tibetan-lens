@@ -1,0 +1,188 @@
+// End-to-end check of the extension in a real Chromium, with Playwright.
+//
+//   npx playwright install chromium     (once)
+//   npm run test:chrome                 (HEADED=1 to watch it)
+//
+// It stages the extension (tools/stage-unpacked.js), loads it into a fresh
+// Chromium profile, serves a few local pages and checks what a reader sees:
+// words annotated, a definition on click, the shared lexicon kept in
+// IndexedDB, a second tab that doesn't reload the dictionaries, new text
+// annotated as it appears, pages without Tibetan left alone, and the
+// extension's own pages opening without errors.
+const fs = require("fs");
+const http = require("http");
+const os = require("os");
+const path = require("path");
+const { execSync } = require("child_process");
+const { stage } = require("./stage-unpacked");
+
+function loadPlaywright() {
+  try {
+    return require("playwright");
+  } catch {
+    // Fall back to a global install (npm install -g playwright).
+    const globalRoot = execSync("npm root -g", { encoding: "utf8" }).trim();
+    return require(path.join(globalRoot, "playwright"));
+  }
+}
+
+const WORD = ".tibetan-extension-word";
+const TOOLTIP = "#tibetan-extension-tooltip";
+const GREETING = "བཀྲ་ཤིས་བདེ་ལེགས།";
+
+const PAGES = {
+  "/tibetan.html": `<!doctype html><meta charset="utf-8"><title>Tibetan</title>
+    <h1>${GREETING}</h1>
+    <p id="first">ང་བོད་ཡིག་སློབ་སྦྱོང་བྱེད་ཀྱི་ཡོད། སངས་རྒྱས་ཀྱི་ཆོས་ལ་སྐྱབས་སུ་མཆིའོ།</p>
+    <p id="mixed">Mixed text: མི་མང་པོས་རྒྱལ་སྤྱིའི་ཚོགས་འདུར་ཞུགས། and English after.</p>
+    <button id="add">Add text</button>
+    <script>
+      document.getElementById("add").addEventListener("click", () => {
+        const p = document.createElement("p");
+        p.id = "added";
+        p.textContent = "དེ་རིང་གནམ་གཤིས་ཡག་པོ་འདུག";
+        document.body.appendChild(p);
+      });
+    </script>`,
+  "/english.html": `<!doctype html><meta charset="utf-8"><title>English</title>
+    <p>No Tibetan here, just an ordinary page.</p>`
+};
+
+const results = [];
+function check(name, pass, detail = "") {
+  results.push({ name, pass, detail });
+  console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`);
+}
+
+function serve() {
+  const server = http.createServer((request, response) => {
+    const body = PAGES[new URL(request.url, "http://localhost").pathname];
+    response.writeHead(body ? 200 : 404, { "content-type": "text/html; charset=utf-8" });
+    response.end(body || "not found");
+  });
+  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
+}
+
+async function timeUntilWords(page, selector = WORD, timeout = 60000) {
+  const started = Date.now();
+  await page.waitForSelector(selector, { timeout });
+  return Date.now() - started;
+}
+
+async function jsHeapMb(page) {
+  const session = await page.context().newCDPSession(page);
+  await session.send("Performance.enable");
+  const { metrics } = await session.send("Performance.getMetrics");
+  await session.detach();
+  const used = metrics.find((metric) => metric.name === "JSHeapUsedSize");
+  return used ? used.value / 1024 / 1024 : NaN;
+}
+
+async function main() {
+  const { chromium } = loadPlaywright();
+  const extensionDir = stage(path.join(os.tmpdir(), "teahouse-unpacked"));
+  const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "teahouse-profile-"));
+  const server = await serve();
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  const context = await chromium.launchPersistentContext(profileDir, {
+    channel: "chromium",
+    headless: !process.env.HEADED,
+    args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`]
+  });
+
+  const consoleErrors = [];
+  context.on("page", (page) => {
+    page.on("console", (message) => {
+      if (message.type() === "error") {
+        consoleErrors.push(`${page.url()}: ${message.text()}`);
+      }
+    });
+    page.on("pageerror", (error) => consoleErrors.push(`${page.url()}: ${error.message}`));
+  });
+
+  try {
+    let [worker] = context.serviceWorkers();
+    worker = worker || (await context.waitForEvent("serviceworker", { timeout: 30000 }));
+    const extensionId = new URL(worker.url()).host;
+    check("Service worker starts", Boolean(extensionId), worker.url());
+
+    // The welcome page opens on install; close it so it doesn't skew timings.
+    for (const page of context.pages()) {
+      if (page.url().includes("welcome.html")) {
+        await page.close();
+      }
+    }
+
+    // First Tibetan page: may wait for the one-time lexicon build.
+    const first = await context.newPage();
+    await first.goto(`${base}/tibetan.html`);
+    const firstMs = await timeUntilWords(first);
+    const wordCount = await first.locator(WORD).count();
+    check("Tibetan words are annotated on the first page", wordCount >= 10, `${wordCount} words, ${firstMs} ms`);
+    check("English in a mixed paragraph is left as it was", (await first.locator("#mixed").innerText()).includes("and English after."));
+
+    // A definition opens on click (the default tooltip mode).
+    await first.locator(WORD, { hasText: "བཀྲ་ཤིས" }).first().click();
+    await first.waitForSelector(`${TOOLTIP}.is-visible`, { timeout: 10000 }).catch(() => {});
+    const tooltipText = (await first.locator(TOOLTIP).innerText().catch(() => "")) || "";
+    check("Clicking བཀྲ་ཤིས shows its definition", /fortune|luck|auspicious/i.test(tooltipText), tooltipText.slice(0, 80).replace(/\s+/g, " "));
+
+    // Close the definition, which can sit over the page's button.
+    await first.keyboard.press("Escape");
+    await first.mouse.click(5, 5);
+
+    // New text added by the page gets annotated too.
+    await first.locator("#add").dispatchEvent("click");
+    const addedMs = await timeUntilWords(first, `#added ${WORD}`, 10000).catch(() => -1);
+    check("Text added later is annotated", addedMs >= 0, addedMs >= 0 ? `${addedMs} ms` : "never annotated");
+
+    // The lexicon is kept once, in the extension's IndexedDB.
+    await first.waitForTimeout(1000);
+    const stored = await worker.evaluate(async () => {
+      const databases = await indexedDB.databases();
+      return databases.map((database) => database.name);
+    });
+    check("The lexicon is stored in IndexedDB", stored.includes("teahouse-lexicon"), stored.join(", "));
+
+    // Later tabs read the stored lexicon instead of rebuilding it.
+    const second = await context.newPage();
+    await second.goto(`${base}/tibetan.html`);
+    const secondMs = await timeUntilWords(second);
+    check("A second tab is annotated quickly", secondMs < 2000, `${secondMs} ms`);
+    const heap = await jsHeapMb(second);
+    check("A Tibetan tab stays light (under 60 MB of page memory)", heap < 60, `${heap.toFixed(1)} MB`);
+
+    // Pages without Tibetan get nothing added.
+    const english = await context.newPage();
+    await english.goto(`${base}/english.html`);
+    await english.waitForTimeout(1500);
+    check("Pages without Tibetan are left alone", (await english.locator(WORD).count()) === 0);
+
+    // The extension's own pages open without errors.
+    for (const pagePath of ["src/popup/index.html", "src/options/index.html", "pages/dictionary.html", "pages/words.html", "pages/welcome.html"]) {
+      const before = consoleErrors.length;
+      const page = await context.newPage();
+      await page.goto(`chrome-extension://${extensionId}/${pagePath}`);
+      await page.waitForTimeout(1500);
+      check(`${pagePath} opens without errors`, consoleErrors.length === before, consoleErrors.slice(before).join(" | ").slice(0, 200));
+      await page.close();
+    }
+
+    const pageErrors = consoleErrors.filter((line) => line.startsWith(base));
+    check("No errors on the test pages", pageErrors.length === 0, pageErrors.join(" | ").slice(0, 200));
+  } finally {
+    await context.close();
+    server.close();
+    fs.rmSync(profileDir, { recursive: true, force: true });
+  }
+
+  const failed = results.filter((result) => !result.pass);
+  console.log(`\n${results.length - failed.length} of ${results.length} checks passed.`);
+  process.exitCode = failed.length ? 1 : 0;
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
