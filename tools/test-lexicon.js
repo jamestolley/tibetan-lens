@@ -110,7 +110,12 @@ async function main() {
   let tokenCount = 0;
   for (const settings of settingsList) {
     // Compare what pages show: lexicon senses are trimmed on purpose.
-    const pageFields = (tokens) => tokens.map(({ senses: _senses, ...token }) => token);
+    const pageFields = (tokens) =>
+      tokens.map((token) => {
+        const copy = { ...token };
+        delete copy.senses;
+        return copy;
+      });
     const expected = runs.map((run) => pageFields(extension.tokenizer.segment(run, settings)));
     const actual = (await extension.lexicon.segmentRuns(runs, settings, store)).map(pageFields);
     runs.forEach((run, index) => {

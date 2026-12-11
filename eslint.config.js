@@ -25,6 +25,11 @@ module.exports = [
     }
   },
   {
+    // The background service worker is an ES module (manifest "type": "module").
+    files: ["src/background/service-worker.js"],
+    languageOptions: { sourceType: "module" }
+  },
+  {
     files: ["tools/**/*.js", "eslint.config.js"],
     languageOptions: {
       ecmaVersion: "latest",
