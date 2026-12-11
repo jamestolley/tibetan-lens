@@ -128,8 +128,12 @@ async function main() {
     const tooltipText = (await first.locator(TOOLTIP).innerText().catch(() => "")) || "";
     check("Clicking བཀྲ་ཤིས shows its definition", /fortune|luck|auspicious/i.test(tooltipText), tooltipText.slice(0, 80).replace(/\s+/g, " "));
 
+    // Close the definition, which can sit over the page's button.
+    await first.keyboard.press("Escape");
+    await first.mouse.click(5, 5);
+
     // New text added by the page gets annotated too.
-    await first.click("#add");
+    await first.locator("#add").dispatchEvent("click");
     const addedMs = await timeUntilWords(first, `#added ${WORD}`, 10000).catch(() => -1);
     check("Text added later is annotated", addedMs >= 0, addedMs >= 0 ? `${addedMs} ms` : "never annotated");
 
