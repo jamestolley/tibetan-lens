@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "Desinenza",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "Lettore",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "Lettore",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "Incolla testo tibetano o apri un file di testo per leggerlo con le definizioni.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "Testo da leggere",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "Leggi",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "Apri un file di testo",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "Cancella",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "Leggi un PDF? Aprilo in Chrome, seleziona tutto (Ctrl+A o Cmd+A), copia e incolla qui. Alcuni PDF salvano il tibetano con codici di carattere propri e si copiano con lettere sbagliate; quelli qui non si possono ancora leggere.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "Viene mostrato solo il primo milione di caratteri.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

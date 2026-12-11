@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "Endung",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "Leser",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "Leser",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "Füge tibetischen Text ein oder öffne eine Textdatei, um ihn mit Definitionen zu lesen.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "Text zum Lesen",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "Lesen",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "Textdatei öffnen",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "Leeren",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "Ein PDF lesen? Öffne es in Chrome, markiere alles (Strg+A oder Cmd+A), kopiere es und füge es hier ein. Manche PDFs speichern Tibetisch in eigenen Schriftcodes und werden als falsche Buchstaben kopiert; die lassen sich hier noch nicht lesen.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "Nur die ersten eine Million Zeichen werden angezeigt.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

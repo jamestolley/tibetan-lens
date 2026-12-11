@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "Terminaison",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "Lecteur",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "Lecteur",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "Collez du texte tibétain ou ouvrez un fichier texte pour le lire avec les définitions.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "Texte à lire",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "Lire",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "Ouvrir un fichier texte",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "Effacer",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "Vous lisez un PDF ? Ouvrez-le dans Chrome, sélectionnez tout (Ctrl+A ou Cmd+A), copiez et collez ici. Certains PDF codent le tibétain avec leurs propres polices et se copient avec de mauvaises lettres ; ceux-là ne peuvent pas encore être lus ici.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "Seul le premier million de caractères est affiché.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

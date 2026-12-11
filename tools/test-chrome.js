@@ -197,7 +197,7 @@ async function main() {
     check("Pages without Tibetan are left alone", (await english.locator(WORD).count()) === 0);
 
     // The extension's own pages open without errors.
-    for (const pagePath of ["src/popup/index.html", "src/options/index.html", "pages/dictionary.html", "pages/words.html", "pages/welcome.html"]) {
+    for (const pagePath of ["src/popup/index.html", "src/options/index.html", "pages/dictionary.html", "pages/words.html", "pages/welcome.html", "pages/reader.html"]) {
       const before = consoleErrors.length;
       const page = await context.newPage();
       await page.goto(`chrome-extension://${extensionId}/${pagePath}`);
@@ -205,6 +205,15 @@ async function main() {
       check(`${pagePath} opens without errors`, consoleErrors.length === before, consoleErrors.slice(before).join(" | ").slice(0, 200));
       await page.close();
     }
+
+    // The reader annotates pasted text.
+    const reader = await context.newPage();
+    await reader.goto(`chrome-extension://${extensionId}/pages/reader.html`);
+    await reader.locator("#readerText").fill(FIRST);
+    await reader.locator("#readerShow").click();
+    const readerMs = await timeUntilWords(reader, `#readerOutput ${WORD}`, 10000).catch(() => -1);
+    check("The reader annotates pasted text", readerMs >= 0, readerMs >= 0 ? `${readerMs} ms` : "never annotated");
+    await reader.close();
 
     const pageErrors = consoleErrors.filter((line) => line.startsWith(base));
     check("No errors on the test pages", pageErrors.length === 0, pageErrors.join(" | ").slice(0, 200));

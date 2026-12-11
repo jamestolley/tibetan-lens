@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "語尾",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "リーダー",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "リーダー",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "チベット語のテキストを貼り付けるか、テキストファイルを開くと、定義付きで読めます。",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "読むテキスト",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "読む",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "テキストファイルを開く",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "クリア",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "PDF を読むときは、Chrome で開いてすべて選択（Ctrl+A または Cmd+A）し、コピーしてここに貼り付けてください。チベット語を独自のフォントコードで保存している PDF は文字化けしてコピーされるため、まだここでは読めません。",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "最初の 100 万文字だけを表示しています。",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

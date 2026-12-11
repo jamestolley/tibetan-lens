@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "Закінчення",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "Читанка",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "Читанка",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "Вставте тибетський текст або відкрийте текстовий файл, щоб читати його з визначеннями.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "Текст для читання",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "Читати",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "Відкрити текстовий файл",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "Очистити",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "Читаєте PDF? Відкрийте його в Chrome, виділіть усе (Ctrl+A або Cmd+A), скопіюйте й вставте сюди. Деякі PDF зберігають тибетську у власних кодах шрифту й копіюються неправильними літерами; такі тут поки не прочитати.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "Показано лише перший мільйон символів.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

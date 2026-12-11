@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "詞尾",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "閱讀器",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "閱讀器",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "貼上藏文文字或開啟文字檔，即可附釋義閱讀。",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "要閱讀的文字",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "閱讀",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "開啟文字檔",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "清除",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "要讀 PDF？在 Chrome 中開啟，全選（Ctrl+A 或 Cmd+A），複製後貼到這裡。有些 PDF 用自訂字型編碼儲存藏文，複製出來是錯誤的字母，這類檔案暫時無法在這裡閱讀。",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "只顯示前一百萬個字元。",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

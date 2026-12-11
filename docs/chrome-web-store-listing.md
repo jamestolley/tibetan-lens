@@ -30,6 +30,7 @@ READ
 • Translate a sentence: click the shad (།) at the end of any sentence to open it in Google Translate.
 • Copy and paste as usual: annotated text keeps the page's exact characters.
 • Pause any site from the toolbar button, or with the shortcut Alt+Shift+T.
+• Reader: paste Tibetan from a PDF or anywhere else, or open a text file, and read it with definitions.
 
 LOOK UP
 • A full dictionary page: search by Tibetan script, Wylie or English.

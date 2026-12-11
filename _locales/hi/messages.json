@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "प्रत्यय",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "रीडर",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "रीडर",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "तिब्बती पाठ चिपकाएँ, या कोई टेक्स्ट फ़ाइल खोलें, और उसे परिभाषाओं के साथ पढ़ें।",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "पढ़ने के लिए पाठ",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "पढ़ें",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "टेक्स्ट फ़ाइल खोलें",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "साफ़ करें",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "PDF पढ़ रहे हैं? उसे Chrome में खोलें, सब चुनें (Ctrl+A या Cmd+A), कॉपी करें और यहाँ चिपकाएँ। कुछ PDF तिब्बती को अपने फ़ॉन्ट कोड में रखते हैं और गलत अक्षरों में कॉपी होते हैं; उन्हें अभी यहाँ नहीं पढ़ा जा सकता।",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "केवल पहले दस लाख अक्षर दिखाए गए हैं।",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

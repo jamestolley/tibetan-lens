@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "Koncovka",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "Čtečka",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "Čtečka",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "Vložte tibetský text nebo otevřete textový soubor a čtěte ho s definicemi.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "Text ke čtení",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "Číst",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "Otevřít textový soubor",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "Vymazat",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "Čtete PDF? Otevřete ho v Chromu, vyberte vše (Ctrl+A nebo Cmd+A), zkopírujte a vložte sem. Některá PDF ukládají tibetštinu ve vlastních kódech písma a zkopírují se jako špatná písmena; ta tu zatím přečíst nejdou.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "Zobrazuje se jen prvních milion znaků.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

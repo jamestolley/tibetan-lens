@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "Uitgang",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "Lezer",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "Lezer",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "Plak Tibetaanse tekst of open een tekstbestand om het met definities te lezen.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "Tekst om te lezen",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "Lezen",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "Tekstbestand openen",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "Wissen",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "Een pdf lezen? Open hem in Chrome, selecteer alles (Ctrl+A of Cmd+A), kopieer en plak hem hier. Sommige pdf's slaan Tibetaans op in eigen lettertypecodes en worden als verkeerde letters gekopieerd; die kunnen hier nog niet gelezen worden.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "Alleen de eerste miljoen tekens worden getoond.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }

@@ -16,6 +16,7 @@
     ui.samplePage = document.getElementById("samplePage");
     ui.openOptions = document.getElementById("openOptions");
     ui.openDictionary = document.getElementById("openDictionary");
+    ui.openReader = document.getElementById("openReader");
     ui.openWords = document.getElementById("openWords");
     ui.wordsDueBadge = document.getElementById("wordsDueBadge");
     ui.popupStatus = document.getElementById("popupStatus");
@@ -148,6 +149,10 @@
 
     ui.openDictionary.addEventListener("click", () => {
       chrome.tabs.create({ url: chrome.runtime.getURL("pages/dictionary.html") });
+    });
+
+    ui.openReader.addEventListener("click", () => {
+      chrome.tabs.create({ url: chrome.runtime.getURL("pages/reader.html") });
     });
 
     ui.openWords.addEventListener("click", () => {

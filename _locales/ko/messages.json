@@ -718,5 +718,41 @@
   "particleEnding": {
     "message": "어미",
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
+  },
+  "readerButton": {
+    "message": "리더",
+    "description": "Popup and welcome page: button that opens the reader"
+  },
+  "readerTitle": {
+    "message": "리더",
+    "description": "Reader page: title"
+  },
+  "readerIntro": {
+    "message": "티베트어 텍스트를 붙여 넣거나 텍스트 파일을 열어 정의와 함께 읽으세요.",
+    "description": "Reader page: intro"
+  },
+  "readerPasteLabel": {
+    "message": "읽을 텍스트",
+    "description": "Reader page: label of the paste box"
+  },
+  "readerShow": {
+    "message": "읽기",
+    "description": "Reader page: button that shows the pasted text"
+  },
+  "readerOpenFile": {
+    "message": "텍스트 파일 열기",
+    "description": "Reader page: button that opens a .txt file"
+  },
+  "readerClear": {
+    "message": "지우기",
+    "description": "Reader page: button that clears the text"
+  },
+  "readerPdfHint": {
+    "message": "PDF를 읽으시나요? Chrome에서 열고 모두 선택(Ctrl+A 또는 Cmd+A)한 뒤 복사해 여기에 붙여 넣으세요. 일부 PDF는 티베트어를 자체 글꼴 코드로 저장해 잘못된 글자로 복사되므로 아직 여기서 읽을 수 없습니다.",
+    "description": "Reader page: how to read a PDF"
+  },
+  "readerTooLong": {
+    "message": "처음 100만 자만 표시됩니다.",
+    "description": "Reader page: shown when the text was cut short"
   }
 }
