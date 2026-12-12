@@ -21,7 +21,15 @@
 - `npm run test:store`: the background lexicon store builds once and reads the same answers back from IndexedDB (an in-memory stand-in).
 - `npm run test:cjk`: the Chinese and Japanese parsers, deinflection, word splitting and the downloaded-pack store, with a few hand-written dictionary lines and an in-memory IndexedDB (no network).
 - `npm run test:chrome`: loads the extension in a real Chromium with Playwright and checks annotation, tooltips, IndexedDB, a second tab, added text, pages without Tibetan, and the extension pages. Needs Playwright and its browser (`npx playwright install chromium`); `HEADED=1` shows the window.
-- `node tools/stage-unpacked.js` lays the extension out for "Load unpacked" without the bundler (`dist/unpacked`).
+- `node tools/stage-unpacked.js [folder] [chrome|firefox]` lays the extension out for "Load unpacked" without the bundler (`dist/unpacked`, Chrome by default).
+
+## Firefox
+
+- One `manifest.json` serves Chrome, Edge and Firefox. A key that starts with `chromium:` or `firefox:` is kept, without the prefix, only for that browser; the bundler and `tools/stage-unpacked.js` both apply this, and `npm test` checks the result for each browser.
+- Chrome gets `background.service_worker` and `options_page`; Firefox gets `background.scripts` (an event page), `options_ui` and `browser_specific_settings.gecko` (add-on id, Firefox 140 or later, no data collection).
+- `npx extension build --browser=firefox --no-telemetry` builds `dist/firefox/`. To try it, open `about:debugging#/runtime/this-firefox`, choose "Load Temporary Add-on" and pick `dist/firefox/manifest.json`.
+- Keep user-facing text browser-neutral ("your browser", not "Chrome").
+- addons.mozilla.org asks for the source code and build steps with every upload, because the built scripts are bundled and minified. See `docs/firefox-add-ons-listing.md`.
 
 ## Language packs
 

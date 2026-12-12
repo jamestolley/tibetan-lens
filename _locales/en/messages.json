@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Saved to Chrome sync storage.",
+    "message": "Saved to your browser's sync storage.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Click the puzzle-piece icon in Chrome's toolbar, then the pin next to Teahouse Languages. Its menu has the dictionary, your words and quick settings.",
+    "message": "Click the puzzle-piece icon in your browser's toolbar, then pin Teahouse Languages to the toolbar. Its menu has the dictionary, your words and quick settings.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Reading a PDF? Open it in Chrome, select all (Ctrl+A or Cmd+A), copy and paste it here. Some PDFs store Tibetan in their own font codes and copy as the wrong letters; those can't be read here yet.",
+    "message": "Reading a PDF? Open it in your browser, select all (Ctrl+A or Cmd+A), copy and paste it here. Some PDFs store Tibetan in their own font codes and copy as the wrong letters; those can't be read here yet.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

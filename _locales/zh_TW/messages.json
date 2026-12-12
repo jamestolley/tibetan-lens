@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "已儲存至 Chrome 同步儲存空間。",
+    "message": "已儲存至瀏覽器同步儲存空間。",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "點擊 Chrome 工具列中的拼圖圖示,然後點擊 Teahouse Languages 旁邊的圖釘。它的選單中有詞典、我的詞語和快速設定。",
+    "message": "點擊瀏覽器工具列中的拼圖圖示,然後把 Teahouse Languages 釘選到工具列。它的選單中有詞典、我的詞語和快速設定。",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "要讀 PDF？在 Chrome 中開啟，全選（Ctrl+A 或 Cmd+A），複製後貼到這裡。有些 PDF 用自訂字型編碼儲存藏文，複製出來是錯誤的字母，這類檔案暫時無法在這裡閱讀。",
+    "message": "要讀 PDF？在瀏覽器中開啟，全選（Ctrl+A 或 Cmd+A），複製後貼到這裡。有些 PDF 用自訂字型編碼儲存藏文，複製出來是錯誤的字母，這類檔案暫時無法在這裡閱讀。",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

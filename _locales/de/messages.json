@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Im Chrome-Synchronisierungsspeicher gespeichert.",
+    "message": "Im Synchronisierungsspeicher des Browsers gespeichert.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Klicke in der Chrome-Symbolleiste auf das Puzzle-Symbol und dann auf die Stecknadel neben Teahouse Languages. Sein Menü bietet das Wörterbuch, deine Wörter und schnelle Einstellungen.",
+    "message": "Klicke in der Symbolleiste des Browsers auf das Puzzle-Symbol und hefte Teahouse Languages an die Symbolleiste an. Sein Menü bietet das Wörterbuch, deine Wörter und schnelle Einstellungen.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Ein PDF lesen? Öffne es in Chrome, markiere alles (Strg+A oder Cmd+A), kopiere es und füge es hier ein. Manche PDFs speichern Tibetisch in eigenen Schriftcodes und werden als falsche Buchstaben kopiert; die lassen sich hier noch nicht lesen.",
+    "message": "Ein PDF lesen? Öffne es im Browser, markiere alles (Strg+A oder Cmd+A), kopiere es und füge es hier ein. Manche PDFs speichern Tibetisch in eigenen Schriftcodes und werden als falsche Buchstaben kopiert; die lassen sich hier noch nicht lesen.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

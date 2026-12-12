@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Zapisano w synchronizowanej pamięci Chrome.",
+    "message": "Zapisano w synchronizowanej pamięci przeglądarki.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Kliknij ikonę puzzla na pasku narzędzi Chrome, a potem pinezkę obok Teahouse Languages. Jego menu zawiera słownik, Twoje słowa i szybkie ustawienia.",
+    "message": "Kliknij ikonę puzzla na pasku narzędzi przeglądarki, a potem przypnij Teahouse Languages do paska. Jego menu zawiera słownik, Twoje słowa i szybkie ustawienia.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Czytasz PDF? Otwórz go w Chrome, zaznacz wszystko (Ctrl+A lub Cmd+A), skopiuj i wklej tutaj. Niektóre pliki PDF zapisują tybetański własnymi kodami czcionek i kopiują się jako złe litery; takich nie da się tu jeszcze czytać.",
+    "message": "Czytasz PDF? Otwórz go w przeglądarce, zaznacz wszystko (Ctrl+A lub Cmd+A), skopiuj i wklej tutaj. Niektóre pliki PDF zapisują tybetański własnymi kodami czcionek i kopiują się jako złe litery; takich nie da się tu jeszcze czytać.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

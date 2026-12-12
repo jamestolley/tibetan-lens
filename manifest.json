@@ -20,9 +20,16 @@
     "default_icon": "public/icons/icon48.png",
     "default_popup": "src/popup/index.html"
   },
-  "options_page": "src/options/index.html",
+  "chromium:options_page": "src/options/index.html",
+  "firefox:options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
+  },
   "background": {
-    "service_worker": "src/background/service-worker.js",
+    "chromium:service_worker": "src/background/service-worker.js",
+    "firefox:scripts": [
+      "src/background/service-worker.js"
+    ],
     "type": "module"
   },
   "content_scripts": [
@@ -68,5 +75,16 @@
   "optional_host_permissions": [
     "https://www.mdbg.net/*",
     "*://ftp.edrdg.org/*"
-  ]
+  ],
+  "firefox:browser_specific_settings": {
+    "gecko": {
+      "id": "teahouse-languages@teahouselanguages.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
 }

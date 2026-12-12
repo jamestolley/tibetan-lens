@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Chrome の同期ストレージに保存しました。",
+    "message": "ブラウザの同期ストレージに保存しました。",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Chrome のツールバーにあるパズルのアイコンをクリックし、Teahouse Languages の横のピンをクリックします。メニューから辞書、保存した単語、クイック設定を開けます。",
+    "message": "ブラウザのツールバーにあるパズルのアイコンをクリックし、Teahouse Languages をツールバーに固定します。メニューから辞書、保存した単語、クイック設定を開けます。",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "PDF を読むときは、Chrome で開いてすべて選択（Ctrl+A または Cmd+A）し、コピーしてここに貼り付けてください。チベット語を独自のフォントコードで保存している PDF は文字化けしてコピーされるため、まだここでは読めません。",
+    "message": "PDF を読むときは、ブラウザで開いてすべて選択（Ctrl+A または Cmd+A）し、コピーしてここに貼り付けてください。チベット語を独自のフォントコードで保存している PDF は文字化けしてコピーされるため、まだここでは読めません。",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

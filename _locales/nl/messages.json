@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Opgeslagen in de Chrome-synchronisatieopslag.",
+    "message": "Opgeslagen in de synchronisatieopslag van de browser.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Klik op het puzzelstukje in de werkbalk van Chrome en daarna op de punaise naast Teahouse Languages. Het menu bevat het woordenboek, je woorden en snelle instellingen.",
+    "message": "Klik op het puzzelstukje in de werkbalk van je browser en maak Teahouse Languages vast aan de werkbalk. Het menu bevat het woordenboek, je woorden en snelle instellingen.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Een pdf lezen? Open hem in Chrome, selecteer alles (Ctrl+A of Cmd+A), kopieer en plak hem hier. Sommige pdf's slaan Tibetaans op in eigen lettertypecodes en worden als verkeerde letters gekopieerd; die kunnen hier nog niet gelezen worden.",
+    "message": "Een pdf lezen? Open hem in je browser, selecteer alles (Ctrl+A of Cmd+A), kopieer en plak hem hier. Sommige pdf's slaan Tibetaans op in eigen lettertypecodes en worden als verkeerde letters gekopieerd; die kunnen hier nog niet gelezen worden.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

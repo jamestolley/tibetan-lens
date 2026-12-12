@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Chrome 동기화 저장소에 저장했습니다.",
+    "message": "브라우저 동기화 저장소에 저장했습니다.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Chrome 도구 모음의 퍼즐 아이콘을 클릭한 다음 Teahouse Languages 옆의 핀을 클릭하세요. 메뉴에서 사전, 내 단어, 빠른 설정을 열 수 있습니다.",
+    "message": "브라우저 도구 모음의 퍼즐 아이콘을 클릭한 다음 Teahouse Languages를 도구 모음에 고정하세요. 메뉴에서 사전, 내 단어, 빠른 설정을 열 수 있습니다.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "PDF를 읽으시나요? Chrome에서 열고 모두 선택(Ctrl+A 또는 Cmd+A)한 뒤 복사해 여기에 붙여 넣으세요. 일부 PDF는 티베트어를 자체 글꼴 코드로 저장해 잘못된 글자로 복사되므로 아직 여기서 읽을 수 없습니다.",
+    "message": "PDF를 읽으시나요? 브라우저에서 열고 모두 선택(Ctrl+A 또는 Cmd+A)한 뒤 복사해 여기에 붙여 넣으세요. 일부 PDF는 티베트어를 자체 글꼴 코드로 저장해 잘못된 글자로 복사되므로 아직 여기서 읽을 수 없습니다.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

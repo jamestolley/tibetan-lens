@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Enregistré dans le stockage synchronisé de Chrome.",
+    "message": "Enregistré dans le stockage synchronisé du navigateur.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Cliquez sur l'icône en forme de pièce de puzzle dans la barre d'outils de Chrome, puis sur l'épingle à côté de Teahouse Languages. Son menu donne accès au dictionnaire, à vos mots et aux réglages rapides.",
+    "message": "Cliquez sur l'icône en forme de pièce de puzzle dans la barre d'outils du navigateur, puis épinglez Teahouse Languages à la barre d'outils. Son menu donne accès au dictionnaire, à vos mots et aux réglages rapides.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Vous lisez un PDF ? Ouvrez-le dans Chrome, sélectionnez tout (Ctrl+A ou Cmd+A), copiez et collez ici. Certains PDF codent le tibétain avec leurs propres polices et se copient avec de mauvaises lettres ; ceux-là ne peuvent pas encore être lus ici.",
+    "message": "Vous lisez un PDF ? Ouvrez-le dans votre navigateur, sélectionnez tout (Ctrl+A ou Cmd+A), copiez et collez ici. Certains PDF codent le tibétain avec leurs propres polices et se copient avec de mauvaises lettres ; ceux-là ne peuvent pas encore être lus ici.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

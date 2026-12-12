@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Сохранено в синхронизируемом хранилище Chrome.",
+    "message": "Сохранено в синхронизируемом хранилище браузера.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Нажмите значок пазла на панели Chrome, затем булавку рядом с Teahouse Languages. В его меню есть словарь, ваши слова и быстрые настройки.",
+    "message": "Нажмите значок пазла на панели браузера, затем закрепите Teahouse Languages на панели. В его меню есть словарь, ваши слова и быстрые настройки.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Читаете PDF? Откройте его в Chrome, выделите всё (Ctrl+A или Cmd+A), скопируйте и вставьте сюда. Некоторые PDF хранят тибетский в собственных кодах шрифта и копируются неверными буквами; такие здесь пока не прочитать.",
+    "message": "Читаете PDF? Откройте его в браузере, выделите всё (Ctrl+A или Cmd+A), скопируйте и вставьте сюда. Некоторые PDF хранят тибетский в собственных кодах шрифта и копируются неверными буквами; такие здесь пока не прочитать.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Uloženo do synchronizovaného úložiště Chrome.",
+    "message": "Uloženo do synchronizovaného úložiště prohlížeče.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Klikněte na ikonu dílku skládačky na liště Chromu a pak na špendlík u Teahouse Languages. Jeho nabídka obsahuje slovník, vaše slova a rychlá nastavení.",
+    "message": "Klikněte na ikonu dílku skládačky na liště prohlížeče a připněte Teahouse Languages na lištu. Jeho nabídka obsahuje slovník, vaše slova a rychlá nastavení.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Čtete PDF? Otevřete ho v Chromu, vyberte vše (Ctrl+A nebo Cmd+A), zkopírujte a vložte sem. Některá PDF ukládají tibetštinu ve vlastních kódech písma a zkopírují se jako špatná písmena; ta tu zatím přečíst nejdou.",
+    "message": "Čtete PDF? Otevřete ho v prohlížeči, vyberte vše (Ctrl+A nebo Cmd+A), zkopírujte a vložte sem. Některá PDF ukládají tibetštinu ve vlastních kódech písma a zkopírují se jako špatná písmena; ta tu zatím přečíst nejdou.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {

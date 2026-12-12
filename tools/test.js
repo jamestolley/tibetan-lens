@@ -175,6 +175,21 @@ if (fs.existsSync(manifestPath)) {
   if (!manifest.includes('"src/shared/i18n.js"')) {
     errors.push("manifest.json content_scripts does not include src/shared/i18n.js");
   }
+  // One manifest serves Chrome and Firefox through "chromium:" and
+  // "firefox:" keys; check what each browser ends up with.
+  const { manifestFor } = require("./stage-unpacked");
+  const parsed = JSON.parse(manifest);
+  const chromeManifest = manifestFor("chrome", parsed);
+  const firefoxManifest = manifestFor("firefox", parsed);
+  if (!chromeManifest.background?.service_worker || chromeManifest.background.scripts || !chromeManifest.options_page || chromeManifest.browser_specific_settings) {
+    errors.push("manifest.json: the Chrome build needs a service worker and options_page, and no Firefox settings");
+  }
+  if (!firefoxManifest.background?.scripts?.length || firefoxManifest.background.service_worker || !firefoxManifest.options_ui?.page || !firefoxManifest.browser_specific_settings?.gecko?.id) {
+    errors.push("manifest.json: the Firefox build needs background scripts, options_ui and a gecko id");
+  }
+  if (JSON.stringify([chromeManifest, firefoxManifest]).match(/"(chromium|chrome|firefox|gecko):/)) {
+    errors.push("manifest.json: a browser-prefixed key was left in a browser's manifest");
+  }
 } else {
   errors.push("Missing manifest.json");
 }

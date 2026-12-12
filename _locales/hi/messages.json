@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Chrome सिंक स्टोरेज में सहेजा गया।",
+    "message": "ब्राउज़र के सिंक स्टोरेज में सहेजा गया।",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Chrome टूलबार में पज़ल-पीस आइकन पर क्लिक करें, फिर Teahouse Languages के पास पिन पर। इसके मेनू में शब्दकोश, आपके शब्द और त्वरित सेटिंग्स हैं।",
+    "message": "ब्राउज़र टूलबार में पज़ल-पीस आइकन पर क्लिक करें, फिर Teahouse Languages को टूलबार पर पिन करें। इसके मेनू में शब्दकोश, आपके शब्द और त्वरित सेटिंग्स हैं।",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -748,7 +748,7 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "PDF पढ़ रहे हैं? उसे Chrome में खोलें, सब चुनें (Ctrl+A या Cmd+A), कॉपी करें और यहाँ चिपकाएँ। कुछ PDF तिब्बती को अपने फ़ॉन्ट कोड में रखते हैं और गलत अक्षरों में कॉपी होते हैं; उन्हें अभी यहाँ नहीं पढ़ा जा सकता।",
+    "message": "PDF पढ़ रहे हैं? उसे ब्राउज़र में खोलें, सब चुनें (Ctrl+A या Cmd+A), कॉपी करें और यहाँ चिपकाएँ। कुछ PDF तिब्बती को अपने फ़ॉन्ट कोड में रखते हैं और गलत अक्षरों में कॉपी होते हैं; उन्हें अभी यहाँ नहीं पढ़ा जा सकता।",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
