@@ -38,6 +38,11 @@ module.exports = [
     }
   },
   {
+    // Callbacks passed to page.evaluate() run inside the browser page.
+    files: ["tools/test-chrome.js"],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } }
+  },
+  {
     rules: {
       "no-unused-vars": ["error", { argsIgnorePattern: "^_", caughtErrors: "none" }]
     }
