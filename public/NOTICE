@@ -39,6 +39,20 @@ Third-party data and assets included in this extension:
   font, which is licensed under the SIL Open Font License 1.1.
   https://github.com/google/fonts/tree/main/ofl/jomolhari
 
+Dictionaries downloaded at the user's request (not included in the package):
+
+- CC-CEDICT, by MDBG and the CC-CEDICT contributors, used under the Creative
+  Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+  Downloaded from MDBG when the user turns Chinese on.
+  https://cc-cedict.org/wiki/  See licenses/CC-CEDICT.txt.
+
+- JMdict. This software uses the JMdict dictionary files. These files are the
+  property of the Electronic Dictionary Research and Development Group, and
+  are used in conformance with the Group's licence (CC BY-SA 4.0).
+  Downloaded from the EDRDG when the user turns Japanese on, and updated
+  about once a month. https://www.edrdg.org/edrdg/licence.html
+  See licenses/JMdict.txt.
+
 Teahouse Languages does not include dictionaries whose authors have not granted
 redistribution permission or released them under an open license. If you
 would like to contribute a dictionary, please ensure it is either your own

@@ -4,8 +4,14 @@
   extension.defaults = {
     settings: {
       extensionEnabled: true,
-      // The language pack to read (src/languages); Tibetan for now.
+      // The language pack pages like the dictionary use (src/languages).
       targetLanguage: "bo",
+      // Languages annotated on web pages. Chinese and Japanese also need
+      // their dictionary downloaded (Options > Languages).
+      enabledLanguages: ["bo"],
+      // The language definitions are shown in, where a dictionary offers a
+      // choice (JMdict); English otherwise.
+      definitionLanguage: "en",
       insertSpaces: true,
       tooltipMode: "click",
       showWylie: true,

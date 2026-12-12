@@ -31,6 +31,20 @@
       merged.targetLanguage = defaults.targetLanguage;
     }
 
+    const catalog = extension.packCatalog;
+    if (!Array.isArray(merged.enabledLanguages)) {
+      merged.enabledLanguages = [...defaults.enabledLanguages];
+    } else if (catalog) {
+      merged.enabledLanguages = [...new Set(merged.enabledLanguages.filter((id) => catalog.get(id)))];
+    }
+
+    const definitionLanguages = catalog
+      ? new Set(catalog.ids().flatMap((id) => catalog.get(id).definitionLanguages))
+      : null;
+    if (typeof merged.definitionLanguage !== "string" || (definitionLanguages && !definitionLanguages.has(merged.definitionLanguage))) {
+      merged.definitionLanguage = defaults.definitionLanguage;
+    }
+
     if (merged.tokenizerMode !== defaults.tokenizerMode) {
       merged.tokenizerMode = defaults.tokenizerMode;
     }
