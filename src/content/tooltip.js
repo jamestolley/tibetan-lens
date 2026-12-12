@@ -84,7 +84,7 @@
   }
 
   // Star (save / unsave) and check mark (known / not known) for the word.
-  function createWordActions(headword, glosses) {
+  function createWordActions(headword, glosses, languageId, reading) {
     if (!extension.wordList || !headword) {
       return null;
     }
@@ -102,7 +102,7 @@
     setSaveState(save, false);
     actions.append(known, save);
 
-    const word = { headword, glosses, source: { url: window.location.href, title: document.title } };
+    const word = { headword, glosses, lang: languageId, reading, source: { url: window.location.href, title: document.title } };
     function show(record) {
       setSaveState(save, Boolean(record));
       setKnownState(known, Boolean(record?.known));
@@ -135,18 +135,21 @@
   }
 
   function renderTooltipContent(payload) {
-    const { term, lookupTerm, pos, posList, posInferred, entries, parts, settings } = payload;
+    const { term, lookupTerm, pos, posList, posInferred, entries, parts, settings, inflection } = payload;
+    const language = extension.languages.get(payload.language);
     const fragment = document.createDocumentFragment();
 
     const heading = document.createElement("div");
     heading.className = "tibetan-extension-tooltip-heading";
     const headingText = document.createElement("span");
     headingText.textContent = term;
+    headingText.lang = language.htmlLang;
     heading.appendChild(headingText);
     const savedGlosses = entries.length
       ? entries.flatMap((entry) => entry.glosses || [])
       : (parts || []).map((item) => `${item.part}་ ${item.gloss}`);
-    const actions = createWordActions(lookupTerm || term, savedGlosses);
+    const readings = [...new Set(entries.map((entry) => entry.reading).filter(Boolean))];
+    const actions = createWordActions(lookupTerm || term, savedGlosses, language.id, readings[0] || "");
     if (actions) {
       heading.appendChild(actions);
     }
@@ -171,7 +174,15 @@
       }
     }
 
-    const language = extension.languages.current();
+    // Pinyin or kana from the dictionary entries (Chinese, Japanese).
+    if (readings.length) {
+      const readingEl = document.createElement("span");
+      readingEl.className = "tibetan-extension-tooltip-wylie";
+      readingEl.lang = language.id === "zh" ? "zh-Latn-pinyin" : language.htmlLang;
+      readingEl.textContent = readings.slice(0, 3).join(" · ");
+      extras.appendChild(readingEl);
+    }
+
     if (settings?.showWylie && language.transliterate) {
       const wylie = language.transliterate(term);
       if (wylie) {
@@ -194,6 +205,17 @@
 
     if (extras.childNodes.length) {
       fragment.appendChild(extras);
+    }
+
+    // A conjugated Japanese word: what it is a form of.
+    if (inflection && lookupTerm && lookupTerm !== term) {
+      const grammar = document.createElement("div");
+      grammar.className = "tibetan-extension-tooltip-grammar";
+      const label = document.createElement("strong");
+      label.lang = language.htmlLang;
+      label.textContent = lookupTerm;
+      grammar.append(label, document.createTextNode(` · ${inflection}`));
+      fragment.appendChild(grammar);
     }
 
     const particle = language.grammarNote?.(term, pos);
@@ -277,7 +299,8 @@
 
   const SENTENCE_PREVIEW_LENGTH = 220;
 
-  function renderSentenceContent({ sentence, url }) {
+  function renderSentenceContent({ sentence, url, language: languageId }) {
+    const language = extension.languages.get(languageId);
     const fragment = document.createDocumentFragment();
 
     const label = document.createElement("div");
@@ -287,9 +310,11 @@
 
     const preview = document.createElement("div");
     preview.className = "tibetan-extension-tooltip-sentence";
-    preview.lang = extension.languages.current().htmlLang;
+    preview.lang = language.htmlLang;
     preview.textContent =
-      sentence.length > SENTENCE_PREVIEW_LENGTH ? `${sentence.slice(0, SENTENCE_PREVIEW_LENGTH)}…` : `${sentence}།`;
+      sentence.length > SENTENCE_PREVIEW_LENGTH
+        ? `${sentence.slice(0, SENTENCE_PREVIEW_LENGTH)}…`
+        : `${sentence}${language.sentenceEnd.suffix || ""}`;
     fragment.appendChild(preview);
 
     const link = document.createElement("a");

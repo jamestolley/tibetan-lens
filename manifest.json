@@ -7,7 +7,8 @@
   "default_locale": "en",
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "alarms"
   ],
   "icons": {
     "16": "public/icons/icon16.png",
@@ -33,11 +34,15 @@
         "src/shared/constants.js",
         "src/shared/i18n.js",
         "src/shared/defaults.js",
+        "src/shared/pack-catalog.js",
         "src/shared/storage.js",
         "src/shared/tibetan.js",
+        "src/shared/cjk.js",
         "src/shared/particles.js",
         "src/languages/registry.js",
         "src/languages/bo.js",
+        "src/languages/zh.js",
+        "src/languages/ja.js",
         "src/shared/wordList.js",
         "src/shared/jsewts.js",
         "src/shared/ewts-converter.js",
@@ -58,5 +63,9 @@
       },
       "description": "__MSG_commandToggleAnnotations__"
     }
-  }
+  },
+  "optional_host_permissions": [
+    "https://www.mdbg.net/*",
+    "*://ftp.edrdg.org/*"
+  ]
 }
