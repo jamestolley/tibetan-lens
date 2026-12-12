@@ -26,6 +26,11 @@
     // Sentence ends: shad and related marks. The sentence sent to a
     // translator gets suffix appended, and tsek trimmed as Tibetan does
     // before a shad (except after ང, as in ང་།).
+    // Tibetan words keep the minimum font size from Options.
+    minimumFontSize: true,
+    // Words are split on tsek: unknown compounds are glossed by syllable.
+    syllableSeparator: "་",
+
     sentenceEnd: {
       pattern: /([།-༒༔]+)/u,
       marks: /[།-༒༔]+/gu,
