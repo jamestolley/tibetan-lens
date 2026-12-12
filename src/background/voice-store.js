@@ -263,4 +263,15 @@ async function speak(language, text) {
   return { sampleRate, audio: toBase64Pcm(waveform.data) };
 }
 
+// A download lives only as long as this background script. One that was
+// still running when the browser stopped it can't go on, so say it didn't
+// finish (a voice that was already installed stays installed).
+updateState((state) => {
+  for (const [language, item] of Object.entries(state)) {
+    if ((item?.status === "downloading" || item?.status === "saving") && !installs.has(language)) {
+      state[language] = { ...item, status: item.installed ? "ready" : "error", progress: item.installed ? 1 : 0, error: item.installed ? "" : "interrupted" };
+    }
+  }
+});
+
 extension.voiceStore = { install, remove, speak };

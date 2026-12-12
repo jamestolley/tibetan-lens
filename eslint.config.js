@@ -39,6 +39,10 @@ module.exports = [
     }
   },
   {
+    files: ["tools/**/*.mjs"],
+    languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: globals.node }
+  },
+  {
     // Callbacks passed to page.evaluate() run inside the browser page.
     files: ["tools/test-chrome.js"],
     languageOptions: { globals: { ...globals.node, ...globals.browser } }

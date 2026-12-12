@@ -104,6 +104,8 @@
   // speak() checks again.
   function canSpeak(speechLang) {
     if (speechLang && downloaded[speechLang]) return true;
+    // A language whose voice is downloaded in Options has none until then.
+    if (extension.packCatalog?.voice?.(speechLang)) return false;
     if (!synth || !speechLang) return false;
     if (!voices.length) loadVoices();
     return !voices.length || Boolean(voiceFor(speechLang));
