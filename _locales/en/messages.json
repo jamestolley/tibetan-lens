@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "Only the first million characters are shown.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Languages"
+  },
+  "languagesHint": {
+    "message": "Choose the languages to read on web pages. Chinese and Japanese download their dictionary from its publisher when you turn them on."
+  },
+  "definitionLanguage": {
+    "message": "Japanese definitions in"
+  },
+  "aboutLink": {
+    "message": "About and dictionary credits"
+  },
+  "languageIncluded": {
+    "message": "Included, works offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Not downloaded (about {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Downloading… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Saving the dictionary…"
+  },
+  "languageReady": {
+    "message": "{count} entries, dictionary from {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} entries",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "The download didn't finish. Try again."
+  },
+  "languagePermission": {
+    "message": "Allow access to {site} to download the dictionary.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Download"
+  },
+  "languageUpdate": {
+    "message": "Update now"
+  },
+  "languageRemove": {
+    "message": "Remove"
+  },
+  "languageTurnOn": {
+    "message": "Read {language} on web pages",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "About Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages helps you read other languages on any web page. It is open source under the MIT License."
+  },
+  "aboutDictionaries": {
+    "message": "Dictionaries and credits"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Teahouse Languages would not exist without these dictionaries and the people who make them."
+  },
+  "aboutIncluded": {
+    "message": "Included with the extension."
+  },
+  "aboutDownloaded": {
+    "message": "Downloaded from its publisher when you turn the language on, and updated about once a month."
+  },
+  "aboutProjectPage": {
+    "message": "Project page"
+  },
+  "aboutLicenseNotice": {
+    "message": "License notice"
   }
 }

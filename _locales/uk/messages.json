@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "Показано лише перший мільйон символів.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Мови"
+  },
+  "languagesHint": {
+    "message": "Виберіть мови для читання на вебсторінках. Для китайської та японської словник завантажується від видавця під час увімкнення."
+  },
+  "definitionLanguage": {
+    "message": "Японські визначення мовою"
+  },
+  "aboutLink": {
+    "message": "Про розширення та джерела словників"
+  },
+  "languageIncluded": {
+    "message": "Вбудований, працює офлайн"
+  },
+  "languageNotDownloaded": {
+    "message": "Не завантажено (близько {size} МБ)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Завантаження… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Збереження словника…"
+  },
+  "languageReady": {
+    "message": "Статей: {count}, словник від {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "Статей: {count}",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Завантаження не завершилося. Спробуйте ще раз."
+  },
+  "languagePermission": {
+    "message": "Дозвольте доступ до {site}, щоб завантажити словник.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Завантажити"
+  },
+  "languageUpdate": {
+    "message": "Оновити зараз"
+  },
+  "languageRemove": {
+    "message": "Видалити"
+  },
+  "languageTurnOn": {
+    "message": "Читати {language} на вебсторінках",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Про Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages допомагає читати інші мови на будь-якій вебсторінці. Це відкрите ПЗ за ліцензією MIT."
+  },
+  "aboutDictionaries": {
+    "message": "Словники та подяки"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Teahouse Languages не існувало б без цих словників і людей, які їх створюють."
+  },
+  "aboutIncluded": {
+    "message": "Входить до розширення."
+  },
+  "aboutDownloaded": {
+    "message": "Завантажується від видавця під час увімкнення мови й оновлюється приблизно раз на місяць."
+  },
+  "aboutProjectPage": {
+    "message": "Сторінка проєкту"
+  },
+  "aboutLicenseNotice": {
+    "message": "Ліцензія"
   }
 }

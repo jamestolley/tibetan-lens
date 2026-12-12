@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "처음 100만 자만 표시됩니다.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "언어"
+  },
+  "languagesHint": {
+    "message": "웹 페이지에서 읽을 언어를 선택하세요. 중국어와 일본어는 켜면 발행처에서 사전을 다운로드합니다."
+  },
+  "definitionLanguage": {
+    "message": "일본어 뜻풀이 언어"
+  },
+  "aboutLink": {
+    "message": "정보 및 사전 출처"
+  },
+  "languageIncluded": {
+    "message": "포함됨, 오프라인 사용 가능"
+  },
+  "languageNotDownloaded": {
+    "message": "다운로드 안 됨 (약 {size}MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "다운로드 중… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "사전 저장 중…"
+  },
+  "languageReady": {
+    "message": "항목 {count}개, {date} 사전",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "항목 {count}개",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "다운로드가 완료되지 않았습니다. 다시 시도하세요."
+  },
+  "languagePermission": {
+    "message": "사전을 다운로드하려면 {site}에 대한 액세스를 허용하세요.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "다운로드"
+  },
+  "languageUpdate": {
+    "message": "지금 업데이트"
+  },
+  "languageRemove": {
+    "message": "삭제"
+  },
+  "languageTurnOn": {
+    "message": "웹 페이지에서 {language} 읽기",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Teahouse Languages 정보"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages는 어떤 웹 페이지에서든 다른 언어를 읽도록 도와줍니다. MIT 라이선스의 오픈 소스입니다."
+  },
+  "aboutDictionaries": {
+    "message": "사전 및 출처"
+  },
+  "aboutDictionariesIntro": {
+    "message": "이 사전들과 그것을 만드는 사람들이 없었다면 Teahouse Languages는 없었을 것입니다."
+  },
+  "aboutIncluded": {
+    "message": "확장 프로그램에 포함되어 있습니다."
+  },
+  "aboutDownloaded": {
+    "message": "언어를 켜면 발행처에서 다운로드되며 대략 한 달에 한 번 업데이트됩니다."
+  },
+  "aboutProjectPage": {
+    "message": "프로젝트 페이지"
+  },
+  "aboutLicenseNotice": {
+    "message": "라이선스 고지"
   }
 }

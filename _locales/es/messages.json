@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "Solo se muestra el primer millón de caracteres.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Idiomas"
+  },
+  "languagesHint": {
+    "message": "Elige los idiomas que quieres leer en las páginas web. El chino y el japonés descargan su diccionario de su editor al activarlos."
+  },
+  "definitionLanguage": {
+    "message": "Definiciones de japonés en"
+  },
+  "aboutLink": {
+    "message": "Acerca de y créditos de diccionarios"
+  },
+  "languageIncluded": {
+    "message": "Incluido, funciona sin conexión"
+  },
+  "languageNotDownloaded": {
+    "message": "Sin descargar (unos {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Descargando… {percent} %",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Guardando el diccionario…"
+  },
+  "languageReady": {
+    "message": "{count} entradas, diccionario del {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} entradas",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "La descarga no terminó. Inténtalo de nuevo."
+  },
+  "languagePermission": {
+    "message": "Permite el acceso a {site} para descargar el diccionario.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Descargar"
+  },
+  "languageUpdate": {
+    "message": "Actualizar ahora"
+  },
+  "languageRemove": {
+    "message": "Quitar"
+  },
+  "languageTurnOn": {
+    "message": "Leer {language} en páginas web",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Acerca de Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages te ayuda a leer otros idiomas en cualquier página web. Es de código abierto con licencia MIT."
+  },
+  "aboutDictionaries": {
+    "message": "Diccionarios y créditos"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Teahouse Languages no existiría sin estos diccionarios y las personas que los hacen."
+  },
+  "aboutIncluded": {
+    "message": "Incluido con la extensión."
+  },
+  "aboutDownloaded": {
+    "message": "Se descarga de su editor al activar el idioma y se actualiza aproximadamente una vez al mes."
+  },
+  "aboutProjectPage": {
+    "message": "Página del proyecto"
+  },
+  "aboutLicenseNotice": {
+    "message": "Aviso de licencia"
   }
 }

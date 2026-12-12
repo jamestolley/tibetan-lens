@@ -58,7 +58,8 @@ const pages = [
   { html: "pages/dictionary.html", js: "src/dictionary/index.js" },
   { html: "pages/words.html", js: "src/words/index.js" },
   { html: "pages/welcome.html", js: "src/welcome/index.js" },
-  { html: "pages/reader.html", js: "src/reader/index.js" }
+  { html: "pages/reader.html", js: "src/reader/index.js" },
+  { html: "pages/about.html", js: "src/about/index.js" }
 ];
 
 for (const page of pages) {

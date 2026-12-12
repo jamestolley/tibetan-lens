@@ -19,6 +19,209 @@
     ui.dictionaryList = document.getElementById("dictionaryList");
     ui.statusLine = document.getElementById("statusLine");
     ui.pausedSitesList = document.getElementById("pausedSitesList");
+    ui.languageList = document.getElementById("languageList");
+    ui.definitionLanguage = document.getElementById("definitionLanguage");
+  }
+
+  // ---- Languages ------------------------------------------------------------
+  //
+  // Tibetan ships with the extension. Chinese and Japanese download their
+  // dictionary from the publisher (src/shared/pack-catalog.js) when turned
+  // on; the background does the work and reports progress in
+  // chrome.storage.local, which this page follows.
+
+  const { packState: PACK_STATE } = extension.constants.storageKeys;
+
+  function message(key, values = {}) {
+    return Object.entries(values).reduce(
+      (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
+      extension.i18n.getMessage(key)
+    );
+  }
+
+  function uiLanguage() {
+    try {
+      return chrome.i18n.getUILanguage() || "en";
+    } catch (_error) {
+      return "en";
+    }
+  }
+
+  function languageName(id) {
+    try {
+      return new Intl.DisplayNames([uiLanguage()], { type: "language" }).of(id) || id;
+    } catch (_error) {
+      return extension.packCatalog.get(id)?.name || id;
+    }
+  }
+
+  async function readPackState() {
+    return (await chrome.storage.local.get(PACK_STATE))[PACK_STATE] || {};
+  }
+
+  function statusText(pack, item) {
+    if (pack.source === "bundled") {
+      return { text: message("languageIncluded") };
+    }
+    if (item?.status === "downloading") {
+      return { text: message("languageDownloading", { percent: Math.round((item.progress || 0) * 100) }) };
+    }
+    if (item?.status === "saving") {
+      return { text: message("languageSaving") };
+    }
+    if (item?.status === "error") {
+      if (item.error === "permission") {
+        return { text: message("languagePermission", { site: siteOf(pack) }), error: true };
+      }
+      // An update that failed leaves the old dictionary in use.
+      return { text: message("languageError"), error: !item.installed };
+    }
+    if (item?.installed) {
+      const count = Number(item.count || 0).toLocaleString(uiLanguage());
+      const date = (item.date || "").slice(0, 10);
+      return { text: date ? message("languageReady", { count, date }) : message("languageReadyNoDate", { count }) };
+    }
+    return { text: message("languageNotDownloaded", { size: pack.approxDownloadMb }) };
+  }
+
+  function siteOf(pack) {
+    return (pack.permissions || []).map((origin) => origin.replace(/^[^:]+:\/\//, "").replace(/\/\*$/, "")).join(", ");
+  }
+
+  // Asks Chrome for the publisher's site. Must run straight from a click.
+  function requestSite(pack) {
+    return chrome.permissions.request({ origins: pack.permissions }).catch(() => false);
+  }
+
+  async function startDownload(pack, granted) {
+    if (!granted) {
+      const state = await readPackState();
+      state[pack.id] = { ...(state[pack.id] || {}), status: "error", error: "permission" };
+      await chrome.storage.local.set({ [PACK_STATE]: state });
+      return false;
+    }
+    const settings = await extension.storage.getSettings();
+    await chrome.runtime.sendMessage({
+      type: extension.constants.messages.packInstall,
+      language: pack.id,
+      definitionLanguage: pack.id === "ja" ? settings.definitionLanguage : "en"
+    });
+    return true;
+  }
+
+  async function setLanguageOn(id, on) {
+    const { enabledLanguages } = await extension.storage.getSettings();
+    const next = on ? [...new Set([...enabledLanguages, id])] : enabledLanguages.filter((item) => item !== id);
+    await extension.storage.setSettings({ enabledLanguages: next });
+    flashSavedState();
+  }
+
+  function button(key, onClick, disabled) {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.textContent = message(key);
+    element.disabled = Boolean(disabled);
+    element.addEventListener("click", onClick);
+    return element;
+  }
+
+  function renderLanguages(settings, packState) {
+    ui.packState = packState;
+    const rows = extension.packCatalog.ids().map((id) => {
+      const pack = extension.packCatalog.get(id);
+      const item = packState[id];
+      const busy = item?.status === "downloading" || item?.status === "saving";
+
+      const row = document.createElement("div");
+      row.className = "dictionary-item language-item";
+
+      const copy = document.createElement("div");
+      copy.className = "dictionary-copy";
+      const name = document.createElement("strong");
+      name.textContent = languageName(id);
+      const native = document.createElement("span");
+      native.className = "language-native";
+      native.lang = id;
+      native.textContent = pack.nativeName;
+      name.appendChild(native);
+      const status = statusText(pack, item);
+      const statusLine = document.createElement("span");
+      statusLine.className = `language-status${status.error ? " is-error" : ""}`;
+      statusLine.textContent = status.text;
+      copy.append(name, statusLine);
+
+      const actions = document.createElement("div");
+      actions.className = "language-actions";
+      if (pack.source === "download") {
+        if (item?.installed) {
+          actions.appendChild(button("languageUpdate", () => requestSite(pack).then((granted) => startDownload(pack, granted)), busy));
+          actions.appendChild(
+            button("languageRemove", async () => {
+              await chrome.runtime.sendMessage({ type: extension.constants.messages.packRemove, language: id });
+              await setLanguageOn(id, false);
+            }, busy)
+          );
+        } else if (settings.enabledLanguages.includes(id) && !busy) {
+          actions.appendChild(button("languageDownload", () => requestSite(pack).then((granted) => startDownload(pack, granted))));
+        }
+      }
+
+      const toggle = document.createElement("input");
+      toggle.type = "checkbox";
+      toggle.checked = settings.enabledLanguages.includes(id);
+      toggle.setAttribute("aria-label", message("languageTurnOn", { language: languageName(id) }));
+      toggle.addEventListener("change", () => {
+        if (!toggle.checked) {
+          setLanguageOn(id, false);
+          return;
+        }
+        if (pack.source === "download" && !item?.installed) {
+          // The request has to come straight from the click.
+          requestSite(pack).then(async (granted) => {
+            await setLanguageOn(id, true);
+            await startDownload(pack, granted);
+          });
+          return;
+        }
+        setLanguageOn(id, true);
+      });
+      actions.appendChild(toggle);
+
+      row.append(copy, actions);
+      return row;
+    });
+    ui.languageList.replaceChildren(...rows);
+  }
+
+  function renderDefinitionLanguages(settings) {
+    const options = extension.packCatalog.get("ja").definitionLanguages.map((code) => {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = languageName(code);
+      return option;
+    });
+    ui.definitionLanguage.replaceChildren(...options);
+    ui.definitionLanguage.value = settings.definitionLanguage;
+  }
+
+  async function refreshLanguages(settings) {
+    renderLanguages(settings || (await extension.storage.getSettings()), await readPackState());
+  }
+
+  // Definitions in another language need the Japanese dictionary again.
+  function onDefinitionLanguageChange() {
+    const value = ui.definitionLanguage.value;
+    const pack = extension.packCatalog.get("ja");
+    const installed = ui.packState?.ja?.installed;
+    // Asked straight from the change, and only when a download will follow.
+    const ask = installed && ui.packState.ja.definitionLanguage !== value ? requestSite(pack) : null;
+    (async () => {
+      await extension.storage.setSettings({ definitionLanguage: value });
+      flashSavedState();
+      if (ask) {
+        await startDownload(pack, await ask);
+      }
+    })();
   }
 
   function renderDictionaryList(settings) {
@@ -136,6 +339,8 @@
     ui.minTibetanFontSize.value = settings.minTibetanFontSize;
     renderDictionaryList(settings);
     renderPausedSites(settings);
+    renderDefinitionLanguages(settings);
+    await refreshLanguages(settings);
   }
 
   function bindEvents() {
@@ -149,6 +354,17 @@
     ui.linkClickPrompt.addEventListener("change", saveSettings);
     ui.highlightKnowledge.addEventListener("change", saveSettings);
     ui.minTibetanFontSize.addEventListener("change", saveSettings);
+    ui.definitionLanguage.addEventListener("change", onDefinitionLanguageChange);
+    document.getElementById("aboutLink").addEventListener("click", (event) => {
+      event.preventDefault();
+      chrome.tabs.create({ url: chrome.runtime.getURL("pages/about.html") });
+    });
+
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName === "local" && changes[PACK_STATE]) {
+        refreshLanguages();
+      }
+    });
 
     extension.storage.onSettingsChanged((settings) => {
       ui.extensionEnabled.checked = settings.extensionEnabled;
@@ -163,6 +379,8 @@
       ui.minTibetanFontSize.value = settings.minTibetanFontSize;
       renderDictionaryList(settings);
       renderPausedSites(settings);
+      ui.definitionLanguage.value = settings.definitionLanguage;
+      refreshLanguages(settings);
     });
   }
 

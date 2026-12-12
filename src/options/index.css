@@ -219,3 +219,46 @@ select {
     flex-direction: column;
   }
 }
+
+.language-item {
+  flex-wrap: wrap;
+}
+
+.language-item .dictionary-copy {
+  flex: 1 1 240px;
+}
+
+.language-native {
+  margin-left: 6px;
+  font-weight: 400;
+  color: rgba(40, 31, 23, 0.7);
+}
+
+.language-status.is-error {
+  color: #9b2c22;
+}
+
+.language-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-actions button {
+  padding: 4px 14px;
+  border: 1px solid var(--clay);
+  border-radius: 999px;
+  background: none;
+  color: var(--clay);
+  font: inherit;
+  cursor: pointer;
+}
+
+.language-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.language-settings {
+  margin-top: 12px;
+}

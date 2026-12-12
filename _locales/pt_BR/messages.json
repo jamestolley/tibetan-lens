@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "Só o primeiro milhão de caracteres é mostrado.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Idiomas"
+  },
+  "languagesHint": {
+    "message": "Escolha os idiomas para ler nas páginas. Chinês e japonês baixam o dicionário do editor quando você os ativa."
+  },
+  "definitionLanguage": {
+    "message": "Definições de japonês em"
+  },
+  "aboutLink": {
+    "message": "Sobre e créditos dos dicionários"
+  },
+  "languageIncluded": {
+    "message": "Incluído, funciona offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Não baixado (cerca de {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Baixando… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Salvando o dicionário…"
+  },
+  "languageReady": {
+    "message": "{count} verbetes, dicionário de {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} verbetes",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "O download não terminou. Tente de novo."
+  },
+  "languagePermission": {
+    "message": "Permita o acesso a {site} para baixar o dicionário.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Baixar"
+  },
+  "languageUpdate": {
+    "message": "Atualizar agora"
+  },
+  "languageRemove": {
+    "message": "Remover"
+  },
+  "languageTurnOn": {
+    "message": "Ler {language} nas páginas",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Sobre o Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "O Teahouse Languages ajuda você a ler outros idiomas em qualquer página. É código aberto sob a licença MIT."
+  },
+  "aboutDictionaries": {
+    "message": "Dicionários e créditos"
+  },
+  "aboutDictionariesIntro": {
+    "message": "O Teahouse Languages não existiria sem esses dicionários e as pessoas que os fazem."
+  },
+  "aboutIncluded": {
+    "message": "Incluído na extensão."
+  },
+  "aboutDownloaded": {
+    "message": "Baixado do editor quando você ativa o idioma e atualizado cerca de uma vez por mês."
+  },
+  "aboutProjectPage": {
+    "message": "Página do projeto"
+  },
+  "aboutLicenseNotice": {
+    "message": "Aviso de licença"
   }
 }

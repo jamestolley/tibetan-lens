@@ -16,6 +16,23 @@
         </p>
       </header>
 
+      <section class="panel" id="languagesPanel">
+        <div class="panel-head">
+          <h2 data-i18n="languagesTitle">Languages</h2>
+          <p data-i18n="languagesHint">Choose the languages to read on web pages. Chinese and Japanese download their dictionary from its publisher when you turn them on.</p>
+        </div>
+
+        <div id="languageList" class="dictionary-list"></div>
+
+        <div class="settings-grid language-settings">
+          <label class="field" for="definitionLanguage">
+            <span data-i18n="definitionLanguage">Japanese definitions in</span>
+            <select id="definitionLanguage"></select>
+          </label>
+        </div>
+        <p class="status-line"><a id="aboutLink" href="#" data-i18n="aboutLink">About and dictionary credits</a></p>
+      </section>
+
       <section class="panel">
         <div class="panel-head">
           <h2 data-i18n="readingExperience">Reading experience</h2>
@@ -134,6 +151,14 @@
             <span>Annotated Corpus of Classical Tibetan / Esukhia bo-pos — <a href="https://doi.org/10.5281/zenodo.822537" target="_blank" rel="noopener">CC BY 4.0</a></span>
           </li>
           <li>
+            <strong>CC-CEDICT (Chinese, downloaded when turned on)</strong>
+            <span>MDBG and the CC-CEDICT contributors — <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
+          </li>
+          <li>
+            <strong>JMdict (Japanese, downloaded when turned on)</strong>
+            <span>Electronic Dictionary Research and Development Group — <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
+          </li>
+          <li>
             <strong>SOAS POS lexicon</strong>
             <span>SOAS POS-tagged corpus of Classical Tibetan / Esukhia bo-pos — <a href="https://doi.org/10.5281/zenodo.574878" target="_blank" rel="noopener">CC BY 4.0</a></span>
           </li>
@@ -159,6 +184,7 @@
     <script src="../shared/constants.js"></script>
     <script src="../shared/i18n.js"></script>
     <script src="../shared/defaults.js"></script>
+    <script src="../shared/pack-catalog.js"></script>
     <script src="../shared/storage.js"></script>
     <script src="../core/botokPackManifest.js"></script>
     <script src="./index.js"></script>

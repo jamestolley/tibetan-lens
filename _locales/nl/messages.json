@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "Alleen de eerste miljoen tekens worden getoond.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Talen"
+  },
+  "languagesHint": {
+    "message": "Kies de talen die je op webpagina's wilt lezen. Voor Chinees en Japans wordt het woordenboek bij de uitgever gedownload als je ze aanzet."
+  },
+  "definitionLanguage": {
+    "message": "Japanse definities in"
+  },
+  "aboutLink": {
+    "message": "Over en bronvermelding woordenboeken"
+  },
+  "languageIncluded": {
+    "message": "Inbegrepen, werkt offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Niet gedownload (ongeveer {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Downloaden… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Woordenboek opslaan…"
+  },
+  "languageReady": {
+    "message": "{count} items, woordenboek van {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} items",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Het downloaden is niet voltooid. Probeer het opnieuw."
+  },
+  "languagePermission": {
+    "message": "Sta toegang tot {site} toe om het woordenboek te downloaden.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Downloaden"
+  },
+  "languageUpdate": {
+    "message": "Nu bijwerken"
+  },
+  "languageRemove": {
+    "message": "Verwijderen"
+  },
+  "languageTurnOn": {
+    "message": "{language} lezen op webpagina's",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Over Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages helpt je andere talen te lezen op elke webpagina. Het is open source onder de MIT-licentie."
+  },
+  "aboutDictionaries": {
+    "message": "Woordenboeken en bronvermelding"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Zonder deze woordenboeken en de mensen die ze maken zou Teahouse Languages niet bestaan."
+  },
+  "aboutIncluded": {
+    "message": "Meegeleverd met de extensie."
+  },
+  "aboutDownloaded": {
+    "message": "Gedownload bij de uitgever als je de taal aanzet, en ongeveer één keer per maand bijgewerkt."
+  },
+  "aboutProjectPage": {
+    "message": "Projectpagina"
+  },
+  "aboutLicenseNotice": {
+    "message": "Licentievermelding"
   }
 }

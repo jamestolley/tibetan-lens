@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "Zobrazuje se jen prvních milion znaků.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Jazyky"
+  },
+  "languagesHint": {
+    "message": "Vyberte jazyky, které chcete číst na webových stránkách. Čínština a japonština si po zapnutí stáhnou slovník od vydavatele."
+  },
+  "definitionLanguage": {
+    "message": "Japonské definice v jazyce"
+  },
+  "aboutLink": {
+    "message": "O aplikaci a zdroje slovníků"
+  },
+  "languageIncluded": {
+    "message": "Součástí, funguje offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Nestaženo (asi {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Stahování… {percent} %",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Ukládání slovníku…"
+  },
+  "languageReady": {
+    "message": "Hesel: {count}, slovník z {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "Hesel: {count}",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Stahování nebylo dokončeno. Zkuste to znovu."
+  },
+  "languagePermission": {
+    "message": "Povolte přístup k {site}, aby šlo stáhnout slovník.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Stáhnout"
+  },
+  "languageUpdate": {
+    "message": "Aktualizovat"
+  },
+  "languageRemove": {
+    "message": "Odebrat"
+  },
+  "languageTurnOn": {
+    "message": "Číst jazyk {language} na webových stránkách",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "O Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages vám pomáhá číst jiné jazyky na jakékoli webové stránce. Je to open source pod licencí MIT."
+  },
+  "aboutDictionaries": {
+    "message": "Slovníky a poděkování"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Bez těchto slovníků a lidí, kteří je tvoří, by Teahouse Languages neexistoval."
+  },
+  "aboutIncluded": {
+    "message": "Součástí rozšíření."
+  },
+  "aboutDownloaded": {
+    "message": "Stahuje se od vydavatele po zapnutí jazyka a aktualizuje se zhruba jednou měsíčně."
+  },
+  "aboutProjectPage": {
+    "message": "Stránka projektu"
+  },
+  "aboutLicenseNotice": {
+    "message": "Licenční upozornění"
   }
 }

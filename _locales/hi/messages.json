@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "केवल पहले दस लाख अक्षर दिखाए गए हैं।",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "भाषाएँ"
+  },
+  "languagesHint": {
+    "message": "वेब पेजों पर पढ़ने के लिए भाषाएँ चुनें। चीनी और जापानी चालू करने पर उनका शब्दकोश प्रकाशक से डाउनलोड होता है।"
+  },
+  "definitionLanguage": {
+    "message": "जापानी परिभाषाएँ इस भाषा में"
+  },
+  "aboutLink": {
+    "message": "परिचय और शब्दकोश श्रेय"
+  },
+  "languageIncluded": {
+    "message": "शामिल, ऑफ़लाइन काम करता है"
+  },
+  "languageNotDownloaded": {
+    "message": "डाउनलोड नहीं हुआ (लगभग {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "डाउनलोड हो रहा है… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "शब्दकोश सहेजा जा रहा है…"
+  },
+  "languageReady": {
+    "message": "{count} प्रविष्टियाँ, शब्दकोश {date} का",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} प्रविष्टियाँ",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "डाउनलोड पूरा नहीं हुआ। फिर से कोशिश करें।"
+  },
+  "languagePermission": {
+    "message": "शब्दकोश डाउनलोड करने के लिए {site} तक पहुँच की अनुमति दें।",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "डाउनलोड करें"
+  },
+  "languageUpdate": {
+    "message": "अभी अपडेट करें"
+  },
+  "languageRemove": {
+    "message": "हटाएँ"
+  },
+  "languageTurnOn": {
+    "message": "वेब पेजों पर {language} पढ़ें",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Teahouse Languages के बारे में"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages किसी भी वेब पेज पर दूसरी भाषाएँ पढ़ने में आपकी मदद करता है। यह MIT लाइसेंस के तहत ओपन सोर्स है।"
+  },
+  "aboutDictionaries": {
+    "message": "शब्दकोश और श्रेय"
+  },
+  "aboutDictionariesIntro": {
+    "message": "इन शब्दकोशों और इन्हें बनाने वाले लोगों के बिना Teahouse Languages नहीं होता।"
+  },
+  "aboutIncluded": {
+    "message": "एक्सटेंशन में शामिल।"
+  },
+  "aboutDownloaded": {
+    "message": "भाषा चालू करने पर प्रकाशक से डाउनलोड होता है और लगभग महीने में एक बार अपडेट होता है।"
+  },
+  "aboutProjectPage": {
+    "message": "प्रोजेक्ट पेज"
+  },
+  "aboutLicenseNotice": {
+    "message": "लाइसेंस सूचना"
   }
 }

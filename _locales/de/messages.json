@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "Nur die ersten eine Million Zeichen werden angezeigt.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Sprachen"
+  },
+  "languagesHint": {
+    "message": "Wähle die Sprachen, die du auf Webseiten lesen möchtest. Für Chinesisch und Japanisch wird das Wörterbuch beim Einschalten vom Herausgeber heruntergeladen."
+  },
+  "definitionLanguage": {
+    "message": "Japanische Definitionen auf"
+  },
+  "aboutLink": {
+    "message": "Info und Wörterbuch-Nachweise"
+  },
+  "languageIncluded": {
+    "message": "Enthalten, funktioniert offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Nicht heruntergeladen (etwa {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Wird heruntergeladen… {percent} %",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Wörterbuch wird gespeichert…"
+  },
+  "languageReady": {
+    "message": "{count} Einträge, Wörterbuch vom {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} Einträge",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Der Download wurde nicht abgeschlossen. Versuche es erneut."
+  },
+  "languagePermission": {
+    "message": "Erlaube den Zugriff auf {site}, um das Wörterbuch herunterzuladen.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Herunterladen"
+  },
+  "languageUpdate": {
+    "message": "Jetzt aktualisieren"
+  },
+  "languageRemove": {
+    "message": "Entfernen"
+  },
+  "languageTurnOn": {
+    "message": "{language} auf Webseiten lesen",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Über Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages hilft dir, andere Sprachen auf jeder Webseite zu lesen. Es ist Open Source unter der MIT-Lizenz."
+  },
+  "aboutDictionaries": {
+    "message": "Wörterbücher und Nachweise"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Ohne diese Wörterbücher und die Menschen, die sie erstellen, gäbe es Teahouse Languages nicht."
+  },
+  "aboutIncluded": {
+    "message": "In der Erweiterung enthalten."
+  },
+  "aboutDownloaded": {
+    "message": "Wird beim Einschalten der Sprache vom Herausgeber heruntergeladen und etwa einmal im Monat aktualisiert."
+  },
+  "aboutProjectPage": {
+    "message": "Projektseite"
+  },
+  "aboutLicenseNotice": {
+    "message": "Lizenzhinweis"
   }
 }

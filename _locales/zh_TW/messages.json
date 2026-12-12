@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "只顯示前一百萬個字元。",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "語言"
+  },
+  "languagesHint": {
+    "message": "選擇要在網頁上閱讀的語言。中文和日文在開啟時會從發布者下載字典。"
+  },
+  "definitionLanguage": {
+    "message": "日文釋義語言"
+  },
+  "aboutLink": {
+    "message": "關於與字典致謝"
+  },
+  "languageIncluded": {
+    "message": "已內建，可離線使用"
+  },
+  "languageNotDownloaded": {
+    "message": "未下載（約 {size} MB）",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "正在下載… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "正在儲存字典…"
+  },
+  "languageReady": {
+    "message": "{count} 個詞條，字典日期 {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} 個詞條",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "下載未完成。請再試一次。"
+  },
+  "languagePermission": {
+    "message": "請允許存取 {site} 以下載字典。",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "下載"
+  },
+  "languageUpdate": {
+    "message": "立即更新"
+  },
+  "languageRemove": {
+    "message": "移除"
+  },
+  "languageTurnOn": {
+    "message": "在網頁上閱讀{language}",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "關於 Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages 協助你在任何網頁上閱讀其他語言。它以 MIT 授權開源。"
+  },
+  "aboutDictionaries": {
+    "message": "字典與致謝"
+  },
+  "aboutDictionariesIntro": {
+    "message": "沒有這些字典和編纂它們的人，就沒有 Teahouse Languages。"
+  },
+  "aboutIncluded": {
+    "message": "隨擴充功能提供。"
+  },
+  "aboutDownloaded": {
+    "message": "開啟該語言時從發布者下載，大約每月更新一次。"
+  },
+  "aboutProjectPage": {
+    "message": "專案頁面"
+  },
+  "aboutLicenseNotice": {
+    "message": "授權聲明"
   }
 }

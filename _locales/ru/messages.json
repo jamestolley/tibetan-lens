@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "Показан только первый миллион символов.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Языки"
+  },
+  "languagesHint": {
+    "message": "Выберите языки для чтения на веб-страницах. Для китайского и японского словарь загружается у издателя при включении."
+  },
+  "definitionLanguage": {
+    "message": "Японские определения на языке"
+  },
+  "aboutLink": {
+    "message": "О расширении и источники словарей"
+  },
+  "languageIncluded": {
+    "message": "Встроен, работает офлайн"
+  },
+  "languageNotDownloaded": {
+    "message": "Не загружен (около {size} МБ)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Загрузка… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Сохранение словаря…"
+  },
+  "languageReady": {
+    "message": "Статей: {count}, словарь от {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "Статей: {count}",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Загрузка не завершилась. Попробуйте ещё раз."
+  },
+  "languagePermission": {
+    "message": "Разрешите доступ к {site}, чтобы загрузить словарь.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Загрузить"
+  },
+  "languageUpdate": {
+    "message": "Обновить сейчас"
+  },
+  "languageRemove": {
+    "message": "Удалить"
+  },
+  "languageTurnOn": {
+    "message": "Читать {language} на веб-страницах",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "О Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages помогает читать другие языки на любой веб-странице. Это открытое ПО под лицензией MIT."
+  },
+  "aboutDictionaries": {
+    "message": "Словари и благодарности"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Teahouse Languages не существовало бы без этих словарей и людей, которые их создают."
+  },
+  "aboutIncluded": {
+    "message": "Входит в расширение."
+  },
+  "aboutDownloaded": {
+    "message": "Загружается у издателя при включении языка и обновляется примерно раз в месяц."
+  },
+  "aboutProjectPage": {
+    "message": "Страница проекта"
+  },
+  "aboutLicenseNotice": {
+    "message": "Лицензия"
   }
 }

@@ -754,5 +754,83 @@
   "readerTooLong": {
     "message": "Wyświetlany jest tylko pierwszy milion znaków.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Języki"
+  },
+  "languagesHint": {
+    "message": "Wybierz języki do czytania na stronach. Chiński i japoński pobierają słownik od wydawcy po włączeniu."
+  },
+  "definitionLanguage": {
+    "message": "Definicje japońskie w języku"
+  },
+  "aboutLink": {
+    "message": "Informacje i źródła słowników"
+  },
+  "languageIncluded": {
+    "message": "Wbudowany, działa offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Nie pobrano (około {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Pobieranie… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Zapisywanie słownika…"
+  },
+  "languageReady": {
+    "message": "Haseł: {count}, słownik z {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "Haseł: {count}",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Pobieranie się nie powiodło. Spróbuj ponownie."
+  },
+  "languagePermission": {
+    "message": "Zezwól na dostęp do {site}, aby pobrać słownik.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Pobierz"
+  },
+  "languageUpdate": {
+    "message": "Zaktualizuj teraz"
+  },
+  "languageRemove": {
+    "message": "Usuń"
+  },
+  "languageTurnOn": {
+    "message": "Czytaj język {language} na stronach",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "O Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages pomaga czytać inne języki na dowolnej stronie. To otwarte oprogramowanie na licencji MIT."
+  },
+  "aboutDictionaries": {
+    "message": "Słowniki i podziękowania"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Teahouse Languages nie istniałby bez tych słowników i ludzi, którzy je tworzą."
+  },
+  "aboutIncluded": {
+    "message": "Dołączony do rozszerzenia."
+  },
+  "aboutDownloaded": {
+    "message": "Pobierany od wydawcy po włączeniu języka i aktualizowany mniej więcej raz w miesiącu."
+  },
+  "aboutProjectPage": {
+    "message": "Strona projektu"
+  },
+  "aboutLicenseNotice": {
+    "message": "Informacja o licencji"
   }
 }
