@@ -54,8 +54,8 @@ Reading help, the dictionary, saving words and review are free, with no limit on
 
 The interface is available in English, Chinese (simplified and traditional), Japanese, Korean, Hindi, Russian, Ukrainian, Polish, Czech, German, French, Spanish, Italian, Dutch and Portuguese. Definitions are in English.
 
-Help, feedback and bug reports: https://tibetan.teahouselanguages.com/support.html
-Privacy policy: https://tibetan.teahouselanguages.com/privacy.html
+Help, feedback and bug reports: https://teahouselanguages.com/tibetan/support.html
+Privacy policy: https://teahouselanguages.com/tibetan/privacy.html
 
 More at https://teahouselanguages.com.
 ```
@@ -73,8 +73,8 @@ More at https://teahouselanguages.com.
 | Small promo tile | 440×280 | Icon, "Teahouse Languages", "Read Tibetan anywhere on the web" |
 | Marquee (optional) | 1400×560 | Same message, wider, with a Tibetan sentence |
 
-**Official URL / Homepage:** https://tibetan.teahouselanguages.com/
-**Support URL:** https://tibetan.teahouselanguages.com/support.html
+**Official URL / Homepage:** https://teahouselanguages.com/tibetan/
+**Support URL:** https://teahouselanguages.com/tibetan/support.html
 
 ## Privacy practices tab
 
@@ -106,7 +106,7 @@ Certify all three statements:
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** https://tibetan.teahouselanguages.com/privacy.html
+**Privacy policy URL:** https://teahouselanguages.com/tibetan/privacy.html
 
 ## Distribution tab
 

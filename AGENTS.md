@@ -67,10 +67,10 @@ See `docs/language-packs.md`.
 
 ## Websites
 
-- `site/` holds two static brochure sites: `teahouselanguages.com/` (umbrella) and `tibetan.teahouselanguages.com/` (one subdomain per language). There's no build step. Setup for hosting (Cloudflare Pages), email (Cloudflare Email Routing) and the Google Forms is in `site/README.md`.
-- `style.css` and `icon.png` are duplicated in each site folder; keep the copies identical.
+- `site/teahouselanguages.com/` is one static brochure site; each language has a subfolder (`tibetan/`, published at `teahouselanguages.com/tibetan/`). There's no build step. Setup for hosting (Cloudflare Pages), email (Cloudflare Email Routing) and the Google Forms is in `site/README.md`.
+- The site has one `style.css` and `icon.png` at its top; language pages link to `../style.css`.
 - Store listing copy, permission justifications and privacy answers live in `docs/chrome-web-store-listing.md`; keep it in step with features and permissions.
-- The Chrome Web Store privacy policy URL is `https://tibetan.teahouselanguages.com/privacy.html`; update that page when the extension's data handling changes.
+- The Chrome Web Store privacy policy URL is `https://teahouselanguages.com/tibetan/privacy.html`; update that page when the extension's data handling changes.
 
 ## Recent changes
 

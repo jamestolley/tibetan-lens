@@ -17,7 +17,7 @@ The zip is in `dist/firefox/`.
   3. `npx extension build --browser=firefox --no-telemetry`
   4. The result is `dist/firefox/`.
   Leave `node_modules/` and `dist/` out of the source zip.
-- **Listing text and privacy policy:** the same as in `chrome-web-store-listing.md` and https://tibetan.teahouselanguages.com/privacy.html.
+- **Listing text and privacy policy:** the same as in `chrome-web-store-listing.md` and https://teahouselanguages.com/tibetan/privacy.html.
 
 ## How Firefox differs
 
