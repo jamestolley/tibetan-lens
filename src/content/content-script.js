@@ -1108,7 +1108,7 @@
       const container = document.createElement("div");
       container.id = id;
       container.lang = "bo";
-      container.style.cssText = "margin:1rem;padding:1rem;border-radius:12px;background:#fff7e8;color:#2c2117;font:18px/1.6 Georgia,\"Palatino Linotype\",serif;";
+      container.style.cssText = "margin:1rem;padding:1rem;border-radius:12px;background:#fff7e8;color:#2c2117;font:18px/1.6 \"Noto Serif\",\"Palatino Linotype\",Palatino,\"Book Antiqua\",Cambria,\"Times New Roman\",Georgia,serif;";
       container.innerHTML = `
         <p class="teahouse-tibetan-test-heading" style="margin:0 0 .5rem;color:#7a2f2a;font-weight:700;"></p>
         <p>བོད་སྐད་ཡིག་ལ་མི་མང་པོས་དགའ་པོ་བྱེད།</p>

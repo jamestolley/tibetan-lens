@@ -236,7 +236,7 @@
   background: linear-gradient(180deg, #fff9ef 0%, #f5ead0 100%);
   color: var(--tibetan-extension-ink);
   box-shadow: 0 16px 40px var(--tibetan-extension-shadow);
-  font: 14px/1.45 Georgia, "Palatino Linotype", serif !important;
+  font: 14px/1.45 "Noto Serif", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, "Times New Roman", Georgia, serif !important;
 }
 
 /* Page stylesheets can force their own fonts (e.g. a Tibetan webfont lacking
@@ -244,7 +244,7 @@
    so headings, glosses, and notes don't mix fonts mid-word. */
 .tibetan-extension-tooltip,
 .tibetan-extension-tooltip * {
-  font-family: Georgia, "Palatino Linotype", "Noto Serif Tibetan",
+  font-family: "Noto Serif", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, "Times New Roman", Georgia, "Noto Serif Tibetan",
     "Tibetan Machine Uni", "Microsoft Himalaya", serif !important;
 }
 
@@ -411,7 +411,7 @@
   border: 1px solid rgba(122, 47, 42, 0.16);
   box-shadow: 0 8px 24px rgba(44, 33, 23, 0.14);
   color: var(--tibetan-extension-ink);
-  font: 13px/1.4 Georgia, "Palatino Linotype", serif;
+  font: 13px/1.4 "Noto Serif", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, "Times New Roman", Georgia, serif;
   pointer-events: none;
 }
 

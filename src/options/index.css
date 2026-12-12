@@ -19,7 +19,7 @@ body {
     radial-gradient(circle at top right, rgba(191, 133, 32, 0.18), transparent 36%),
     linear-gradient(180deg, #fbf6ec 0%, var(--paper) 62%, var(--paper-deep) 100%);
   color: var(--ink);
-  font: 16px/1.55 Georgia, "Palatino Linotype", serif;
+  font: 16px/1.55 "Noto Serif", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, "Times New Roman", Georgia, serif;
 }
 
 input,
