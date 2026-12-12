@@ -42,11 +42,11 @@
   function cleanDataLines(sourceText) {
     return stripBom(sourceText)
       .split(/\r?\n/u)
-      .map((line) => {
-        const commentIndex = line.indexOf(HASH);
-        return commentIndex >= 0 ? line.slice(0, commentIndex).trim() : line.trim();
-      })
-      .filter(Boolean);
+      // Only a line that starts with "#" is a comment. A "#" inside a line
+      // is data: Hopkins' definitions use it in transliterations such as
+      // "N#ying-ma", and cutting there lost the rest of 87 definitions.
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith(HASH));
   }
 
   function parseDelimitedLine(line, delimiter) {

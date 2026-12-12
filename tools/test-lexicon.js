@@ -142,6 +142,15 @@ async function main() {
     errors.push(`84000 glosses for སྙིང་རྗེ are not tidied: ${compassion.join("; ")}`);
   }
 
+  // A "#" inside a definition is data, not a comment: Hopkins writes
+  // transliterations such as "N#ying-ma", and the text after it must stay.
+  const longchenpa = extension.botokLookup
+    .lookup("ཀློང་ཆེན་པ", { enabledDictionaries: ["hopkins"] })
+    .flatMap((entry) => entry.glosses || []);
+  if (!longchenpa.some((gloss) => gloss.includes("scholar-yogi"))) {
+    errors.push(`Hopkins gloss for ཀློང་ཆེན་པ is cut off at "#": ${longchenpa.join("; ")}`);
+  }
+
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exit(1);
