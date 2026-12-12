@@ -19,15 +19,19 @@
 - `npm test`: syntax check, UI IDs and i18n keys (fast; run on every change).
 - `npm run test:lexicon`: the shared lexicon gives the same words and definitions as the in-memory tokenizer, for several dictionary settings (about 25 s).
 - `npm run test:store`: the background lexicon store builds once and reads the same answers back from IndexedDB (an in-memory stand-in).
+- `npm run test:cjk`: the Chinese and Japanese parsers, deinflection, word splitting and the downloaded-pack store, with a few hand-written dictionary lines and an in-memory IndexedDB (no network).
 - `npm run test:chrome`: loads the extension in a real Chromium with Playwright and checks annotation, tooltips, IndexedDB, a second tab, added text, pages without Tibetan, and the extension pages. Needs Playwright and its browser (`npx playwright install chromium`); `HEADED=1` shows the window.
 - `node tools/stage-unpacked.js` lays the extension out for "Load unpacked" without the bundler (`dist/unpacked`).
 
 ## Language packs
 
-Tibetan-specific behaviour (finding Tibetan text, sentence ends, Wylie,
-particle notes) goes through the language pack in `src/languages/`, reached
-with `extension.languages.current()`. Don't call `extension.tibetan` directly
-from new content-script, tooltip or page code. See `docs/language-packs.md`.
+Language-specific behaviour (finding the script, sentence ends, Wylie or
+pinyin, particle notes) goes through the language packs in `src/languages/`,
+reached with `extension.languages.get(id)` for the language a token or word
+carries. Don't call `extension.tibetan` directly from new content-script,
+tooltip or page code. Tibetan's dictionaries are bundled; Chinese and Japanese
+download from their publishers when turned on (`src/background/pack-store.js`).
+See `docs/language-packs.md`.
 
 ## Versioning
 
