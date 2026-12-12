@@ -122,7 +122,7 @@ function response(bytes) {
   };
 }
 
-function load(files) {
+function load(files, fetchImpl) {
   const storage = {};
   const ctx = {
     console, setTimeout, clearTimeout, setInterval, clearInterval, structuredClone, URL,
@@ -135,13 +135,13 @@ function load(files) {
       storage: { local: { get: async (k) => ({ [k]: storage[k] }), set: async (v) => Object.assign(storage, structuredClone(v)) } }
     }
   };
-  ctx.fetch = async (url) => {
+  ctx.fetch = fetchImpl || (async (url) => {
     ctx.fetched.push(url);
     if (url.includes("mdbg.net")) return response(zlib.gzipSync(Buffer.from(CEDICT)));
     // The EDRDG file, served already decompressed (Content-Encoding: gzip).
     if (url.startsWith("https://ftp.edrdg.org/")) return response(Buffer.from(JMDICT));
     throw new Error(`unexpected fetch ${url}`);
-  };
+  });
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(repo, f), "utf8"), ctx, { filename: f });
@@ -156,7 +156,8 @@ const FILES = [
 
 const words = (tokens) => tokens.filter((t) => t.type === "word").map((t) => t.text);
 
-(async () => {
+module.exports = { load, FILES, words, assert };
+if (require.main === module) (async () => {
   // The permission check below logs one expected error.
   const { extension, ctx, storage } = load(FILES);
   const { cjk, cedict, jmdict, deinflect, packStore } = extension;

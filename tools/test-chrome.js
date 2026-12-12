@@ -205,7 +205,7 @@ async function main() {
     check("Pages without Tibetan are left alone", (await english.locator(WORD).count()) === 0);
 
     // The extension's own pages open without errors.
-    for (const pagePath of ["src/popup/index.html", "src/options/index.html", "pages/dictionary.html", "pages/words.html", "pages/welcome.html", "pages/reader.html"]) {
+    for (const pagePath of ["src/popup/index.html", "src/options/index.html", "pages/dictionary.html", "pages/words.html", "pages/welcome.html", "pages/reader.html", "pages/about.html"]) {
       const before = consoleErrors.length;
       const page = await context.newPage();
       await page.goto(`chrome-extension://${extensionId}/${pagePath}`);
@@ -213,6 +213,19 @@ async function main() {
       check(`${pagePath} opens without errors`, consoleErrors.length === before, consoleErrors.slice(before).join(" | ").slice(0, 200));
       await page.close();
     }
+
+    // Options lists every language, and the About page credits each one.
+    const options = await context.newPage();
+    await options.goto(`chrome-extension://${extensionId}/src/options/index.html`);
+    await options.waitForTimeout(1000);
+    const languageRows = await options.locator("#languageList .language-item").count();
+    check("Options lists Tibetan, Chinese and Japanese", languageRows === 3, `${languageRows} rows`);
+    await options.goto(`chrome-extension://${extensionId}/pages/about.html`);
+    await options.waitForTimeout(1000);
+    const credits = await options.locator("#aboutLanguages section").count();
+    const jmdict = await options.locator("#aboutLanguages", { hasText: "Electronic Dictionary Research" }).count();
+    check("The About page credits each language's dictionaries", credits === 3 && jmdict === 1, `${credits} sections`);
+    await options.close();
 
     // The reader annotates pasted text.
     const reader = await context.newPage();

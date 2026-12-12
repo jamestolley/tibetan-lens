@@ -9,6 +9,7 @@
     "test:lexicon": "node tools/test-lexicon.js",
     "test:store": "node tools/test-lexicon-store.js",
     "test:cjk": "node tools/test-cjk.js",
+    "test:cjk-live": "node tools/test-cjk-live.js",
     "test:chrome": "node tools/test-chrome.js",
     "test:all": "node tools/test.js && node tools/test-lexicon.js && node tools/test-lexicon-store.js && node tools/test-cjk.js",
     "lint": "eslint .",
