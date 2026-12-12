@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Dictionary",
+    "message": "Look up a word",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Look up a word in Tibetan script, Wylie, or English.",
+    "message": "Type a word in Tibetan script, Wylie or English to see its definitions. Star a word to keep it in Saved words.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Save to my words",
+    "message": "Save to Saved words",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Saved to my words — click to remove",
+    "message": "In Saved words — click to remove",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "My words",
+    "message": "Saved words",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "My words — Teahouse Languages",
+    "message": "Saved words — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "My words",
+    "message": "Saved words",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Words you've starred while reading or in the dictionary.",
+    "message": "Words you starred while reading or in the dictionary. Review them here with flashcards, which bring each word back just before you're likely to forget it.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Filter my words",
+    "message": "Filter saved words",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Back to my words",
+    "message": "Back to saved words",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Reader",
+    "message": "Paste text to translate",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Reader",
+    "message": "Paste text to translate",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Paste Tibetan text, or open a text file, to read it with definitions.",
+    "message": "Paste Tibetan, Chinese or Japanese text, or open a text file, then click any word to see what it means.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "These settings apply only to Tibetan."
+  },
+  "speakWord": {
+    "message": "Listen"
+  },
+  "featuresHeading": {
+    "message": "What each page is for"
+  },
+  "featureDictionary": {
+    "message": "Look up a word: search the dictionaries in Tibetan script, Wylie or English."
+  },
+  "featureReader": {
+    "message": "Paste text to translate: paste text or open a text file, then click a word to see what it means."
+  },
+  "featureWords": {
+    "message": "Saved words: the words you starred, with flashcard review spaced over days and weeks."
+  },
+  "navAbout": {
+    "message": "About"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages pages"
+  },
+  "tooltipFontSize": {
+    "message": "Text size in word pop-ups",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

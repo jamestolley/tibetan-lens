@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Słownik",
+    "message": "Wyszukaj słowo",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Wyszukaj słowo w piśmie tybetańskim, w transliteracji Wylie lub po angielsku.",
+    "message": "Wpisz słowo pismem tybetańskim, w Wylie lub po angielsku, aby zobaczyć jego definicje. Oznacz je gwiazdką, aby trafiło do Zapisanych słów.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Zapisz w moich słowach",
+    "message": "Dodaj do Zapisanych słów",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Zapisano w moich słowach — kliknij, aby usunąć",
+    "message": "W Zapisanych słowach — kliknij, aby usunąć",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Moje słowa",
+    "message": "Zapisane słowa",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Moje słowa — Teahouse Languages",
+    "message": "Zapisane słowa — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Moje słowa",
+    "message": "Zapisane słowa",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Słowa oznaczone gwiazdką podczas czytania lub w słowniku.",
+    "message": "Słowa oznaczone gwiazdką podczas czytania lub w słowniku. Powtarzaj je tutaj z fiszkami, które wracają tuż przed tym, jak możesz je zapomnieć.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Filtruj moje słowa",
+    "message": "Filtruj zapisane słowa",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Wróć do moich słów",
+    "message": "Wróć do zapisanych słów",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Czytnik",
+    "message": "Wklej tekst do przetłumaczenia",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Czytnik",
+    "message": "Wklej tekst do przetłumaczenia",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Wklej tekst tybetański lub otwórz plik tekstowy, aby czytać go z definicjami.",
+    "message": "Wklej tekst po tybetańsku, chińsku lub japońsku albo otwórz plik tekstowy, a potem kliknij słowo, aby zobaczyć, co znaczy.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "Te ustawienia dotyczą tylko języka tybetańskiego."
+  },
+  "speakWord": {
+    "message": "Posłuchaj"
+  },
+  "featuresHeading": {
+    "message": "Do czego służy każda strona"
+  },
+  "featureDictionary": {
+    "message": "Wyszukaj słowo: szukaj w słownikach pismem tybetańskim, w Wylie lub po angielsku."
+  },
+  "featureReader": {
+    "message": "Wklej tekst do przetłumaczenia: wklej tekst lub otwórz plik tekstowy i kliknij słowo, aby zobaczyć jego znaczenie."
+  },
+  "featureWords": {
+    "message": "Zapisane słowa: słowa z gwiazdką, powtarzane fiszkami rozłożonymi na dni i tygodnie."
+  },
+  "navAbout": {
+    "message": "Informacje"
+  },
+  "navMenuLabel": {
+    "message": "Strony Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Rozmiar tekstu w okienkach słów",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

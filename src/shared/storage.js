@@ -46,6 +46,11 @@
       merged.definitionLanguage = defaults.definitionLanguage;
     }
 
+    const tooltipSize = Number(merged.tooltipFontSize);
+    merged.tooltipFontSize = Number.isFinite(tooltipSize)
+      ? Math.min(28, Math.max(12, Math.round(tooltipSize)))
+      : defaults.tooltipFontSize;
+
     if (merged.tokenizerMode !== defaults.tokenizerMode) {
       merged.tokenizerMode = defaults.tokenizerMode;
     }

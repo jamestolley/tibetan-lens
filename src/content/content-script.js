@@ -201,7 +201,7 @@
     const url = `https://translate.google.com/?sl=${encodeURIComponent(translateCode)}&tl=${encodeURIComponent(translateTargetLanguage())}&text=${encodeURIComponent(
       `${sentence}${sentenceEnd.suffix || ""}`
     )}&op=translate`;
-    extension.tooltip.showSentence(mark, { sentence, url, language: pack.id });
+    extension.tooltip.showSentence(mark, { sentence, url, language: pack.id, settings: state.settings });
   }
 
   // Lays the run's tokens over its original text. The text is never changed:

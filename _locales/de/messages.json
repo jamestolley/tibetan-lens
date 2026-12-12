@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Wörterbuch",
+    "message": "Wort nachschlagen",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Schlagen Sie ein Wort in tibetischer Schrift, in Wylie oder auf Englisch nach.",
+    "message": "Geben Sie ein Wort in tibetischer Schrift, in Wylie oder auf Englisch ein, um seine Bedeutungen zu sehen. Mit dem Stern landet ein Wort in „Gespeicherte Wörter“.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Zu meinen Wörtern hinzufügen",
+    "message": "In „Gespeicherte Wörter“ speichern",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "In meinen Wörtern gespeichert – zum Entfernen klicken",
+    "message": "In „Gespeicherte Wörter“ – zum Entfernen klicken",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Meine Wörter",
+    "message": "Gespeicherte Wörter",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Meine Wörter – Teahouse Languages",
+    "message": "Gespeicherte Wörter — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Meine Wörter",
+    "message": "Gespeicherte Wörter",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Wörter, die Sie beim Lesen oder im Wörterbuch mit einem Stern markiert haben.",
+    "message": "Wörter, die Sie beim Lesen oder im Wörterbuch mit einem Stern markiert haben. Wiederholen Sie sie hier mit Lernkarten, die jedes Wort kurz vor dem Vergessen zurückbringen.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Meine Wörter filtern",
+    "message": "Gespeicherte Wörter filtern",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Zurück zu meinen Wörtern",
+    "message": "Zurück zu den gespeicherten Wörtern",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Leser",
+    "message": "Text einfügen und übersetzen",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Leser",
+    "message": "Text einfügen und übersetzen",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Füge tibetischen Text ein oder öffne eine Textdatei, um ihn mit Definitionen zu lesen.",
+    "message": "Fügen Sie tibetischen, chinesischen oder japanischen Text ein oder öffnen Sie eine Textdatei, und klicken Sie auf ein Wort, um seine Bedeutung zu sehen.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "Diese Einstellungen gelten nur für Tibetisch."
+  },
+  "speakWord": {
+    "message": "Anhören"
+  },
+  "featuresHeading": {
+    "message": "Wofür die Seiten da sind"
+  },
+  "featureDictionary": {
+    "message": "Wort nachschlagen: in den Wörterbüchern in tibetischer Schrift, Wylie oder Englisch suchen."
+  },
+  "featureReader": {
+    "message": "Text einfügen und übersetzen: Text einfügen oder eine Textdatei öffnen, dann auf ein Wort klicken, um die Bedeutung zu sehen."
+  },
+  "featureWords": {
+    "message": "Gespeicherte Wörter: Ihre markierten Wörter, mit Lernkarten über Tage und Wochen verteilt."
+  },
+  "navAbout": {
+    "message": "Info"
+  },
+  "navMenuLabel": {
+    "message": "Seiten von Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Textgröße in Wort-Pop-ups",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

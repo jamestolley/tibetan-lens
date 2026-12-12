@@ -18,6 +18,7 @@
     ui.linkClickPrompt = document.getElementById("linkClickPrompt");
     ui.highlightKnowledge = document.getElementById("highlightKnowledge");
     ui.minTibetanFontSize = document.getElementById("minTibetanFontSize");
+    ui.tooltipFontSize = document.getElementById("tooltipFontSize");
     ui.dictionaryList = document.getElementById("dictionaryList");
     ui.statusLine = document.getElementById("statusLine");
     ui.pausedSitesList = document.getElementById("pausedSitesList");
@@ -366,6 +367,7 @@
       linkClickPrompt: ui.linkClickPrompt.checked,
       highlightKnowledge: ui.highlightKnowledge.checked,
       minTibetanFontSize: Number(ui.minTibetanFontSize.value) || 16,
+      tooltipFontSize: Number(ui.tooltipFontSize.value) || 16,
       enabledDictionaries:
         enabledDictionaries.length > 0
           ? enabledDictionaries
@@ -402,6 +404,7 @@
     ui.linkClickPrompt.checked = settings.linkClickPrompt;
     ui.highlightKnowledge.checked = settings.highlightKnowledge;
     ui.minTibetanFontSize.value = settings.minTibetanFontSize;
+    ui.tooltipFontSize.value = settings.tooltipFontSize;
     renderDictionaryList(settings);
     renderPausedSites(settings);
     renderDefinitionLanguages(settings);
@@ -423,6 +426,7 @@
     ui.linkClickPrompt.addEventListener("change", saveSettings);
     ui.highlightKnowledge.addEventListener("change", saveSettings);
     ui.minTibetanFontSize.addEventListener("change", saveSettings);
+    ui.tooltipFontSize.addEventListener("change", saveSettings);
     ui.definitionLanguage.addEventListener("change", onDefinitionLanguageChange);
     for (const link of document.querySelectorAll("[data-about-link]")) {
       link.addEventListener("click", (event) => {
@@ -447,6 +451,7 @@
       ui.linkClickPrompt.checked = settings.linkClickPrompt;
       ui.highlightKnowledge.checked = settings.highlightKnowledge;
       ui.minTibetanFontSize.value = settings.minTibetanFontSize;
+      ui.tooltipFontSize.value = settings.tooltipFontSize;
       renderDictionaryList(settings);
       renderPausedSites(settings);
       ui.definitionLanguage.value = settings.definitionLanguage;

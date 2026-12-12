@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "詞典",
+    "message": "查詞",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "以藏文、威利轉寫或英文查詞。",
+    "message": "用藏文、威利轉寫或英文輸入單字即可查看釋義。點星號可將其加入「收藏的詞」。",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "儲存到我的生詞",
+    "message": "加入「收藏的詞」",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "已儲存到我的生詞——點擊移除",
+    "message": "已在「收藏的詞」中——點擊移除",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "我的生詞",
+    "message": "收藏的詞",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "我的生詞 — Teahouse Languages",
+    "message": "收藏的詞 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "我的生詞",
+    "message": "收藏的詞",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "你在閱讀或詞典中加星號的詞語。",
+    "message": "你在閱讀時或字典裡加星號的詞。在這裡用字卡複習，每個詞會在你快要忘記時再次出現。",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "篩選我的生詞",
+    "message": "篩選收藏的詞",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "返回我的生詞",
+    "message": "返回收藏的詞",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "閱讀器",
+    "message": "貼上文字來翻譯",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "閱讀器",
+    "message": "貼上文字來翻譯",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "貼上藏文文字或開啟文字檔，即可附釋義閱讀。",
+    "message": "貼上藏文、中文或日文文字，或開啟文字檔，然後點擊任何詞查看意思。",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "這些設定僅適用於藏語。"
+  },
+  "speakWord": {
+    "message": "朗讀"
+  },
+  "featuresHeading": {
+    "message": "各頁面的用途"
+  },
+  "featureDictionary": {
+    "message": "查詞：用藏文、威利轉寫或英文搜尋字典。"
+  },
+  "featureReader": {
+    "message": "貼上文字來翻譯：貼上文字或開啟文字檔，點擊詞即可查看意思。"
+  },
+  "featureWords": {
+    "message": "收藏的詞：加星號的詞，用按天和週間隔安排的字卡複習。"
+  },
+  "navAbout": {
+    "message": "關於"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages 頁面"
+  },
+  "tooltipFontSize": {
+    "message": "單字彈出視窗的文字大小",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

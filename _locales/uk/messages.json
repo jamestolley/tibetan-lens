@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Словник",
+    "message": "Знайти слово",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Знайдіть слово тибетським письмом, у транслітерації Wylie або англійською.",
+    "message": "Введіть слово тибетським письмом, транслітерацією Вайлі або англійською, щоб побачити його значення. Позначте зірочкою, щоб зберегти в «Збережені слова».",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Зберегти до моїх слів",
+    "message": "Зберегти в «Збережені слова»",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Збережено в моїх словах — натисніть, щоб видалити",
+    "message": "У «Збережених словах» — натисніть, щоб прибрати",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Мої слова",
+    "message": "Збережені слова",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Мої слова — Teahouse Languages",
+    "message": "Збережені слова — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Мої слова",
+    "message": "Збережені слова",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Слова, позначені зірочкою під час читання або в словнику.",
+    "message": "Слова, позначені зірочкою під час читання або в словнику. Повторюйте їх тут із картками, що повертаються незадовго до того, як слово може забутися.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Фільтр моїх слів",
+    "message": "Фільтр збережених слів",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Назад до моїх слів",
+    "message": "Назад до збережених слів",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Читанка",
+    "message": "Вставити текст для перекладу",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Читанка",
+    "message": "Вставити текст для перекладу",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Вставте тибетський текст або відкрийте текстовий файл, щоб читати його з визначеннями.",
+    "message": "Вставте текст тибетською, китайською чи японською або відкрийте текстовий файл і натисніть на слово, щоб побачити його значення.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "Ці налаштування стосуються лише тибетської."
+  },
+  "speakWord": {
+    "message": "Прослухати"
+  },
+  "featuresHeading": {
+    "message": "Для чого кожна сторінка"
+  },
+  "featureDictionary": {
+    "message": "Знайти слово: пошук у словниках тибетським письмом, Вайлі або англійською."
+  },
+  "featureReader": {
+    "message": "Вставити текст для перекладу: вставте текст або відкрийте файл і натисніть на слово, щоб побачити значення."
+  },
+  "featureWords": {
+    "message": "Збережені слова: позначені слова й повторення за картками, розподілене на дні й тижні."
+  },
+  "navAbout": {
+    "message": "Про розширення"
+  },
+  "navMenuLabel": {
+    "message": "Сторінки Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Розмір тексту у спливних вікнах слів",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

@@ -10,6 +10,8 @@
     nativeName: "日本語",
     htmlLang: "ja",
     translateCode: "ja",
+    // Chrome's built-in voice reads words aloud (src/shared/speech.js).
+    speechLang: "ja-JP",
 
     containsText: cjk.containsJapanese,
     splitRuns: cjk.splitJapaneseRuns,

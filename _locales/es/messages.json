@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Diccionario",
+    "message": "Buscar una palabra",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Busca una palabra en escritura tibetana, en Wylie o en inglés.",
+    "message": "Escribe una palabra en escritura tibetana, Wylie o inglés para ver sus definiciones. Márcala con una estrella para guardarla en Palabras guardadas.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Guardar en mis palabras",
+    "message": "Guardar en Palabras guardadas",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Guardada en mis palabras: haz clic para quitarla",
+    "message": "En Palabras guardadas — haz clic para quitar",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Mis palabras",
+    "message": "Palabras guardadas",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Mis palabras — Teahouse Languages",
+    "message": "Palabras guardadas — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Mis palabras",
+    "message": "Palabras guardadas",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Palabras que marcaste con una estrella al leer o en el diccionario.",
+    "message": "Palabras que marcaste con una estrella al leer o en el diccionario. Repásalas aquí con tarjetas que vuelven justo antes de que puedas olvidarlas.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Filtrar mis palabras",
+    "message": "Filtrar palabras guardadas",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Volver a mis palabras",
+    "message": "Volver a palabras guardadas",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Lector",
+    "message": "Pegar texto para traducir",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Lector",
+    "message": "Pegar texto para traducir",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Pega texto tibetano o abre un archivo de texto para leerlo con definiciones.",
+    "message": "Pega texto en tibetano, chino o japonés, o abre un archivo de texto, y haz clic en cualquier palabra para ver qué significa.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "Estos ajustes solo se aplican al tibetano."
+  },
+  "speakWord": {
+    "message": "Escuchar"
+  },
+  "featuresHeading": {
+    "message": "Para qué sirve cada página"
+  },
+  "featureDictionary": {
+    "message": "Buscar una palabra: busca en los diccionarios en escritura tibetana, Wylie o inglés."
+  },
+  "featureReader": {
+    "message": "Pegar texto para traducir: pega un texto o abre un archivo de texto y haz clic en una palabra para ver qué significa."
+  },
+  "featureWords": {
+    "message": "Palabras guardadas: las palabras que marcaste, con repaso en tarjetas espaciado a lo largo de días y semanas."
+  },
+  "navAbout": {
+    "message": "Acerca de"
+  },
+  "navMenuLabel": {
+    "message": "Páginas de Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Tamaño del texto en las ventanas de palabras",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

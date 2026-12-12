@@ -220,6 +220,8 @@ async function main() {
     await options.waitForTimeout(1000);
     const languageRows = await options.locator("#languageList .language-item").count();
     check("Options lists Tibetan, Chinese and Japanese", languageRows === 3, `${languageRows} rows`);
+    const navLinks = await options.locator(".teahouse-page-nav a").count();
+    check("Options has the page menu", navLinks === 5, `${navLinks} links`);
 
     // The color example follows the theme and the underline switch.
     const firstWord = options.locator("#colorPreviewText .tibetan-extension-word").first();

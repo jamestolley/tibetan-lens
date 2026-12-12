@@ -17,6 +17,8 @@
       showWylie: true,
       showPhonetic: false,
       minTibetanFontSize: 16,
+      // Text size in the word pop-ups, in pixels.
+      tooltipFontSize: 16,
       enabledDictionaries: ["botok-core", "curated", "84000", "hopkins"],
       tokenizerMode: "botok-general",
       colorByPos: false,

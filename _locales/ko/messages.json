@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "사전",
+    "message": "단어 찾기",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "티베트 문자, 와일리 표기 또는 영어로 단어를 찾아보세요.",
+    "message": "티베트 문자, 와일리 표기 또는 영어로 단어를 입력하면 뜻이 나옵니다. 별표를 누르면 '저장한 단어'에 보관됩니다.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "내 단어에 저장",
+    "message": "'저장한 단어'에 저장",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "내 단어에 저장됨 — 클릭하여 삭제",
+    "message": "'저장한 단어'에 있음 — 클릭하여 삭제",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "내 단어",
+    "message": "저장한 단어",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "내 단어 — Teahouse Languages",
+    "message": "저장한 단어 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "내 단어",
+    "message": "저장한 단어",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "읽는 중이나 사전에서 별표한 단어입니다.",
+    "message": "읽는 중이나 사전에서 별표한 단어입니다. 잊어버리기 직전에 다시 나오는 낱말 카드로 여기서 복습하세요.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "내 단어 필터",
+    "message": "저장한 단어 필터",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "내 단어로 돌아가기",
+    "message": "저장한 단어로 돌아가기",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "리더",
+    "message": "텍스트 붙여 넣고 번역",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "리더",
+    "message": "텍스트 붙여 넣고 번역",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "티베트어 텍스트를 붙여 넣거나 텍스트 파일을 열어 정의와 함께 읽으세요.",
+    "message": "티베트어, 중국어 또는 일본어 텍스트를 붙여 넣거나 텍스트 파일을 연 다음 단어를 클릭하면 뜻이 나옵니다.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "이 설정은 티베트어에만 적용됩니다."
+  },
+  "speakWord": {
+    "message": "듣기"
+  },
+  "featuresHeading": {
+    "message": "각 페이지의 용도"
+  },
+  "featureDictionary": {
+    "message": "단어 찾기: 티베트 문자, 와일리 표기 또는 영어로 사전을 검색합니다."
+  },
+  "featureReader": {
+    "message": "텍스트 붙여 넣고 번역: 텍스트를 붙여 넣거나 파일을 열고 단어를 클릭하면 뜻이 나옵니다."
+  },
+  "featureWords": {
+    "message": "저장한 단어: 별표한 단어를 며칠, 몇 주 간격의 낱말 카드로 복습합니다."
+  },
+  "navAbout": {
+    "message": "정보"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages 페이지"
+  },
+  "tooltipFontSize": {
+    "message": "단어 팝업 글자 크기",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

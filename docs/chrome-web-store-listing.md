@@ -30,7 +30,8 @@ READ
 • Translate a sentence: click the shad (།) at the end of any sentence to open it in Google Translate.
 • Copy and paste as usual: annotated text keeps the page's exact characters.
 • Pause any site from the toolbar button, or with the shortcut Alt+Shift+T.
-• Reader: paste Tibetan from a PDF or anywhere else, or open a text file, and read it with definitions.
+• Paste text to translate: paste Tibetan, Chinese or Japanese from a PDF or anywhere else, or open a text file, and read it with definitions.
+• Hear Chinese and Japanese words with the speaker button in the pop-up.
 
 LOOK UP
 • A full dictionary page: search by Tibetan script, Wylie or English.
@@ -66,7 +67,7 @@ More at https://teahouselanguages.com.
 | Store icon | 128×128 | `public/icons/icon128.png` (already in the package) |
 | Screenshot 1 | 1280×800 | A Tibetan news or dharma page with spaced words and an open definition pop-up |
 | Screenshot 2 | 1280×800 | The Dictionary page with a search (e.g. "compassion") |
-| Screenshot 3 | 1280×800 | My words: stage tabs and the list |
+| Screenshot 3 | 1280×800 | Saved words: stage tabs and the list |
 | Screenshot 4 | 1280×800 | A flashcard review with the four grade buttons |
 | Screenshot 5 | 1280×800 | "Translate this sentence" pop-up on a shad |
 | Small promo tile | 440×280 | Icon, "Teahouse Languages", "Read Tibetan anywhere on the web" |

@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Slovník",
+    "message": "Vyhledat slovo",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Vyhledejte slovo v tibetském písmu, ve Wylieho přepisu nebo anglicky.",
+    "message": "Napište slovo tibetským písmem, ve Wylie nebo anglicky a uvidíte jeho významy. Hvězdičkou si slovo uložíte do Uložených slov.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Uložit do mých slov",
+    "message": "Uložit do Uložených slov",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Uloženo v mých slovech – kliknutím odeberete",
+    "message": "V Uložených slovech — klikněte pro odebrání",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Moje slova",
+    "message": "Uložená slova",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Moje slova — Teahouse Languages",
+    "message": "Uložená slova — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Moje slova",
+    "message": "Uložená slova",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Slova, která jste označili hvězdičkou při čtení nebo ve slovníku.",
+    "message": "Slova, která jste označili hvězdičkou při čtení nebo ve slovníku. Opakujte si je tu s kartičkami, které se vracejí těsně předtím, než byste je zapomněli.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Filtrovat moje slova",
+    "message": "Filtrovat uložená slova",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Zpět na moje slova",
+    "message": "Zpět na uložená slova",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Čtečka",
+    "message": "Vložit text k přeložení",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Čtečka",
+    "message": "Vložit text k přeložení",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Vložte tibetský text nebo otevřete textový soubor a čtěte ho s definicemi.",
+    "message": "Vložte tibetský, čínský nebo japonský text nebo otevřete textový soubor a klikněte na slovo, abyste viděli, co znamená.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "Tato nastavení platí jen pro tibetštinu."
+  },
+  "speakWord": {
+    "message": "Poslechnout"
+  },
+  "featuresHeading": {
+    "message": "K čemu je která stránka"
+  },
+  "featureDictionary": {
+    "message": "Vyhledat slovo: hledejte ve slovnících tibetským písmem, ve Wylie nebo anglicky."
+  },
+  "featureReader": {
+    "message": "Vložit text k přeložení: vložte text nebo otevřete textový soubor a klikněte na slovo pro jeho význam."
+  },
+  "featureWords": {
+    "message": "Uložená slova: slova s hvězdičkou, s opakováním na kartičkách rozloženým do dní a týdnů."
+  },
+  "navAbout": {
+    "message": "O aplikaci"
+  },
+  "navMenuLabel": {
+    "message": "Stránky Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Velikost textu v bublinách slov",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

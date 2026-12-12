@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "शब्दकोश",
+    "message": "शब्द खोजें",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "तिब्बती लिपि, वायली या अंग्रेज़ी में कोई शब्द खोजें।",
+    "message": "परिभाषाएँ देखने के लिए तिब्बती लिपि, वायली या अंग्रेज़ी में शब्द लिखें। शब्द को सहेजे गए शब्दों में रखने के लिए उस पर तारा लगाएँ।",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "मेरे शब्दों में सहेजें",
+    "message": "सहेजे गए शब्दों में रखें",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "मेरे शब्दों में सहेजा गया — हटाने के लिए क्लिक करें",
+    "message": "सहेजे गए शब्दों में — हटाने के लिए क्लिक करें",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "मेरे शब्द",
+    "message": "सहेजे गए शब्द",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "मेरे शब्द — Teahouse Languages",
+    "message": "सहेजे गए शब्द — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "मेरे शब्द",
+    "message": "सहेजे गए शब्द",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "पढ़ते समय या शब्दकोश में आपने जिन शब्दों पर तारा लगाया।",
+    "message": "पढ़ते समय या शब्दकोश में तारा लगाए गए शब्द। यहाँ फ़्लैशकार्ड से दोहराएँ, जो हर शब्द को भूलने से ठीक पहले वापस लाते हैं।",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "मेरे शब्द छाँटें",
+    "message": "सहेजे गए शब्द छाँटें",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "मेरे शब्दों पर लौटें",
+    "message": "सहेजे गए शब्दों पर वापस",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "रीडर",
+    "message": "अनुवाद के लिए टेक्स्ट चिपकाएँ",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "रीडर",
+    "message": "अनुवाद के लिए टेक्स्ट चिपकाएँ",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "तिब्बती पाठ चिपकाएँ, या कोई टेक्स्ट फ़ाइल खोलें, और उसे परिभाषाओं के साथ पढ़ें।",
+    "message": "तिब्बती, चीनी या जापानी टेक्स्ट चिपकाएँ या टेक्स्ट फ़ाइल खोलें, फिर किसी शब्द पर क्लिक करके उसका अर्थ देखें।",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "ये सेटिंग्स केवल तिब्बती पर लागू होती हैं।"
+  },
+  "speakWord": {
+    "message": "सुनें"
+  },
+  "featuresHeading": {
+    "message": "हर पेज किसलिए है"
+  },
+  "featureDictionary": {
+    "message": "शब्द खोजें: तिब्बती लिपि, वायली या अंग्रेज़ी में शब्दकोशों में खोजें।"
+  },
+  "featureReader": {
+    "message": "अनुवाद के लिए टेक्स्ट चिपकाएँ: टेक्स्ट चिपकाएँ या टेक्स्ट फ़ाइल खोलें, फिर अर्थ देखने के लिए शब्द पर क्लिक करें।"
+  },
+  "featureWords": {
+    "message": "सहेजे गए शब्द: तारा लगाए शब्द, दिनों और हफ़्तों में फैले फ़्लैशकार्ड अभ्यास के साथ।"
+  },
+  "navAbout": {
+    "message": "परिचय"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages के पेज"
+  },
+  "tooltipFontSize": {
+    "message": "शब्द पॉप-अप में टेक्स्ट का आकार",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

@@ -6,6 +6,7 @@
     <title data-i18n="settingsTitle">Teahouse Languages</title>
     <link rel="stylesheet" href="../content/content.css" />
     <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="../shared/page-nav.css" />
   </head>
   <body>
     <main class="options-shell">
@@ -62,6 +63,11 @@
               <option value="hover" data-i18n="tooltipModeHover">Hover</option>
               <option value="click" data-i18n="tooltipModeClick">Click</option>
             </select>
+          </label>
+
+          <label class="field" for="tooltipFontSize">
+            <span data-i18n="tooltipFontSize">Text size in word pop-ups</span>
+            <input id="tooltipFontSize" type="number" min="12" max="28" value="16" />
           </label>
 
           <label class="toggle-row" for="linkClickPrompt">
@@ -156,6 +162,17 @@
         <ul id="pausedSitesList" class="paused-sites"></ul>
       </section>
 
+      <section class="panel" id="featuresPanel">
+        <div class="panel-head">
+          <h2 data-i18n="featuresHeading">What each page is for</h2>
+        </div>
+        <ul class="feature-list">
+          <li data-i18n="featureDictionary">Look up a word: search the dictionaries in Tibetan script, Wylie or English.</li>
+          <li data-i18n="featureReader">Paste text to translate: paste text or open a text file, then click a word to see what it means.</li>
+          <li data-i18n="featureWords">Saved words: the words you starred, with flashcard review spaced over days and weeks.</li>
+        </ul>
+      </section>
+
       <section class="panel panel-note">
         <div class="panel-head">
           <h2 data-i18n="helpHeading">Help &amp; feedback</h2>
@@ -179,6 +196,7 @@
     <script src="../shared/pack-catalog.js"></script>
     <script src="../shared/storage.js"></script>
     <script src="../core/botokPackManifest.js"></script>
+    <script src="../shared/page-nav.js"></script>
     <script src="./index.js"></script>
   </body>
 </html>

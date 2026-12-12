@@ -10,6 +10,8 @@
     nativeName: "中文",
     htmlLang: "zh",
     translateCode: "zh-CN",
+    // Chrome's built-in voice reads words aloud (src/shared/speech.js).
+    speechLang: "zh-CN",
 
     containsText: cjk.containsChinese,
     splitRuns: cjk.splitChineseRuns,

@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "辞書",
+    "message": "単語を調べる",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "チベット文字、ワイリー方式、または英語で単語を調べます。",
+    "message": "チベット文字、ワイリー方式、または英語で単語を入力すると意味が表示されます。星を付けると「保存した単語」に入ります。",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "単語帳に保存",
+    "message": "「保存した単語」に保存",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "単語帳に保存済み — クリックで削除",
+    "message": "「保存した単語」に保存済み — クリックで削除",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "単語帳",
+    "message": "保存した単語",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "単語帳 — Teahouse Languages",
+    "message": "保存した単語 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "単語帳",
+    "message": "保存した単語",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "読書中や辞書で星を付けた単語です。",
+    "message": "読んでいるときや辞書で星を付けた単語です。忘れかけたころに出てくる単語カードで復習できます。",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "単語帳を絞り込む",
+    "message": "保存した単語を絞り込む",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "単語帳に戻る",
+    "message": "保存した単語に戻る",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "リーダー",
+    "message": "テキストを貼り付けて訳す",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "リーダー",
+    "message": "テキストを貼り付けて訳す",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "チベット語のテキストを貼り付けるか、テキストファイルを開くと、定義付きで読めます。",
+    "message": "チベット語、中国語、日本語のテキストを貼り付けるか、テキストファイルを開いて、単語をクリックすると意味が表示されます。",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -864,5 +864,30 @@
   },
   "tibetanSettingsHint": {
     "message": "これらの設定はチベット語にのみ適用されます。"
+  },
+  "speakWord": {
+    "message": "聞く"
+  },
+  "featuresHeading": {
+    "message": "各ページの使い方"
+  },
+  "featureDictionary": {
+    "message": "単語を調べる：チベット文字、ワイリー方式、英語で辞書を検索します。"
+  },
+  "featureReader": {
+    "message": "テキストを貼り付けて訳す：テキストを貼り付けるかファイルを開き、単語をクリックすると意味が表示されます。"
+  },
+  "featureWords": {
+    "message": "保存した単語：星を付けた単語を、日や週の間隔をあけた単語カードで復習します。"
+  },
+  "navAbout": {
+    "message": "情報"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages のページ"
+  },
+  "tooltipFontSize": {
+    "message": "単語ポップアップの文字サイズ",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
   }
 }

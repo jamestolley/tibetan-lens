@@ -43,6 +43,7 @@
         "src/languages/bo.js",
         "src/languages/zh.js",
         "src/languages/ja.js",
+        "src/shared/speech.js",
         "src/shared/wordList.js",
         "src/shared/jsewts.js",
         "src/shared/ewts-converter.js",
