@@ -10,6 +10,9 @@
     // For lang= attributes and Google Translate's source language.
     htmlLang: "bo",
     translateCode: "bo",
+    // The voice the reader can download in Options reads words aloud
+    // (src/shared/speech.js); without it there is no speaker button.
+    speechLang: "bo",
 
     // Finding and splitting text. splitRuns returns {type, text} segments
     // where type is "text" for anything that isn't this language.

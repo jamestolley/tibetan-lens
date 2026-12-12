@@ -74,12 +74,17 @@
   },
   "optional_host_permissions": [
     "https://www.mdbg.net/*",
-    "*://ftp.edrdg.org/*"
+    "*://ftp.edrdg.org/*",
+    "https://huggingface.co/*",
+    "https://*.hf.co/*"
   ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
   "firefox:browser_specific_settings": {
     "gecko": {
       "id": "teahouse-languages@teahouselanguages.com",
-      "strict_min_version": "140.0",
+      "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": [
           "none"

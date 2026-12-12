@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "单词弹窗的文字大小",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "藏语语音"
+  },
+  "voiceHint": {
+    "message": "通过释义框中的扬声器按钮朗读藏语单词。这是约 {size} MB 的免费下载，在您的电脑上运行，因此您阅读的内容不会发送到任何地方。"
+  },
+  "voiceSaving": {
+    "message": "正在保存语音…"
+  },
+  "voiceReady": {
+    "message": "已就绪，可离线使用"
+  },
+  "voicePermission": {
+    "message": "请允许访问 {site} 以下载语音。"
+  },
+  "aboutVoice": {
+    "message": "藏语语音，仅在您于选项中开启时下载："
   }
 }

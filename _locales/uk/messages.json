@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "Розмір тексту у спливних вікнах слів",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Тибетський голос"
+  },
+  "voiceHint": {
+    "message": "Читає тибетські слова вголос за кнопкою динаміка у вікні визначення. Це безкоштовне завантаження приблизно {size} МБ, і голос працює на вашому комп'ютері, тож те, що ви читаєте, нікуди не надсилається."
+  },
+  "voiceSaving": {
+    "message": "Збереження голосу…"
+  },
+  "voiceReady": {
+    "message": "Готово, працює без інтернету"
+  },
+  "voicePermission": {
+    "message": "Дозвольте доступ до {site}, щоб завантажити голос."
+  },
+  "aboutVoice": {
+    "message": "Тибетський голос, завантажується лише якщо ввімкнути його в налаштуваннях:"
   }
 }

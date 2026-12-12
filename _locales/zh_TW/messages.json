@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "單字彈出視窗的文字大小",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "藏語語音"
+  },
+  "voiceHint": {
+    "message": "透過釋義框中的喇叭按鈕朗讀藏語單字。這是約 {size} MB 的免費下載，在您的電腦上執行，因此您閱讀的內容不會傳送到任何地方。"
+  },
+  "voiceSaving": {
+    "message": "正在儲存語音…"
+  },
+  "voiceReady": {
+    "message": "已就緒，可離線使用"
+  },
+  "voicePermission": {
+    "message": "請允許存取 {site} 以下載語音。"
+  },
+  "aboutVoice": {
+    "message": "藏語語音，僅在您於選項中開啟時下載："
   }
 }

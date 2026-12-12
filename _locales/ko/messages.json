@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "단어 팝업 글자 크기",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "티베트어 음성"
+  },
+  "voiceHint": {
+    "message": "정의 상자의 스피커 버튼으로 티베트어 단어를 소리 내어 읽어 줍니다. 약 {size}MB의 무료 다운로드이며 컴퓨터에서 실행되므로 읽는 내용이 어디에도 전송되지 않습니다."
+  },
+  "voiceSaving": {
+    "message": "음성을 저장하는 중…"
+  },
+  "voiceReady": {
+    "message": "준비됨, 오프라인으로 작동"
+  },
+  "voicePermission": {
+    "message": "음성을 다운로드하려면 {site}에 대한 액세스를 허용하세요."
+  },
+  "aboutVoice": {
+    "message": "티베트어 음성, 옵션에서 켤 때만 다운로드됨:"
   }
 }

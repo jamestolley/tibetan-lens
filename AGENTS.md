@@ -26,10 +26,18 @@
 ## Firefox
 
 - One `manifest.json` serves Chrome, Edge and Firefox. A key that starts with `chromium:` or `firefox:` is kept, without the prefix, only for that browser; the bundler and `tools/stage-unpacked.js` both apply this, and `npm test` checks the result for each browser.
-- Chrome gets `background.service_worker` and `options_page`; Firefox gets `background.scripts` (an event page), `options_ui` and `browser_specific_settings.gecko` (add-on id, Firefox 140 or later, no data collection).
+- Chrome gets `background.service_worker` and `options_page`; Firefox gets `background.scripts` (an event page), `options_ui` and `browser_specific_settings.gecko` (add-on id, Firefox 142 or later, no data collection).
 - `npx extension build --browser=firefox --no-telemetry` builds `dist/firefox/`. To try it, open `about:debugging#/runtime/this-firefox`, choose "Load Temporary Add-on" and pick `dist/firefox/manifest.json`.
 - Keep user-facing text browser-neutral ("your browser", not "Chrome").
 - addons.mozilla.org asks for the source code and build steps with every upload, because the built scripts are bundled and minified. See `docs/firefox-add-ons-listing.md`.
+
+## Tibetan voice
+
+- The speaker button reads Tibetan with Meta's MMS Tibetan voice (`facebook/mms-tts-bod`, CC BY-NC 4.0), which the reader downloads in Options (about 114 MB). Its licence allows no commercial use, so it stays free and out of any paid plan.
+- `src/background/voice-store.js` (an ES module, imported by the service worker) downloads the files listed under `voice` in `src/shared/pack-catalog.js`, keeps them in IndexedDB (`teahouse-voices`) and answers `voice-install`, `voice-remove` and `voice-speak`. It runs the model with `onnxruntime-web/wasm` on one thread; the bundler packages the WebAssembly file, so no code is downloaded.
+- `src/core/vits-tokenizer.js` turns text into the model's token ids (tested in `tools/test.js`). `src/shared/speech.js` plays the returned 16-bit PCM with an AudioContext started from the click.
+- The manifest's `content_security_policy` allows `'wasm-unsafe-eval'` for the packaged WebAssembly.
+- Where the files are hosted and how they are made: `docs/tibetan-voice.md`.
 
 ## Language packs
 

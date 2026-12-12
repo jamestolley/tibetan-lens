@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "Textgröße in Wort-Pop-ups",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Tibetische Stimme"
+  },
+  "voiceHint": {
+    "message": "Liest tibetische Wörter über die Lautsprecher-Schaltfläche im Definitionsfenster vor. Der kostenlose Download ist etwa {size} MB groß und läuft auf Ihrem Computer, sodass nichts, was Sie lesen, irgendwohin gesendet wird."
+  },
+  "voiceSaving": {
+    "message": "Stimme wird gespeichert…"
+  },
+  "voiceReady": {
+    "message": "Bereit, funktioniert offline"
+  },
+  "voicePermission": {
+    "message": "Erlauben Sie den Zugriff auf {site}, um die Stimme herunterzuladen."
+  },
+  "aboutVoice": {
+    "message": "Tibetische Stimme, nur heruntergeladen, wenn Sie sie in den Optionen einschalten:"
   }
 }

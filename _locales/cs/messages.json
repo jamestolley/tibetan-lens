@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "Velikost textu v bublinách slov",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Tibetský hlas"
+  },
+  "voiceHint": {
+    "message": "Čte tibetská slova nahlas tlačítkem reproduktoru v okně s definicí. Je to bezplatné stažení o velikosti asi {size} MB a běží ve vašem počítači, takže nic z toho, co čtete, se nikam neodesílá."
+  },
+  "voiceSaving": {
+    "message": "Ukládání hlasu…"
+  },
+  "voiceReady": {
+    "message": "Připraveno, funguje offline"
+  },
+  "voicePermission": {
+    "message": "Pro stažení hlasu povolte přístup k {site}."
+  },
+  "aboutVoice": {
+    "message": "Tibetský hlas, stažený jen pokud ho zapnete v Možnostech:"
   }
 }

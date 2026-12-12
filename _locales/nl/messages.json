@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "Tekstgrootte in woordpop-ups",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Tibetaanse stem"
+  },
+  "voiceHint": {
+    "message": "Leest Tibetaanse woorden voor met de luidsprekerknop in het definitievenster. Het is een gratis download van ongeveer {size} MB en draait op je computer, dus niets van wat je leest wordt ergens naartoe gestuurd."
+  },
+  "voiceSaving": {
+    "message": "Stem opslaan…"
+  },
+  "voiceReady": {
+    "message": "Klaar, werkt offline"
+  },
+  "voicePermission": {
+    "message": "Sta toegang tot {site} toe om de stem te downloaden."
+  },
+  "aboutVoice": {
+    "message": "Tibetaanse stem, alleen gedownload als je hem in Opties aanzet:"
   }
 }

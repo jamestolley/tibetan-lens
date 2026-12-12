@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "Размер текста во всплывающих окнах слов",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Тибетский голос"
+  },
+  "voiceHint": {
+    "message": "Читает тибетские слова вслух по кнопке динамика в окне определения. Это бесплатная загрузка размером около {size} МБ, и голос работает на вашем компьютере, поэтому то, что вы читаете, никуда не отправляется."
+  },
+  "voiceSaving": {
+    "message": "Сохранение голоса…"
+  },
+  "voiceReady": {
+    "message": "Готово, работает без интернета"
+  },
+  "voicePermission": {
+    "message": "Разрешите доступ к {site}, чтобы загрузить голос."
+  },
+  "aboutVoice": {
+    "message": "Тибетский голос, загружается только если включить его в настройках:"
   }
 }

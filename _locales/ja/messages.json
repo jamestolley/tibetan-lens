@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "単語ポップアップの文字サイズ",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "チベット語の音声"
+  },
+  "voiceHint": {
+    "message": "定義ボックスのスピーカーボタンでチベット語の単語を読み上げます。約 {size} MB の無料ダウンロードで、お使いのコンピューター上で動作するため、読んでいる内容がどこかに送信されることはありません。"
+  },
+  "voiceSaving": {
+    "message": "音声を保存しています…"
+  },
+  "voiceReady": {
+    "message": "準備完了、オフラインで動作します"
+  },
+  "voicePermission": {
+    "message": "音声をダウンロードするには {site} へのアクセスを許可してください。"
+  },
+  "aboutVoice": {
+    "message": "チベット語の音声（オプションでオンにした場合のみダウンロード）："
   }
 }

@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "Rozmiar tekstu w okienkach słów",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Głos tybetański"
+  },
+  "voiceHint": {
+    "message": "Czyta na głos tybetańskie słowa przyciskiem głośnika w oknie definicji. To bezpłatne pobranie o rozmiarze około {size} MB, które działa na Twoim komputerze, więc nic z tego, co czytasz, nie jest nigdzie wysyłane."
+  },
+  "voiceSaving": {
+    "message": "Zapisywanie głosu…"
+  },
+  "voiceReady": {
+    "message": "Gotowe, działa offline"
+  },
+  "voicePermission": {
+    "message": "Zezwól na dostęp do {site}, aby pobrać głos."
+  },
+  "aboutVoice": {
+    "message": "Głos tybetański, pobierany tylko po włączeniu go w Opcjach:"
   }
 }

@@ -31,7 +31,7 @@ READ
 • Copy and paste as usual: annotated text keeps the page's exact characters.
 • Pause any site from the toolbar button, or with the shortcut Alt+Shift+T.
 • Paste text to translate: paste Tibetan, Chinese or Japanese from a PDF or anywhere else, or open a text file, and read it with definitions.
-• Hear Chinese and Japanese words with the speaker button in the pop-up.
+• Hear words read aloud with the speaker button in the pop-up: Chinese and Japanese with your browser's voices, Tibetan with a free voice you can download in Options that runs on your computer.
 
 LOOK UP
 • A full dictionary page: search by Tibetan script, Wylie or English.
@@ -92,9 +92,10 @@ Help people read and learn Tibetan on web pages: it splits Tibetan text into wor
 | `activeTab` | Lets the popup refresh the annotations on, or insert sample text into, the page the user is viewing, and read that page's hostname for "Pause on this site". |
 | `alarms` | Checks twice a day whether a downloaded Chinese or Japanese dictionary is more than 30 days old, and if so downloads the current file from its publisher. JMdict's licence asks apps to keep its data up to date. Nothing is checked or downloaded for languages the user hasn't turned on. |
 | Optional host permissions (`https://www.mdbg.net/*`, `*://ftp.edrdg.org/*`) | Requested only when the user turns on Chinese or Japanese in Options. They let the extension download the open dictionary for that language (CC-CEDICT from MDBG, JMdict from the EDRDG) straight from its publisher. The download is a plain file request with no cookies and nothing about the user or their pages. |
+| Optional host permissions (`https://huggingface.co/*`, `https://*.hf.co/*`) | Requested only when the user downloads the Tibetan voice in Options. They let the extension download the voice's model files (Meta's MMS Tibetan voice, about 114 MB) from Hugging Face, where they are hosted. The download is a plain file request with no cookies and nothing about the user or their pages. |
 | Host permission (content script on all URLs) | Tibetan text can appear on any website. The content script checks each page for Tibetan characters and, only if it finds some, sends that text to the extension's own background service worker, which splits it into words using the packaged dictionaries (kept in the browser's IndexedDB) and returns definitions to show on the page. Page content is processed locally and never stored or transmitted. |
 
-**Remote code:** No, I am not using remote code. All JavaScript is packaged in the extension. The Chinese and Japanese dictionaries are downloaded as data files (text and XML) when the user turns those languages on; they are parsed, never run.
+**Remote code:** No, I am not using remote code. All JavaScript is packaged in the extension. The Chinese and Japanese dictionaries are downloaded as data files (text and XML) when the user turns those languages on; they are parsed, never run. The optional Tibetan voice is a model file (ONNX) downloaded the same way and run by ONNX Runtime, whose JavaScript and WebAssembly are packaged in the extension; the model holds numbers, not code. The `wasm-unsafe-eval` content security policy lets the packaged WebAssembly run.
 
 **Data usage:** tick none of the data categories. The extension does not collect or transmit:
 personally identifiable information, health, financial, authentication, personal communications,

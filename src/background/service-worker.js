@@ -1,7 +1,8 @@
 // Background service worker (an ES module, so the bundler follows imports).
 // It owns the dictionaries: pages send it text and get words back, so no tab
 // has to load a dictionary itself. Tibetan comes from the packaged lexicon
-// (lexicon-store.js); downloaded languages from pack-store.js.
+// (lexicon-store.js); downloaded languages from pack-store.js. Downloaded
+// voices read words aloud (voice-store.js).
 import "../shared/constants.js";
 import "../shared/defaults.js";
 import "../shared/pack-catalog.js";
@@ -15,6 +16,8 @@ import "../core/deinflect.js";
 import "../core/cjk-segment.js";
 import "./lexicon-store.js";
 import "./pack-store.js";
+import "../core/vits-tokenizer.js";
+import "./voice-store.js";
 
 const extension = globalThis.TibetanExtension;
 const { messages } = extension.constants;
@@ -79,6 +82,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     work = Promise.resolve({ started: true });
   } else if (message?.type === messages.packRemove && isDownloaded(message.language)) {
     work = extension.packStore.remove(message.language).then(() => ({ removed: true }));
+  } else if (message?.type === messages.voiceInstall && extension.packCatalog.voice(message.language)) {
+    // Answers at once; Options follows progress in chrome.storage.local.
+    extension.voiceStore.install(message.language).catch(() => {});
+    work = Promise.resolve({ started: true });
+  } else if (message?.type === messages.voiceRemove && extension.packCatalog.voice(message.language)) {
+    work = extension.voiceStore.remove(message.language).then(() => ({ removed: true }));
+  } else if (message?.type === messages.voiceSpeak && extension.packCatalog.voice(message.language)) {
+    work = extension.voiceStore.speak(message.language, String(message.text || ""));
   }
 
   if (!work) {

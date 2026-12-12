@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "Dimensione del testo nei riquadri delle parole",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Voce tibetana"
+  },
+  "voiceHint": {
+    "message": "Legge ad alta voce le parole tibetane con il pulsante dell'altoparlante nel riquadro della definizione. È un download gratuito di circa {size} MB e funziona sul tuo computer, quindi nulla di ciò che leggi viene inviato altrove."
+  },
+  "voiceSaving": {
+    "message": "Salvataggio della voce…"
+  },
+  "voiceReady": {
+    "message": "Pronta, funziona offline"
+  },
+  "voicePermission": {
+    "message": "Consenti l'accesso a {site} per scaricare la voce."
+  },
+  "aboutVoice": {
+    "message": "Voce tibetana, scaricata solo se la attivi nelle Opzioni:"
   }
 }

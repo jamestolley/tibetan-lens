@@ -135,7 +135,7 @@
   }
 
   // A speaker button for languages with a voice (Chinese and Japanese use
-  // Chrome's own voices).
+  // the browser's own voices; Tibetan the voice downloaded in Options).
   function createSpeakButton(text, language) {
     if (!language.speechLang || !extension.speech?.canSpeak(language.speechLang)) {
       return null;
@@ -393,7 +393,7 @@
     }
     node.style.setProperty("--teahouse-min-tibetan", `${minTibetanFontSize}px`);
     node.style.setProperty("--teahouse-tooltip-size", `${tooltipFontSize}px`);
-    node.innerHTML = "";
+    node.replaceChildren();
     markTibetan(content);
     node.appendChild(content);
     node.classList.add(tooltipVisible);

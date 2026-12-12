@@ -24,6 +24,8 @@
     ui.pausedSitesList = document.getElementById("pausedSitesList");
     ui.languageList = document.getElementById("languageList");
     ui.definitionLanguage = document.getElementById("definitionLanguage");
+    ui.voiceHint = document.getElementById("voiceHint");
+    ui.voiceList = document.getElementById("voiceList");
   }
 
   // ---- Color preview ----------------------------------------------------------
@@ -290,8 +292,98 @@
     })();
   }
 
+  // ---- Tibetan voice -----------------------------------------------------------
+  //
+  // The voice is downloaded only when the reader asks for it here. The
+  // background does the work and reports progress in chrome.storage.local.
+
+  const { voiceState: VOICE_STATE } = extension.constants.storageKeys;
+  const VOICE_LANGUAGE = "bo";
+  const VOICE_SAMPLE = "བཀྲ་ཤིས་བདེ་ལེགས།";
+
+  async function readVoiceState() {
+    return (await chrome.storage.local.get(VOICE_STATE))[VOICE_STATE] || {};
+  }
+
+  function voiceStatus(voice, item) {
+    if (item?.status === "downloading") {
+      return { text: message("languageDownloading", { percent: Math.round((item.progress || 0) * 100) }) };
+    }
+    if (item?.status === "saving") {
+      return { text: message("voiceSaving") };
+    }
+    if (item?.status === "error") {
+      if (item.error === "permission") {
+        return { text: message("voicePermission", { site: siteOf(voice) }), error: true };
+      }
+      return { text: message("languageError"), error: true };
+    }
+    if (item?.installed) {
+      return { text: message("voiceReady") };
+    }
+    return { text: message("languageNotDownloaded", { size: voice.approxDownloadMb }) };
+  }
+
+  async function setVoiceError(error) {
+    const state = await readVoiceState();
+    state[VOICE_LANGUAGE] = { ...(state[VOICE_LANGUAGE] || {}), status: "error", error };
+    await chrome.storage.local.set({ [VOICE_STATE]: state });
+  }
+
+  // The permission request has to come straight from the click.
+  function downloadVoice(voice) {
+    requestSite(voice).then(async (granted) => {
+      if (!granted) {
+        await setVoiceError("permission");
+        return;
+      }
+      await chrome.runtime.sendMessage({ type: extension.constants.messages.voiceInstall, language: VOICE_LANGUAGE });
+    });
+  }
+
+  function renderVoice(state) {
+    const voice = extension.packCatalog.voice(VOICE_LANGUAGE);
+    if (!voice) {
+      return;
+    }
+    const item = state[VOICE_LANGUAGE];
+    const busy = item?.status === "downloading" || item?.status === "saving";
+    ui.voiceHint.textContent = message("voiceHint", { size: voice.approxDownloadMb });
+
+    const row = document.createElement("div");
+    row.className = "dictionary-item language-item";
+    const copy = document.createElement("div");
+    copy.className = "dictionary-copy";
+    const name = document.createElement("strong");
+    name.textContent = voice.credit.name;
+    name.lang = "en";
+    const status = voiceStatus(voice, item);
+    const statusLine = document.createElement("span");
+    statusLine.className = `language-status${status.error ? " is-error" : ""}`;
+    statusLine.textContent = status.text;
+    copy.append(name, statusLine);
+
+    const actions = document.createElement("div");
+    actions.className = "language-actions";
+    if (item?.installed) {
+      actions.appendChild(button("speakWord", () => extension.speech?.speak(VOICE_SAMPLE, VOICE_LANGUAGE), busy));
+      actions.appendChild(
+        button("languageRemove", () => chrome.runtime.sendMessage({ type: extension.constants.messages.voiceRemove, language: VOICE_LANGUAGE }), busy)
+      );
+    } else if (!busy) {
+      actions.appendChild(button("languageDownload", () => downloadVoice(voice)));
+    }
+
+    row.append(copy, actions);
+    ui.voiceList.replaceChildren(row);
+  }
+
+  async function refreshVoice() {
+    renderVoice(await readVoiceState());
+  }
+
   function renderDictionaryList(settings) {
-    ui.dictionaryList.innerHTML = "";
+    ui.dictionaryList.replaceChildren();
 
     const catalog = Object.values(extension.botokPackManifest.dictionaryCatalog)
       .sort((left, right) => left.label.localeCompare(right.label));
@@ -409,6 +501,7 @@
     renderPausedSites(settings);
     renderDefinitionLanguages(settings);
     await refreshLanguages(settings);
+    await refreshVoice();
   }
 
   function bindEvents() {
@@ -438,6 +531,9 @@
     chrome.storage.onChanged.addListener((changes, areaName) => {
       if (areaName === "local" && changes[PACK_STATE]) {
         refreshLanguages();
+      }
+      if (areaName === "local" && changes[VOICE_STATE]) {
+        refreshVoice();
       }
     });
 

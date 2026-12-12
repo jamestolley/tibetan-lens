@@ -61,6 +61,14 @@
       const list = document.createElement("ul");
       pack.dictionaries.forEach((source) => list.appendChild(sourceItem(source)));
       section.append(heading, note, list);
+      if (pack.voice) {
+        const voiceNote = document.createElement("p");
+        voiceNote.className = "about-note";
+        voiceNote.textContent = extension.i18n.getMessage("aboutVoice");
+        const voiceList = document.createElement("ul");
+        voiceList.appendChild(sourceItem(pack.voice.credit));
+        section.append(voiceNote, voiceList);
+      }
       return section;
     });
     document.getElementById("aboutLanguages").replaceChildren(...sections);

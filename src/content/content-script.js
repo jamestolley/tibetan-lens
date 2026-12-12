@@ -479,7 +479,14 @@
     node.className = "teahouse-tibetan-loading";
     node.setAttribute("aria-live", "polite");
     node.setAttribute("aria-label", extension.i18n.getMessage("loadingAria"));
-    node.innerHTML = `<div class="teahouse-tibetan-spinner" role="status" aria-hidden="true"></div><span class="teahouse-tibetan-loading-text">${extension.i18n.getMessage("loadingDefault")}</span>`;
+    const spinner = document.createElement("div");
+    spinner.className = "teahouse-tibetan-spinner";
+    spinner.setAttribute("role", "status");
+    spinner.setAttribute("aria-hidden", "true");
+    const loadingText = document.createElement("span");
+    loadingText.className = "teahouse-tibetan-loading-text";
+    loadingText.textContent = extension.i18n.getMessage("loadingDefault");
+    node.append(spinner, loadingText);
     (document.body || document.documentElement).appendChild(node);
     state.spinner = node;
     return node;
@@ -1109,16 +1116,21 @@
       container.id = id;
       container.lang = "bo";
       container.style.cssText = "margin:1rem;padding:1rem;border-radius:12px;background:#fff7e8;color:#2c2117;font:18px/1.6 \"Noto Serif\",\"Palatino Linotype\",Palatino,\"Book Antiqua\",Cambria,\"Times New Roman\",Georgia,serif;";
-      container.innerHTML = `
-        <p class="teahouse-tibetan-test-heading" style="margin:0 0 .5rem;color:#7a2f2a;font-weight:700;"></p>
-        <p>བོད་སྐད་ཡིག་ལ་མི་མང་པོས་དགའ་པོ་བྱེད།</p>
-        <p>ཆོས་དང་ཞི་བདེ་ནི་གལ་ཆེན་པོ་རེད།</p>
-        <p>དགེ་རྒན་ཞིག་གིས་བོད་སྐད་བསླབས།</p>
-        <p>ཨོཾ་ག་ཏེ་ག་ཏེ་པཱ་ར་ག་ཏེ་པཱ་ར་སཾ་ག་ཏེ་བོ་དྷི་སྭཱ་ཧཱ།</p>
-      `;
-
-      container.querySelector(".teahouse-tibetan-test-heading").textContent =
-        extension.i18n.getMessage("testTextHeading");
+      const heading = document.createElement("p");
+      heading.className = "teahouse-tibetan-test-heading";
+      heading.style.cssText = "margin:0 0 .5rem;color:#7a2f2a;font-weight:700;";
+      heading.textContent = extension.i18n.getMessage("testTextHeading");
+      const samples = [
+        "བོད་སྐད་ཡིག་ལ་མི་མང་པོས་དགའ་པོ་བྱེད།",
+        "ཆོས་དང་ཞི་བདེ་ནི་གལ་ཆེན་པོ་རེད།",
+        "དགེ་རྒན་ཞིག་གིས་བོད་སྐད་བསླབས།",
+        "ཨོཾ་ག་ཏེ་ག་ཏེ་པཱ་ར་ག་ཏེ་པཱ་ར་སཾ་ག་ཏེ་བོ་དྷི་སྭཱ་ཧཱ།"
+      ].map((text) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        return paragraph;
+      });
+      container.append(heading, ...samples);
 
       const target = document.body || document.documentElement;
       target.insertBefore(container, target.firstChild);

@@ -889,5 +889,23 @@
   "tooltipFontSize": {
     "message": "शब्द पॉप-अप में टेक्स्ट का आकार",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "तिब्बती आवाज़"
+  },
+  "voiceHint": {
+    "message": "परिभाषा बॉक्स में स्पीकर बटन से तिब्बती शब्द ज़ोर से पढ़ती है। यह लगभग {size} MB का मुफ़्त डाउनलोड है और आपके कंप्यूटर पर चलता है, इसलिए आप जो पढ़ते हैं वह कहीं नहीं भेजा जाता।"
+  },
+  "voiceSaving": {
+    "message": "आवाज़ सहेजी जा रही है…"
+  },
+  "voiceReady": {
+    "message": "तैयार, ऑफ़लाइन काम करती है"
+  },
+  "voicePermission": {
+    "message": "आवाज़ डाउनलोड करने के लिए {site} तक पहुँच की अनुमति दें।"
+  },
+  "aboutVoice": {
+    "message": "तिब्बती आवाज़, केवल तभी डाउनलोड होती है जब आप इसे विकल्पों में चालू करते हैं:"
   }
 }

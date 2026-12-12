@@ -25,8 +25,9 @@ module.exports = [
     }
   },
   {
-    // The background service worker is an ES module (manifest "type": "module").
-    files: ["src/background/service-worker.js"],
+    // The background service worker is an ES module (manifest "type": "module"),
+    // and so is the voice code it imports.
+    files: ["src/background/service-worker.js", "src/background/voice-store.js"],
     languageOptions: { sourceType: "module" }
   },
   {

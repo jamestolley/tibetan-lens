@@ -889,5 +889,26 @@
   "tooltipFontSize": {
     "message": "Text size in word pop-ups",
     "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Tibetan voice"
+  },
+  "voiceHint": {
+    "message": "Reads Tibetan words aloud from the speaker button in the definition box. It's a free download of about {size} MB and runs on your computer, so nothing you read is sent anywhere.",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "voiceSaving": {
+    "message": "Saving the voice…"
+  },
+  "voiceReady": {
+    "message": "Ready, works offline"
+  },
+  "voicePermission": {
+    "message": "Allow access to {site} to download the voice.",
+    "description": "{site} is a web address such as huggingface.co"
+  },
+  "aboutVoice": {
+    "message": "Tibetan voice, downloaded only if you turn it on in Options:",
+    "description": "Shown on the About page above the voice's credit"
   }
 }

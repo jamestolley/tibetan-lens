@@ -194,6 +194,32 @@ if (fs.existsSync(manifestPath)) {
   errors.push("Missing manifest.json");
 }
 
+// The voice tokenizer in src/core/vits-tokenizer.js, against what the
+// Python VitsTokenizer gives for a small vocabulary.
+{
+  const vm = require("vm");
+  const context = {};
+  context.globalThis = context;
+  vm.createContext(context);
+  vm.runInContext(fs.readFileSync(path.join(root, "src/core/vits-tokenizer.js"), "utf8"), context);
+  const vocab = { "་": 0, "ཀ": 1, "ྲ": 2, "ི": 3, "ཤ": 4, "ས": 5, "ཱ": 6, "a": 7 };
+  const tokenizer = context.TibetanExtension.vitsTokenizer.create(vocab, { add_blank: true, normalize: true });
+  const same = (a, b) => JSON.stringify(Array.from(a)) === JSON.stringify(b);
+  const checks = [
+    ["blanks go between and around characters", same(tokenizer.encode("ཀྲ"), [0, 1, 0, 2, 0])],
+    ["characters the voice doesn't know are dropped", same(tokenizer.encode("ཀ།x"), [0, 1, 0])],
+    ["unknown capitals are tried in lower case", same(tokenizer.encode("A"), [0, 7, 0])],
+    ["a precomposed vowel is read as its parts", same(tokenizer.encode("\u0F73"), [0, 6, 0, 3, 0])],
+    ["text with nothing the voice knows gives no ids", same(tokenizer.encode("།"), [])],
+    ["add_blank false gives bare ids", same(context.TibetanExtension.vitsTokenizer.create(vocab, { add_blank: false }).encode("ཤིས"), [4, 3, 5])]
+  ];
+  for (const [label, ok] of checks) {
+    if (!ok) {
+      errors.push(`Voice tokenizer: ${label}`);
+    }
+  }
+}
+
 // Spaced-repetition scheduler in src/shared/wordList.js (FSRS via ts-fsrs).
 {
   const vm = require("vm");

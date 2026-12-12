@@ -20,6 +20,10 @@
     sv: "swe"
   };
 
+  // Where downloaded voices are served from. The files are Meta's MMS voice
+  // converted to ONNX (see docs/tibetan-voice.md); nothing else is fetched.
+  const VOICE_BASE_URL = "https://huggingface.co/teahouse-languages/mms-tts-bod-onnx/resolve/main/";
+
   const packs = {
     bo: {
       id: "bo",
@@ -35,7 +39,24 @@
         { name: "ACTib POS lexicon", by: "Annotated Corpus of Classical Tibetan / Esukhia bo-pos", license: "CC BY 4.0", licenseUrl: "https://doi.org/10.5281/zenodo.822537" },
         { name: "SOAS POS lexicon", by: "SOAS POS-tagged corpus of Classical Tibetan / Esukhia bo-pos", license: "CC BY 4.0", licenseUrl: "https://doi.org/10.5281/zenodo.574878" }
       ],
-      definitionLanguages: ["en"]
+      definitionLanguages: ["en"],
+      // A voice that reads Tibetan words aloud, downloaded when turned on in
+      // Options. Free, like the rest of Tibetan; its licence allows no
+      // commercial use, so it must stay out of any paid plan.
+      voice: {
+        approxDownloadMb: 114,
+        baseUrl: VOICE_BASE_URL,
+        // config.json gives the sample rate; model.onnx is nearly all of it.
+        files: ["config.json", "vocab.json", "tokenizer_config.json", "model.onnx"],
+        permissions: ["https://huggingface.co/*", "https://*.hf.co/*"],
+        credit: {
+          name: "MMS text-to-speech, Tibetan voice",
+          by: "Meta AI (Massively Multilingual Speech)",
+          license: "CC BY-NC 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-nc/4.0/",
+          url: "https://huggingface.co/facebook/mms-tts-bod"
+        }
+      }
     },
     zh: {
       id: "zh",
@@ -100,6 +121,8 @@
 
   extension.packCatalog = {
     ids: () => Object.keys(packs),
-    get: (id) => packs[id] || null
+    get: (id) => packs[id] || null,
+    // The downloadable voice for a language, or null.
+    voice: (id) => packs[id]?.voice || null
   };
 })();
