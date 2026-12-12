@@ -832,5 +832,37 @@
   },
   "aboutLicenseNotice": {
     "message": "Лицензия"
+  },
+  "extensionEnabledHint": {
+    "message": "Включать и выключать расширение можно и значком на панели инструментов."
+  },
+  "posThemeEarth": {
+    "message": "Земля"
+  },
+  "posThemeOcean": {
+    "message": "Океан"
+  },
+  "posThemeContrast": {
+    "message": "Высокий контраст"
+  },
+  "posThemeColorblind": {
+    "message": "Для дальтоников"
+  },
+  "posColorUnderline": {
+    "message": "Подчёркивать слова вместо заливки"
+  },
+  "colorPreview": {
+    "message": "Пример"
+  },
+  "colorPreviewGloss": {
+    "message": "Таши купил очень хорошую книгу.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Тибетский",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Эти настройки относятся только к тибетскому."
   }
 }

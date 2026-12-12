@@ -13,6 +13,8 @@
     ui.showPhonetic = document.getElementById("showPhonetic");
     ui.colorByPos = document.getElementById("colorByPos");
     ui.posColorTheme = document.getElementById("posColorTheme");
+    ui.posColorUnderline = document.getElementById("posColorUnderline");
+    ui.colorPreview = document.getElementById("colorPreview");
     ui.linkClickPrompt = document.getElementById("linkClickPrompt");
     ui.highlightKnowledge = document.getElementById("highlightKnowledge");
     ui.minTibetanFontSize = document.getElementById("minTibetanFontSize");
@@ -21,6 +23,69 @@
     ui.pausedSitesList = document.getElementById("pausedSitesList");
     ui.languageList = document.getElementById("languageList");
     ui.definitionLanguage = document.getElementById("definitionLanguage");
+  }
+
+  // ---- Color preview ----------------------------------------------------------
+  //
+  // A sample sentence colored by the same content-script CSS the pages use,
+  // so the preview always matches. The wrapper carries the theme and style
+  // attributes that the content script puts on a page's <html>.
+
+  const PREVIEW_WORDS = [
+    ["བཀྲ་ཤིས་", "PROPN"],
+    ["ཀྱིས་", "ADP"],
+    ["དཔེ་ཆ་", "NOUN"],
+    ["ཤིན་ཏུ་", "ADV"],
+    ["ཡག་པོ་", "ADJ"],
+    ["གཅིག་", "NUM"],
+    ["ཉོས་", "VERB"],
+    ["སོང་", "AUX"],
+    ["།", "PUNCT"]
+  ];
+
+  function wordElement(text, pos) {
+    const span = document.createElement("span");
+    span.className = `tibetan-extension-word tibetan-extension-word--${pos}`;
+    span.textContent = text;
+    return span;
+  }
+
+  function renderColorPreview() {
+    const text = document.getElementById("colorPreviewText");
+    const legend = document.getElementById("colorLegend");
+    text.replaceChildren(
+      ...PREVIEW_WORDS.map(([word, pos], index) => {
+        const span = wordElement(word, pos);
+        if (index < PREVIEW_WORDS.length - 2) span.classList.add("is-spaced");
+        return span;
+      })
+    );
+    legend.replaceChildren(
+      ...PREVIEW_WORDS.map(([, pos]) => {
+        const item = document.createElement("li");
+        const swatch = wordElement("", pos);
+        swatch.classList.add("color-swatch");
+        const label = document.createElement("span");
+        label.textContent = extension.i18n.getMessage(`pos_${pos}`, pos);
+        item.append(swatch, label);
+        return item;
+      })
+    );
+  }
+
+  function updateColorPreview() {
+    ui.colorPreview.dataset.tibetanExtensionPosTheme = ui.posColorTheme.value;
+    ui.colorPreview.dataset.tibetanExtensionPosStyle = ui.posColorUnderline.checked
+      ? "underline"
+      : "background";
+    ui.colorPreview.classList.toggle("is-off", !ui.colorByPos.checked);
+  }
+
+  function showColorSettings(settings) {
+    ui.colorByPos.checked = settings.colorByPos;
+    ui.posColorTheme.value = settings.posColorTheme;
+    ui.posColorUnderline.checked = settings.posColorStyle === "underline";
+    updateColorPreview();
   }
 
   // ---- Languages ------------------------------------------------------------
@@ -297,6 +362,7 @@
       showPhonetic: ui.showPhonetic.checked,
       colorByPos: ui.colorByPos.checked,
       posColorTheme: ui.posColorTheme.value,
+      posColorStyle: ui.posColorUnderline.checked ? "underline" : "background",
       linkClickPrompt: ui.linkClickPrompt.checked,
       highlightKnowledge: ui.highlightKnowledge.checked,
       minTibetanFontSize: Number(ui.minTibetanFontSize.value) || 16,
@@ -332,8 +398,7 @@
     ui.tooltipMode.value = settings.tooltipMode === "hover" ? "hover" : "click";
     ui.showWylie.checked = settings.showWylie;
     ui.showPhonetic.checked = settings.showPhonetic;
-    ui.colorByPos.checked = settings.colorByPos;
-    ui.posColorTheme.value = settings.posColorTheme;
+    showColorSettings(settings);
     ui.linkClickPrompt.checked = settings.linkClickPrompt;
     ui.highlightKnowledge.checked = settings.highlightKnowledge;
     ui.minTibetanFontSize.value = settings.minTibetanFontSize;
@@ -349,16 +414,22 @@
     ui.tooltipMode.addEventListener("change", saveSettings);
     ui.showWylie.addEventListener("change", saveSettings);
     ui.showPhonetic.addEventListener("change", saveSettings);
-    ui.colorByPos.addEventListener("change", saveSettings);
-    ui.posColorTheme.addEventListener("change", saveSettings);
+    for (const control of [ui.colorByPos, ui.posColorTheme, ui.posColorUnderline]) {
+      control.addEventListener("change", () => {
+        updateColorPreview();
+        saveSettings();
+      });
+    }
     ui.linkClickPrompt.addEventListener("change", saveSettings);
     ui.highlightKnowledge.addEventListener("change", saveSettings);
     ui.minTibetanFontSize.addEventListener("change", saveSettings);
     ui.definitionLanguage.addEventListener("change", onDefinitionLanguageChange);
-    document.getElementById("aboutLink").addEventListener("click", (event) => {
-      event.preventDefault();
-      chrome.tabs.create({ url: chrome.runtime.getURL("pages/about.html") });
-    });
+    for (const link of document.querySelectorAll("[data-about-link]")) {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        chrome.tabs.create({ url: chrome.runtime.getURL("pages/about.html") });
+      });
+    }
 
     chrome.storage.onChanged.addListener((changes, areaName) => {
       if (areaName === "local" && changes[PACK_STATE]) {
@@ -372,8 +443,7 @@
       ui.tooltipMode.value = settings.tooltipMode === "hover" ? "hover" : "click";
       ui.showWylie.checked = settings.showWylie;
       ui.showPhonetic.checked = settings.showPhonetic;
-      ui.colorByPos.checked = settings.colorByPos;
-      ui.posColorTheme.value = settings.posColorTheme;
+      showColorSettings(settings);
       ui.linkClickPrompt.checked = settings.linkClickPrompt;
       ui.highlightKnowledge.checked = settings.highlightKnowledge;
       ui.minTibetanFontSize.value = settings.minTibetanFontSize;
@@ -388,6 +458,7 @@
     getControls();
     extension.i18n.localizePage();
     document.getElementById("extensionVersion").textContent = chrome.runtime.getManifest().version;
+    renderColorPreview();
     bindEvents();
     await loadSettings();
   }

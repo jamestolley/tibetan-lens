@@ -832,5 +832,37 @@
   },
   "aboutLicenseNotice": {
     "message": "라이선스 고지"
+  },
+  "extensionEnabledHint": {
+    "message": "도구 모음 아이콘을 클릭해서 켜거나 끌 수도 있습니다."
+  },
+  "posThemeEarth": {
+    "message": "어스"
+  },
+  "posThemeOcean": {
+    "message": "오션"
+  },
+  "posThemeContrast": {
+    "message": "고대비"
+  },
+  "posThemeColorblind": {
+    "message": "색각 이상 친화"
+  },
+  "posColorUnderline": {
+    "message": "단어를 칠하지 않고 밑줄로 표시"
+  },
+  "colorPreview": {
+    "message": "예시"
+  },
+  "colorPreviewGloss": {
+    "message": "타시는 아주 좋은 책을 샀다.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "티베트어",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "이 설정은 티베트어에만 적용됩니다."
   }
 }

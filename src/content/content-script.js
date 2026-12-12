@@ -406,6 +406,10 @@
       "data-tibetan-extension-pos-theme",
       state.settings.posColorTheme || "vivid"
     );
+    document.documentElement.setAttribute(
+      "data-tibetan-extension-pos-style",
+      state.settings.posColorStyle || "background"
+    );
 
     let nodes = extension.replacementEngine.collectTextNodes(root);
     const late = runsOf(nodes.map((node) => node.textContent));

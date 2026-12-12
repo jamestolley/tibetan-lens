@@ -2,6 +2,7 @@
   const extension = globalThis.TibetanExtension || (globalThis.TibetanExtension = {});
 
   const MAX_PAUSED_SITES = 200;
+  const POS_THEMES = ["vivid", "soft", "earth", "ocean", "contrast", "colorblind"];
 
   function normalizeSettings(raw) {
     const defaults = extension.defaults.settings;
@@ -49,8 +50,16 @@
       merged.tokenizerMode = defaults.tokenizerMode;
     }
 
-    if (!["vivid", "soft", "underline"].includes(merged.posColorTheme)) {
+    // "Underline only" used to be a theme; it is now a style any theme can use.
+    if (merged.posColorTheme === "underline") {
       merged.posColorTheme = defaults.posColorTheme;
+      merged.posColorStyle = "underline";
+    }
+    if (!POS_THEMES.includes(merged.posColorTheme)) {
+      merged.posColorTheme = defaults.posColorTheme;
+    }
+    if (!["background", "underline"].includes(merged.posColorStyle)) {
+      merged.posColorStyle = defaults.posColorStyle;
     }
 
     const newWordsPerDay = Math.round(Number(merged.newWordsPerDay));

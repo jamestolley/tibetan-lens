@@ -832,5 +832,37 @@
   },
   "aboutLicenseNotice": {
     "message": "लाइसेंस सूचना"
+  },
+  "extensionEnabledHint": {
+    "message": "आप टूलबार आइकन पर क्लिक करके भी इसे चालू या बंद कर सकते हैं।"
+  },
+  "posThemeEarth": {
+    "message": "मिट्टी"
+  },
+  "posThemeOcean": {
+    "message": "सागर"
+  },
+  "posThemeContrast": {
+    "message": "उच्च कंट्रास्ट"
+  },
+  "posThemeColorblind": {
+    "message": "रंग-अंधता के अनुकूल"
+  },
+  "posColorUnderline": {
+    "message": "शब्दों को रंग से भरने के बजाय रेखांकित करें"
+  },
+  "colorPreview": {
+    "message": "उदाहरण"
+  },
+  "colorPreviewGloss": {
+    "message": "ताशी ने एक बहुत अच्छी किताब खरीदी।",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "तिब्बती",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "ये सेटिंग्स केवल तिब्बती पर लागू होती हैं।"
   }
 }

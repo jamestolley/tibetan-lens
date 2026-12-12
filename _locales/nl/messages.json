@@ -832,5 +832,37 @@
   },
   "aboutLicenseNotice": {
     "message": "Licentievermelding"
+  },
+  "extensionEnabledHint": {
+    "message": "Je kunt hem ook aan- of uitzetten met het pictogram in de werkbalk."
+  },
+  "posThemeEarth": {
+    "message": "Aarde"
+  },
+  "posThemeOcean": {
+    "message": "Oceaan"
+  },
+  "posThemeContrast": {
+    "message": "Hoog contrast"
+  },
+  "posThemeColorblind": {
+    "message": "Kleurenblindvriendelijk"
+  },
+  "posColorUnderline": {
+    "message": "Woorden onderstrepen in plaats van inkleuren"
+  },
+  "colorPreview": {
+    "message": "Voorbeeld"
+  },
+  "colorPreviewGloss": {
+    "message": "Tashi heeft een heel goed boek gekocht.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Tibetaans",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Deze instellingen gelden alleen voor Tibetaans."
   }
 }

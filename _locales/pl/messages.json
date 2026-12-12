@@ -832,5 +832,37 @@
   },
   "aboutLicenseNotice": {
     "message": "Informacja o licencji"
+  },
+  "extensionEnabledHint": {
+    "message": "Możesz też włączyć lub wyłączyć rozszerzenie ikoną na pasku narzędzi."
+  },
+  "posThemeEarth": {
+    "message": "Ziemia"
+  },
+  "posThemeOcean": {
+    "message": "Ocean"
+  },
+  "posThemeContrast": {
+    "message": "Wysoki kontrast"
+  },
+  "posThemeColorblind": {
+    "message": "Dla daltonistów"
+  },
+  "posColorUnderline": {
+    "message": "Podkreślaj słowa zamiast je cieniować"
+  },
+  "colorPreview": {
+    "message": "Przykład"
+  },
+  "colorPreviewGloss": {
+    "message": "Tashi kupił bardzo dobrą książkę.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Tybetański",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Te ustawienia dotyczą tylko języka tybetańskiego."
   }
 }

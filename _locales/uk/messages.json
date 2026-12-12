@@ -832,5 +832,37 @@
   },
   "aboutLicenseNotice": {
     "message": "Ліцензія"
+  },
+  "extensionEnabledHint": {
+    "message": "Вмикати й вимикати розширення можна також значком на панелі інструментів."
+  },
+  "posThemeEarth": {
+    "message": "Земля"
+  },
+  "posThemeOcean": {
+    "message": "Океан"
+  },
+  "posThemeContrast": {
+    "message": "Високий контраст"
+  },
+  "posThemeColorblind": {
+    "message": "Для дальтоніків"
+  },
+  "posColorUnderline": {
+    "message": "Підкреслювати слова замість заливки"
+  },
+  "colorPreview": {
+    "message": "Приклад"
+  },
+  "colorPreviewGloss": {
+    "message": "Таші купив дуже гарну книжку.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Тибетська",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Ці налаштування стосуються лише тибетської."
   }
 }

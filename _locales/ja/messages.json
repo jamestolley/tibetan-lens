@@ -832,5 +832,37 @@
   },
   "aboutLicenseNotice": {
     "message": "ライセンス表示"
+  },
+  "extensionEnabledHint": {
+    "message": "ツールバーのアイコンをクリックしてもオン・オフを切り替えられます。"
+  },
+  "posThemeEarth": {
+    "message": "アース"
+  },
+  "posThemeOcean": {
+    "message": "オーシャン"
+  },
+  "posThemeContrast": {
+    "message": "ハイコントラスト"
+  },
+  "posThemeColorblind": {
+    "message": "色覚多様性に配慮"
+  },
+  "posColorUnderline": {
+    "message": "語を塗りつぶさずに下線で示す"
+  },
+  "colorPreview": {
+    "message": "例"
+  },
+  "colorPreviewGloss": {
+    "message": "タシはとても良い本を買った。",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "チベット語",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "これらの設定はチベット語にのみ適用されます。"
   }
 }

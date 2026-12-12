@@ -21,6 +21,8 @@
       tokenizerMode: "botok-general",
       colorByPos: false,
       posColorTheme: "vivid",
+      // "background" fills the word with its color; "underline" draws a line.
+      posColorStyle: "background",
       linkClickPrompt: true,
       highlightKnowledge: true,
       newWordsPerDay: 10,

@@ -832,5 +832,37 @@
   },
   "aboutLicenseNotice": {
     "message": "许可声明"
+  },
+  "extensionEnabledHint": {
+    "message": "也可以点击工具栏图标来开启或关闭。"
+  },
+  "posThemeEarth": {
+    "message": "大地"
+  },
+  "posThemeOcean": {
+    "message": "海洋"
+  },
+  "posThemeContrast": {
+    "message": "高对比度"
+  },
+  "posThemeColorblind": {
+    "message": "色盲友好"
+  },
+  "posColorUnderline": {
+    "message": "用下划线代替底色标出词语"
+  },
+  "colorPreview": {
+    "message": "示例"
+  },
+  "colorPreviewGloss": {
+    "message": "扎西买了一本很好的书。",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "藏语",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "这些设置仅适用于藏语。"
   }
 }

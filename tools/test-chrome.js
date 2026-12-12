@@ -220,6 +220,19 @@ async function main() {
     await options.waitForTimeout(1000);
     const languageRows = await options.locator("#languageList .language-item").count();
     check("Options lists Tibetan, Chinese and Japanese", languageRows === 3, `${languageRows} rows`);
+
+    // The color example follows the theme and the underline switch.
+    const firstWord = options.locator("#colorPreviewText .tibetan-extension-word").first();
+    const shade = () => firstWord.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const vividShade = await shade();
+    await options.selectOption("#posColorTheme", "ocean");
+    const oceanShade = await shade();
+    await options.check("#posColorUnderline");
+    const underline = await firstWord.evaluate((el) => getComputedStyle(el).borderBottomWidth);
+    check("The color example changes with the theme", vividShade !== oceanShade, `${vividShade} then ${oceanShade}`);
+    check("The underline switch underlines the example", underline === "3px", underline);
+    await options.uncheck("#posColorUnderline");
+    await options.selectOption("#posColorTheme", "vivid");
     await options.goto(`chrome-extension://${extensionId}/pages/about.html`);
     await options.waitForTimeout(1000);
     const credits = await options.locator("#aboutLanguages section").count();

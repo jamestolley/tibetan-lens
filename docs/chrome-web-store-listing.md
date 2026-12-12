@@ -26,7 +26,7 @@ Tibetan is written without spaces between words, so finding where one word ends 
 READ
 • Word spacing: Tibetan on any web page is split into words with the botok word segmenter.
 • Instant definitions: click or hover a word for its meaning, Wylie transliteration and pronunciation.
-• Color by part of speech (optional) shows the shape of a sentence at a glance.
+• Color by part of speech (optional) shows the shape of a sentence at a glance, in six color themes, as shading or as underlines.
 • Translate a sentence: click the shad (།) at the end of any sentence to open it in Google Translate.
 • Copy and paste as usual: annotated text keeps the page's exact characters.
 • Pause any site from the toolbar button, or with the shortcut Alt+Shift+T.

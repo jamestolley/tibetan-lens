@@ -832,5 +832,37 @@
   },
   "aboutLicenseNotice": {
     "message": "Licenční upozornění"
+  },
+  "extensionEnabledHint": {
+    "message": "Rozšíření můžete zapnout nebo vypnout také ikonou na panelu nástrojů."
+  },
+  "posThemeEarth": {
+    "message": "Země"
+  },
+  "posThemeOcean": {
+    "message": "Oceán"
+  },
+  "posThemeContrast": {
+    "message": "Vysoký kontrast"
+  },
+  "posThemeColorblind": {
+    "message": "Pro barvoslepé"
+  },
+  "posColorUnderline": {
+    "message": "Podtrhávat slova místo podbarvení"
+  },
+  "colorPreview": {
+    "message": "Příklad"
+  },
+  "colorPreviewGloss": {
+    "message": "Tashi koupil velmi dobrou knihu.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Tibetština",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Tato nastavení platí jen pro tibetštinu."
   }
 }

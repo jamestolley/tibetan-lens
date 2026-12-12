@@ -262,3 +262,102 @@ select {
 .language-settings {
   margin-top: 12px;
 }
+
+/* On/off switch at the top of the page. */
+.panel-power {
+  padding: 14px;
+}
+
+.toggle-row-main {
+  padding: 16px 18px;
+}
+
+.toggle-copy strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.toggle-copy small {
+  color: rgba(40, 31, 23, 0.72);
+  font-size: 0.92rem;
+}
+
+.toggle-row-main input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+}
+
+.panel-subhead {
+  margin-top: 22px;
+}
+
+.panel-subhead h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.panel-subhead p {
+  margin: 6px 0 0;
+  color: rgba(40, 31, 23, 0.72);
+}
+
+/* Color coding example, colored by the content script's own CSS. */
+.color-preview {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(40, 31, 23, 0.08);
+  border-radius: 18px;
+  background: #fff;
+  transition: opacity 120ms ease;
+}
+
+.color-preview.is-off {
+  opacity: 0.55;
+}
+
+.color-preview-label {
+  margin: 0;
+  color: rgba(40, 31, 23, 0.6);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.color-preview-text {
+  margin: 8px 0 2px;
+  font-size: 1.7rem;
+  line-height: 1.8;
+}
+
+.color-preview-gloss {
+  margin: 0;
+  color: rgba(40, 31, 23, 0.72);
+}
+
+.color-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.color-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-preview .color-swatch {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  padding: 0;
+  cursor: default;
+}
+
+[data-tibetan-extension-pos-style="underline"] .color-swatch {
+  height: 0.4em;
+}
